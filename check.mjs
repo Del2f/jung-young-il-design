@@ -60,6 +60,10 @@ for (const p of projects) {
   p.cover.forEach(asset);
   for (const block of p.blocks) {
     assert(block.title && block.copy && block.images.length,p.id);
+    if (block.choices) {
+      assert(block.choices.length === block.images.length && block.choices.every(Boolean),p.id);
+      assert.equal(new Set(block.choices).size, block.choices.length, p.id);
+    }
     if (block.layout==='screen') assert(p.device && block.images.length===2,p.id);
     for (const [key,alt,caption] of block.images) {
       assert(alt && caption,key);

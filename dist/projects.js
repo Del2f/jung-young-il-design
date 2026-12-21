@@ -76,6 +76,17 @@
     return `<figure><button class="enlarge" type="button" aria-label="${caption} 확대" aria-haspopup="dialog" data-image="${key}">
       ${photo(key,alt)}<span aria-hidden="true">${plus}</span></button><figcaption>${caption}</figcaption></figure>`;
   }
+  function gallery(block, index) {
+    if (!block.choices) return `<div class="plates ${block.layout}">${block.images.map(visual).join('')}</div>`;
+    const options = block.choices.map((choice,i) =>
+      `<button type="button" data-choice="${i}" aria-pressed="${i===0}">${choice}</button>`).join('');
+    return `<div class="examples" data-block="${index}">
+      <div class="example-bar"><strong>실제 작업 화면</strong>
+        <div class="example-choices" role="group" aria-label="작업 화면 선택">${options}</div>
+      </div>
+      <div class="plates ${block.layout}" aria-live="polite" aria-atomic="true">${visual(block.images[0])}</div>
+    </div>`;
+  }
   function lab(number) {
     return `<section class="block lab">
       <div class="block-text"><h3><span>${pad(number)}</span> 사진의 질감을 직접 바꿔 보세요</h3>
@@ -141,7 +152,7 @@
       ${links ? '<div class="external">' + links + '</div>' : ''}</div></div>
       ${p.blocks.map((b,i) => `<section class="block ${i === 0 ? 'lead-block' : ''}">
         <div class="block-text"><h3><span>${pad(i+1)}</span> ${b.title}</h3><p>${b.copy}</p></div>
-        <div class="plates ${b.layout}">${b.images.map(visual).join('')}</div></section>`).join('')}
+        ${gallery(b,i)}</section>`).join('')}
       ${p.id === 'fx-atelier' ? lab(p.blocks.length+1) : ''}`;
   }
   function study(p) {
@@ -184,8 +195,18 @@
       body.replaceChildren();
       document.title = title;
       selected = undefined;
-      opener?.focus({preventScroll:true});
+      const origin = opener;
       opener = undefined;
+      // 뒤로 가기에서 브라우저가 #work로 이동한 뒤에 원래 카드의 위치와 초점을 복원합니다.
+      if (origin) requestAnimationFrame(() => {
+        if (dialog.open || location.hash !== origin.fragment || !origin.link.isConnected) return;
+        if (innerWidth === origin.width && Math.abs(scrollY - origin.scroll) > 1) {
+          window.scrollTo({top:origin.scroll, behavior:'instant'});
+        } else if (innerWidth !== origin.width) {
+          origin.link.scrollIntoView({block:'center', behavior:'instant'});
+        }
+        origin.link.focus({preventScroll:true});
+      });
     }
   }
   function visit(fragment, replace = false) {
@@ -205,7 +226,7 @@
     const a = event.target.closest('a[href^="#project/"]');
     if (!a || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
-    opener = a;
+    opener = {link:a, fragment:location.hash, scroll:scrollY, width:innerWidth};
     visit(a.hash);
   });
   $('.next-project').addEventListener('click', () => {
@@ -225,6 +246,15 @@
   syncProject();
 
   body.addEventListener('click', event => {
+    const choice = event.target.closest('[data-choice]');
+    if (choice) {
+      const examples = choice.closest('.examples');
+      const block = selected.blocks[examples.dataset.block];
+      if (choice.getAttribute('aria-pressed') === 'true') return;
+      examples.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b===choice)));
+      examples.querySelector('.plates').innerHTML = visual(block.images[choice.dataset.choice]);
+      return;
+    }
     const button = event.target.closest('.enlarge');
     if (!button) return;
     $('.zoom-canvas').innerHTML = photo(button.dataset.image, button.querySelector('img').alt, false);

@@ -52,5 +52,7 @@ const media = {
  "vmd-brush": [1210, 908],
  "vmd-graphic": [1210, 586],
  "pop-cleanser": [850, 850],
- "fx-screen": [1260, 641]
+ "fx-screen": [1590, 837],
+ "fx-brush-ui": [1590, 837],
+ "fx-wash-ui": [1590, 837]
 };
