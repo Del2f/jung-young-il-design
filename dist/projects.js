@@ -76,9 +76,9 @@
     return `<figure><button class="enlarge" type="button" aria-label="${caption} 확대" aria-haspopup="dialog" data-image="${key}">
       ${photo(key,alt)}<span aria-hidden="true">${plus}</span></button><figcaption>${caption}</figcaption></figure>`;
   }
-  function lab() {
+  function lab(number) {
     return `<section class="block lab">
-      <div class="block-text"><h3><span>02</span> 사진의 질감을 직접 바꿔 보세요</h3>
+      <div class="block-text"><h3><span>${pad(number)}</span> 사진의 질감을 직접 바꿔 보세요</h3>
       <p>포트폴리오용으로 새로 만든 비교 예시입니다. 같은 사진에 명암과 입자 효과를 적용하고 경계선을 옮겨 원본과 비교할 수 있습니다.</p></div>
       <div class="lab-stage">
         <div class="lab-image">
@@ -142,7 +142,7 @@
       ${p.blocks.map((b,i) => `<section class="block ${i === 0 ? 'lead-block' : ''}">
         <div class="block-text"><h3><span>${pad(i+1)}</span> ${b.title}</h3><p>${b.copy}</p></div>
         <div class="plates ${b.layout}">${b.images.map(visual).join('')}</div></section>`).join('')}
-      ${p.id === 'fx-atelier' ? lab() : ''}`;
+      ${p.id === 'fx-atelier' ? lab(p.blocks.length+1) : ''}`;
   }
   function study(p) {
     return `<div class="case-intro"><div><h2 id="case-name">${p.name}</h2>

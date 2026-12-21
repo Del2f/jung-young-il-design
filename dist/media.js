@@ -21,9 +21,9 @@ const media = {
  "charcoal-still": [720, 1171],
  "charcoal-pack": [850, 850],
  "charcoal-texture": [780, 780],
- "editorial": [1550, 872],
- "editorial-overview": [1550, 872],
- "editorial-story": [1550, 872],
+ "editorial": [1590, 895],
+ "editorial-overview": [1590, 895],
+ "editorial-story": [1590, 895],
  "editorial-my": [1600, 900],
  "editorial-series": [1600, 900],
  "editorial-design": [1600, 900],
@@ -43,5 +43,14 @@ const media = {
  "petite-place": [780, 1288],
  "fx-brush": [1080, 1350],
  "fx-wash": [1080, 1350],
- "fx-sample": [820, 820]
+ "fx-sample": [820, 820],
+ "editorial-store": [1590, 895],
+ "vmd-arch": [1210, 908],
+ "vmd-line": [1210, 908],
+ "vmd-sign": [1210, 908],
+ "vmd-paste": [1210, 908],
+ "vmd-brush": [1210, 908],
+ "vmd-graphic": [1210, 586],
+ "pop-cleanser": [850, 850],
+ "fx-screen": [1260, 641]
 };
