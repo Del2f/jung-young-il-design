@@ -26,7 +26,7 @@ import Plate from './Plate.astro';
       ['vmd','vmd-arch','매장 디스플레이','제품을 가리지 않는 매대 구성']
     ].map(([id,key,name,desc])=>
       <a href={'#project/'+id} aria-haspopup="dialog">
-        <span class="application-art"><Plate name={key} alt=""/></span>
+        <span class="application-art"><Plate name={key} alt=""/>{id==='mabit' && <Plate name="mabit-brush" alt=""/>}</span>
         <strong>{name}<svg aria-hidden="true"><use href="#arrow"/></svg></strong>
         <span>{desc}</span>
       </a>

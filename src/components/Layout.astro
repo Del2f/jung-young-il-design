@@ -9,7 +9,7 @@ const root = home ? '' : 'index.html';
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content={description}>
-  <meta name="theme-color" content="#f7f7f4">
+  <meta name="theme-color" content={home ? '#105099' : '#f7f7f4'}>
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/inter.woff2" as="font" crossorigin>
   <link rel="preload" href="assets/sign.woff2" as="font" crossorigin>
@@ -17,11 +17,13 @@ const root = home ? '' : 'index.html';
   <link is:inline rel="stylesheet" href="style.css">
   <link is:inline rel="stylesheet" href="portfolio.css">
   <link is:inline rel="stylesheet" href="features.css">
+  <link is:inline rel="stylesheet" href="motion.css">
   <script is:inline defer src="concepts.js"></script>
   <script is:inline defer src="media.js"></script>
   <script is:inline defer src="work.js"></script>
   <script is:inline defer src="projects.js"></script>
   <script is:inline defer src="main.js"></script>
+  <script is:inline defer src="motion.js"></script>
 </head>
 <body id="top">
   <a class="skip" href={home ? "#work" : "#article"}>본문 바로 보기</a>
@@ -42,9 +44,6 @@ const root = home ? '' : 'index.html';
       </symbol>
       <symbol id="arrow" viewBox="0 0 24 24">
         <path d="M3 12h18m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-      </symbol>
-      <symbol id="sun" viewBox="0 0 100 100">
-        <path fill="none" stroke="currentColor" stroke-width="13" d="M50 0v100M0 50h100M25 6.7l50 86.6M6.7 25l86.6 50M25 93.3l50-86.6M6.7 75l86.6-50"/>
       </symbol>
     </defs>
   </svg>

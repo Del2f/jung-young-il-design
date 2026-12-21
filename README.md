@@ -18,14 +18,20 @@ npm run offline
 
 ## 편집 위치
 
-- `src/pages/index.astro`에서 프로필과 AI 작업 과정을 관리합니다. `src/components/`에는 공통 레이아웃과 마빗 포즈, 대표작 소개가 있습니다.
+- `src/pages/index.astro`에서 프로필과 AI 작업 과정을 관리합니다. `src/components/`에는 공통 레이아웃과 메인 풍경, 대표작 소개가 있습니다.
 - `src/stories.mjs`와 `src/pages/[story].astro`에서 마이베스룸, FX ATELIER, 쁘띠박스의 독립 페이지를 구성합니다. 캐릭터 상세는 `#project/mabit`, 공식몰은 `#project/shop`으로도 열 수 있습니다.
-- `dist/main.js`에서 마빗 포즈 전환과 키보드 조작, 메뉴, 챕터 위치 표시, 이메일 복사를 처리합니다. 스타일은 `dist/style.css`, `dist/features.css`, `dist/portfolio.css`에 있습니다.
+- `dist/main.js`에서 메뉴, 챕터 위치 표시, 이메일 복사를 처리합니다. 스타일은 `dist/style.css`, `dist/features.css`, `dist/portfolio.css`에 있습니다.
 - `dist/work.js`에서 실무 프로젝트, 담당 범위, 공개 링크와 AI 활용 예시를 관리합니다. `id`는 `#project/fx-atelier`와 같은 상세 주소에 쓰입니다.
 - `dist/assets/work/`에는 공개용으로 선별한 WebP만 둡니다. `dist/media.js`에는 파일명에서 확장자를 뺀 키와 실제 가로·세로 픽셀 수를 기록합니다. 화면 전환을 제공할 사례에는 `device: true`와 PC·모바일 이미지 한 쌍을 가진 `screen` 블록을 지정합니다. `choices`로 배너 선택을 제공할 때는 각 선택지마다 PC와 모바일 이미지를 이 순서로 한 쌍씩 넣습니다. `choiceLabel`은 선택 영역의 제목입니다.
 - `dist/concepts.js`의 네 작업은 개인 콘셉트입니다. 실무 프로젝트와 구분하며 원래의 반응형 시안 기능을 유지합니다.
 - `dist/projects.js`는 갤러리, 상세 주소, 이미지 확대, AI 작업 단계와 FX 비교 데모를 처리합니다. 데모는 이 포트폴리오용으로 만든 예시입니다. FX ATELIER의 실제 편집 화면 세 개와 실무에서 출력한 이미지 두 장을 함께 보여 줍니다.
 - Inter와 서명 폰트, Pretendard 1.3.9 기반으로 이름을 바꾼 한글 부분 글꼴(Jyi Sans)을 사용합니다. `dist/assets/`의 OFL 문서 세 개를 유지합니다. 추가한 글자 중 부분 글꼴에 없는 문자는 시스템 글꼴로 표시됩니다.
+
+## 모션과 조작
+
+- `src/components/Hero.astro`의 첫 풍경은 산입니다. 좌우로 끌거나 화살표 버튼과 방향키로 노을, 오로라까지 전환할 수 있습니다. 스마트폰에서는 위아래로 스크롤하면서 가로로 밀어 장면을 바꿀 수 있습니다.
+- `dist/motion.js`와 `dist/motion.css`에서 포인터에 따른 깊이 변화, 스크롤 모션, 전환 애니메이션을 관리합니다. 첫 화면의 일시정지 버튼으로 모션을 끌 수 있습니다. 기기의 동작 줄이기를 켜면 모션이 꺼지고 풍경은 즉시 전환됩니다.
+- 마빗은 첫 번째 대표작에 있습니다. 캐릭터 썸네일에 마우스를 올리면 선화와 입체 이미지를 비교할 수 있습니다.
 
 ## GitHub Pages 자동 배포
 

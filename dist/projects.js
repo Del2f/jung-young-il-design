@@ -4,7 +4,7 @@
   const all = selector => [...document.querySelectorAll(selector)];
   const dialog = $('#project'), zoom = $('#zoom'), body = $('.case-body');
   const sizes = all('.sizes button');
-  const motion = () => !matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const motion = () => !document.documentElement.classList.contains('motion-off') && !matchMedia('(prefers-reduced-motion:reduce)').matches;
   const plus = '<svg aria-hidden="true"><use href="#plus"/></svg>';
   const title = document.title;
   const allWork = [...projects, ...studies];
