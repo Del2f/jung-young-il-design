@@ -5,6 +5,13 @@ import { runInNewContext } from 'node:vm';
 
 const read = name => readFileSync('dist/' + name, 'utf8');
 import { stories } from './src/stories.mjs';
+import { cuts } from './src/collections.mjs';
+
+for (const {key, spans, frames, from} of cuts) {
+  assert(spans.every(n=>Number.isInteger(n) && n>0),key);
+  assert.equal(spans.reduce((sum,n)=>sum+n,0),frames,'Cut duration mismatch: '+key);
+  assert(from>=0 && from*30<frames,key);
+}
 
 const html = read('index.html');
 const refs = new Set();
@@ -33,6 +40,9 @@ for (const {slug, parts} of stories) {
 for (const [file,page] of pages) {
   const ids = [...page.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
   assert.equal(ids.length,new Set(ids).size,'Duplicate element id in '+file);
+  for (const [,target] of page.matchAll(/aria-controls="([^"]+)"/g)) {
+    assert(ids.includes(target), 'Missing control target in '+file+': '+target);
+  }
   assert.equal((page.match(/<h1\b/g)||[]).length,1,file);
   for (const [, path] of page.matchAll(/\b(?:href|src|srcset)="([^"]+)"/g)) {
     if (path.startsWith('#project/')) assert(projectIds.has(path.slice(9)),path);
@@ -56,6 +66,12 @@ for (const css of [...refs].filter(p=>p.endsWith('.css'))) {
   }
 }
 const used = new Set();
+for (const page of pages.values()) {
+  for (const [,key] of page.matchAll(/(?:src|poster)="assets\/work\/([\w-]+)\.webp"/g)) asset(key);
+  for (const [,key] of page.matchAll(/<video [^>]*src="assets\/clips\/([\w-]+)\.mp4"/g)) {
+    assert(media[key] && readFileSync('dist/assets/clips/'+key+'.mp4').toString('ascii',4,8)==='ftyp', key);
+  }
+}
 function asset(key) {
   assert(Object.hasOwn(media,key), 'Unknown image: '+key);
   const path='assets/work/'+key+'.webp';

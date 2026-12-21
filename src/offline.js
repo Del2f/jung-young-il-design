@@ -6,6 +6,11 @@
   const chapters = [...document.querySelectorAll('[data-story]')];
   let current = home;
   function fill(container) {
+    for (const clip of container.querySelectorAll('video[data-clip]')) {
+      clip.poster = offlineMedia[clip.dataset.poster];
+      clip.src = offlineMedia[clip.dataset.clip+'.mp4'];
+      clip.removeAttribute('data-clip');
+    }
     for (const image of container.querySelectorAll('img[data-art]')) {
       image.src = offlineMedia[image.dataset.art];
       image.removeAttribute('data-art');
@@ -18,6 +23,7 @@
       (['top','contact'].includes(target?.id) ? current : home);
     document.title = next === home ? title : next.querySelector('h1').textContent+' — 정영일';
     if (next === current) return;
+    current.querySelectorAll('video').forEach(clip => clip.pause());
     current.hidden = true;
     next.hidden = false;
     current = next;

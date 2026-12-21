@@ -1,6 +1,8 @@
 ---
+import CaptionLab from '../components/CaptionLab.astro';
+import Scene from '../components/Scene.astro';
+import Cover from '../components/Cover.astro';
 import Layout from '../components/Layout.astro';
-import Plate from '../components/Plate.astro';
 import { stories } from '../stories.mjs';
 export function getStaticPaths() {
   return stories.map((story,i) => ({
@@ -18,7 +20,7 @@ const chapterId = index => story.slug+'-'+(index+1);
       <div class="chapters">
         {story.parts.map((part,index) => <a href={'#'+chapterId(index)}>{part.short}</a>)}
       </div>
-      <span>0{i+1} / 03</span>
+      <span>{String(i+1).padStart(2,"0")} / {String(stories.length).padStart(2,"0")}</span>
     </nav>
     <div class="opening">
       <div>
@@ -30,11 +32,11 @@ const chapterId = index => story.slug+'-'+(index+1);
         <p>{story.intro}</p>
       </div>
     </div>
-    <div class="story-cover"><Plate name={story.cover} alt={story.alt} eager /></div>
+    <Cover story={story} />
     {story.parts.map((part,idx) =>
       <section class="chapter" id={chapterId(idx)}>
         <div class="chapter-text">
-          <h2><span>0{idx+1}</span>{part.title}</h2>
+          <h2><span>{String(idx+1).padStart(2,"0")}</span>{part.title}</h2>
           <div>
             <p>{part.body}</p>
             {[part.link,part.extra].filter(Boolean).map(([key,label]) =>
@@ -42,15 +44,12 @@ const chapterId = index => story.slug+'-'+(index+1);
             )}
           </div>
         </div>
-        <div class={'chapter-art '+part.type}>
-          {part.art.map(([key,caption])=>
-            <figure><button class="enlarge" type="button" data-image={key} aria-haspopup="dialog" aria-label={caption+' 확대'}>
-              <Plate name={key} alt={caption} /><span aria-hidden="true"><svg><use href="#plus"/></svg></span>
-            </button><figcaption>{caption}</figcaption></figure>
-          )}
-        </div>
+        <Scene part={part} />
+        {part.type==='timing' && <CaptionLab />}
       </section>
     )}
+    {story.slug==='my-bathroom' && <div class="related"><a href="hakata.html">하카타 팝업의 실제 진열 보기 ↗</a><a href="body-wash.html">바디워시의 모션과 패키지 보기 ↗</a></div>}
+    {story.slug==='frame-desk' && <div class="related"><a href="fx-atelier.html">직접 만든 이미지 효과 도구 FX ATELIER ↗</a></div>}
     <div class="continue">
       <a href="index.html#work" class="case-link">대표 작업 목록</a>
       <a href={next.slug+'.html'}>Next <b>{next.name}</b> <svg aria-hidden="true"><use href="#arrow"/></svg></a>

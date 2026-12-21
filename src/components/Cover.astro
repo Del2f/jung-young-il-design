@@ -1,0 +1,47 @@
+---
+import Plate from './Plate.astro';
+import { cuts } from '../collections.mjs';
+const {story} = Astro.props;
+---
+{story.theme==='desk' ? (
+  <section class="cut-view" aria-label="Frame Desk 편집 결과 비교">
+    <div class="cut-tabs" role="group" aria-label="브랜드 선택">
+      {cuts.map((c,i)=><button type="button" aria-pressed={i===0?'true':'false'} aria-controls={'clip-'+i}><span>0{i+1}</span>{c.name}</button>)}
+    </div>
+    <div class="cut-panels" aria-live="polite">
+      {cuts.map((c,i)=>(
+        <div class="cut-panel" hidden={i!==0} id={'clip-'+i}>
+          <video src={'assets/clips/'+c.key+'.mp4'} poster={'assets/work/'+c.key+'.webp'} controls playsinline muted preload="none" width="432" height="768" aria-label={c.name+' 제품 장면 발췌 · 무음'} />
+          <div class="cut-info">
+            <span class="micro">FRAME DESK &nbsp; / &nbsp; BEAUTYORA</span>
+            <h2>{c.name} <span>{c.rev}</span></h2>
+            <p>인터뷰 쇼츠 시안에서 제품이 보이는 구간을 무음으로 발췌했습니다. 아래 막대는 전체 편집본의 컷 길이를 나타냅니다.</p>
+            <dl>
+              <div><dt>전체 재생 시간</dt><dd>{(c.frames/30).toFixed(2)}<small>초</small></dd></div>
+              <div><dt>편집 구간</dt><dd>{c.spans.length}<small>컷</small></dd></div>
+              <div><dt>출력 프레임</dt><dd>{c.frames}</dd></div>
+            </dl>
+            <div class="cut-track" data-from={c.from} data-frames={c.frames} aria-hidden="true">
+              {c.spans.map((frames)=><i style={'flex-grow:'+frames} />)}
+              <b style={'left:'+ c.from*30/c.frames*100+'%'} />
+            </div>
+            <div class="time-label"><span>00:00</span><span>발췌 시작 &nbsp; {c.from.toFixed(2)}초</span><span>{(c.frames/30).toFixed(2)}초</span></div>
+            <span class="micro specs">1080 × 1920 &nbsp; / &nbsp; 30 fps &nbsp; / &nbsp; H.264</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+) : (
+  <div class={'story-cover '+(story.theme||'')}>
+    <Plate name={story.cover} alt={story.alt} eager />
+    {story.companion && <Plate name={story.companion} alt={story.sideAlt} eager />}
+  </div>
+)}
+{story.slug==='fx-atelier' && (
+  <div class="fx-notes">
+    <div><b>01</b><h2>디자인 문제 정의</h2><p>같은 원본을 여러 번 내보내지 않고 효과의 차이를 한눈에 비교하고 싶었습니다.</p></div>
+    <div><b>02</b><h2>Claude와 웹 구현</h2><p>프리셋을 누르고 효과를 겹쳐 강도를 바꾸는 순서를 정했습니다. 실제 포스터를 넣어 보며 레이어 편집과 저장 기능을 다듬었습니다.</p></div>
+    <div><b>03</b><h2>실제 피드에 적용</h2><p>칫솔과 바디워시에 다른 조합을 적용하고 결과를 저장했습니다.</p><a class="case-link" href="#project/fx-atelier" aria-haspopup="dialog">작업 화면과 비교 데모 열기 ↗</a></div>
+  </div>
+)}

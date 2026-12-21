@@ -1,0 +1,29 @@
+---
+import Plate from './Plate.astro';
+const cues = [
+  {image:'fd-seven',label:'07',time:'12.73 – 15.03초',text:'편백수를 고함량으로 넣은'},
+  {image:'fd-eight',label:'08',time:'15.03 – 17.67초',text:'*80% 편백수*를 넣었고요'}
+];
+---
+<div class="caption-lab">
+  <div class="cap-stage">
+    {cues.map((cue,idx)=><div hidden={!idx} data-still={idx}>
+      <Plate name={cue.image} alt={'히노아 '+cue.label+'번 컷의 제품 원본 프레임'}/>
+    </div>)}
+    <span class="cap-lines" aria-live="polite"><strong>80% 편백수</strong>를 넣었고요</span>
+  </div>
+  <div class="cap-controls">
+    <span class="micro">FRAME DESK &nbsp; / &nbsp; CAPTION TEST</span>
+    <h3>두 컷의 자막을 편집해 보세요.</h3>
+    <p>히노아 원본 영상의 두 장면과 실제 편집값으로 재구성한 체험입니다. 별표로 감싼 문구에 강조색이 적용됩니다.</p>
+    <div role="group" class="cue-buttons" aria-label="편집할 컷 선택">
+      {cues.map((cue,idx)=><button type="button" data-cue={idx} data-text={cue.text} aria-pressed={idx===1?'true':'false'}>{cue.label}번 컷 <small>{cue.time}</small></button>)}
+    </div>
+    <label>자막 문구<input type="text" maxlength="32" value={cues[1].text} autocomplete="off" spellcheck="false" /></label>
+    <div class="ranges">
+      <label>크기 <output>60 px</output><input type="range" name="size" min="32" max="86" value="60"/></label>
+      <label>위치 <output>73.6%</output><input type="range" name="y" min="20" max="82" step=".1" value="73.6"/></label>
+    </div>
+    <button type="button" class="restore-cap">원래 편집값으로 ↺</button>
+  </div>
+</div>

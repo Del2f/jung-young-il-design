@@ -33,14 +33,20 @@
         el.getBoundingClientRect().top <= innerHeight*.38 &&
         el.getBoundingClientRect().bottom > innerHeight*.38);
       const story = $('main.story:not([hidden])');
-    if (story) {
-      const fraction = Math.max(0,Math.min(1,-story.getBoundingClientRect().top / Math.max(1,story.offsetHeight - innerHeight)));
-      story.style.setProperty('--read',fraction);
-    }
-    if (visible === active) return;
+      if (story) {
+        const fraction = Math.max(0,Math.min(1,-story.getBoundingClientRect().top / Math.max(1,story.offsetHeight - innerHeight)));
+        story.style.setProperty('--read',fraction);
+      }
+      if (visible === active) return;
       active = visible;
       links.forEach(link => {
-        if (active && link.hash === '#'+active.id) link.setAttribute('aria-current','location');
+        if (active && link.hash === '#'+active.id) {
+          link.setAttribute('aria-current','location');
+          const row = link.parentElement;
+          if (row.scrollWidth > row.clientWidth) {
+            row.scrollLeft += link.getBoundingClientRect().left - row.getBoundingClientRect().left - (row.clientWidth-link.offsetWidth)/2;
+          }
+        }
         else link.removeAttribute('aria-current');
       });
     }

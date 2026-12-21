@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Frame Desk · 인터뷰에서 쇼츠 초안까지 자동으로 — 정영일</title>
+  <meta name="description" content="매장에서 촬영한 인터뷰를 짧은 세로 영상으로 편집할 때마다 대사를 다시 듣고 자막의 시작점을 찍었습니다. 이 반복 작업을 줄이려고 AI 음성 인식과 컷 편집, 자막 조절, 영상 출력을 한곳에 모은 로컬 웹 도구 Frame Desk를 만들었습니다.">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/inter.woff2" as="font" crossorigin>
+  <link rel="preload" href="assets/sign.woff2" as="font" crossorigin>
+  <link rel="preload" href="assets/jyi-sans.woff2" as="font" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="features.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="collections.css">
+  <script defer src="concepts.js"></script>
+  <script defer src="media.js"></script>
+  <script defer src="work.js"></script>
+  <script defer src="projects.js"></script>
+  <script defer src="main.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="collections.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#article">본문 바로 보기</a>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="monogram" viewBox="0 0 92 44">
+        <g transform="translate(10 2) skewX(-13)" fill="currentColor">
+          <path d="M18 0H30V25C30 35 24 40 14 40S-2 35-2 25V22H9V25Q9 30.5 13.6 30.5T18 25Z"></path>
+          <path d="M30 0H43L50 15L57.5 0H70L55 25V39.5H43.5V25Z"></path>
+          <path d="M71.4 0H83V39.5H71.4Z"></path>
+        </g>
+      </symbol>
+      <symbol id="spark" viewBox="0 0 40 40">
+        <path d="M20 0V40M0 20H40M5.86 5.86L34.14 34.14M5.86 34.14L34.14 5.86" stroke="currentColor" stroke-width="5.2"></path>
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24">
+        <path d="M3 12H21M12 3V21" stroke="currentColor" stroke-width="1.6"></path>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M3 12h18m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+      </symbol>
+    </defs>
+  </svg>
+  <header class="header wrap">
+    <a class="logo" href="index.html#home" aria-label="정영일 홈"><svg aria-hidden="true"><use href="#monogram"></use></svg></a>
+    <nav aria-label="주 메뉴" id="nav">
+      <a href="index.html#work" class="link">Work</a>
+      <a href="index.html#process" class="link">AI Process</a>
+      <a href="index.html#about" class="link">About</a>
+    </nav>
+    <div class="utilities">
+      <a class="contact-link" href="#contact">Contact<svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+      <button class="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+    </div>
+  </header>
+
+  <main class="story wrap" id="article" data-story="frame-desk">
+    <nav class="trail" aria-label="작업 위치">
+      <a href="index.html#work"><svg aria-hidden="true"><use href="#arrow"></use></svg>대표 작업</a>
+      <div class="chapters">
+        <a href="#frame-desk-1">초안 생성</a><a href="#frame-desk-2">컷과 자막</a><a href="#frame-desk-3">검수</a>
+      </div>
+      <span>03 / 09</span>
+    </nav>
+    <div class="opening">
+      <div>
+        <p class="folio"><i></i>AI · Video Automation · Web Tool</p>
+        <h1>Frame Desk</h1>
+      </div>
+      <div>
+        <h2>인터뷰에서 쇼츠 초안까지 자동으로</h2>
+        <p>매장에서 촬영한 인터뷰를 짧은 세로 영상으로 편집할 때마다 대사를 다시 듣고 자막의 시작점을 찍었습니다. 이 반복 작업을 줄이려고 AI 음성 인식과 컷 편집, 자막 조절, 영상 출력을 한곳에 모은 로컬 웹 도구 Frame Desk를 만들었습니다.</p>
+      </div>
+    </div>
+    <section class="cut-view" aria-label="Frame Desk 편집 결과 비교">
+    <div class="cut-tabs" role="group" aria-label="브랜드 선택">
+      <button type="button" aria-pressed="true" aria-controls="clip-0"><span>01</span>히노아</button><button type="button" aria-pressed="false" aria-controls="clip-1"><span>02</span>닥터스터치</button><button type="button" aria-pressed="false" aria-controls="clip-2"><span>03</span>바로딥</button><button type="button" aria-pressed="false" aria-controls="clip-3"><span>04</span>아이오디아 × 뷰티</button>
+    </div>
+    <div class="cut-panels" aria-live="polite">
+      <div class="cut-panel" id="clip-0">
+          <video src="assets/clips/fd-hinoa.mp4" poster="assets/work/fd-hinoa.webp" controls playsinline muted preload="none" width="432" height="768" aria-label="히노아 제품 장면 발췌 · 무음"></video>
+          <div class="cut-info">
+            <span class="micro">FRAME DESK &nbsp; / &nbsp; BEAUTYORA</span>
+            <h2>히노아 <span>V7</span></h2>
+            <p>인터뷰 쇼츠 시안에서 제품이 보이는 구간을 무음으로 발췌했습니다. 아래 막대는 전체 편집본의 컷 길이를 나타냅니다.</p>
+            <dl>
+              <div><dt>전체 재생 시간</dt><dd>28.57<small>초</small></dd></div>
+              <div><dt>편집 구간</dt><dd>13<small>컷</small></dd></div>
+              <div><dt>출력 프레임</dt><dd>857</dd></div>
+            </dl>
+            <div class="cut-track" data-from="12.9" data-frames="857" aria-hidden="true">
+              <i style="flex-grow:75"></i><i style="flex-grow:27"></i><i style="flex-grow:65"></i><i style="flex-grow:77"></i><i style="flex-grow:71"></i><i style="flex-grow:67"></i><i style="flex-grow:69"></i><i style="flex-grow:79"></i><i style="flex-grow:61"></i><i style="flex-grow:72"></i><i style="flex-grow:61"></i><i style="flex-grow:71"></i><i style="flex-grow:62"></i>
+              <b style="left:45.15752625437573%"></b>
+            </div>
+            <div class="time-label"><span>00:00</span><span>발췌 시작 &nbsp; 12.90초</span><span>28.57초</span></div>
+            <span class="micro specs">1080 × 1920 &nbsp; / &nbsp; 30 fps &nbsp; / &nbsp; H.264</span>
+          </div>
+        </div><div class="cut-panel" hidden id="clip-1">
+          <video src="assets/clips/fd-touch.mp4" poster="assets/work/fd-touch.webp" controls playsinline muted preload="none" width="432" height="768" aria-label="닥터스터치 제품 장면 발췌 · 무음"></video>
+          <div class="cut-info">
+            <span class="micro">FRAME DESK &nbsp; / &nbsp; BEAUTYORA</span>
+            <h2>닥터스터치 <span>V3</span></h2>
+            <p>인터뷰 쇼츠 시안에서 제품이 보이는 구간을 무음으로 발췌했습니다. 아래 막대는 전체 편집본의 컷 길이를 나타냅니다.</p>
+            <dl>
+              <div><dt>전체 재생 시간</dt><dd>24.57<small>초</small></dd></div>
+              <div><dt>편집 구간</dt><dd>17<small>컷</small></dd></div>
+              <div><dt>출력 프레임</dt><dd>737</dd></div>
+            </dl>
+            <div class="cut-track" data-from="0" data-frames="737" aria-hidden="true">
+              <i style="flex-grow:33"></i><i style="flex-grow:61"></i><i style="flex-grow:42"></i><i style="flex-grow:44"></i><i style="flex-grow:59"></i><i style="flex-grow:41"></i><i style="flex-grow:17"></i><i style="flex-grow:35"></i><i style="flex-grow:44"></i><i style="flex-grow:45"></i><i style="flex-grow:32"></i><i style="flex-grow:65"></i><i style="flex-grow:42"></i><i style="flex-grow:36"></i><i style="flex-grow:39"></i><i style="flex-grow:40"></i><i style="flex-grow:62"></i>
+              <b style="left:0%"></b>
+            </div>
+            <div class="time-label"><span>00:00</span><span>발췌 시작 &nbsp; 0.00초</span><span>24.57초</span></div>
+            <span class="micro specs">1080 × 1920 &nbsp; / &nbsp; 30 fps &nbsp; / &nbsp; H.264</span>
+          </div>
+        </div><div class="cut-panel" hidden id="clip-2">
+          <video src="assets/clips/fd-deep.mp4" poster="assets/work/fd-deep.webp" controls playsinline muted preload="none" width="432" height="768" aria-label="바로딥 제품 장면 발췌 · 무음"></video>
+          <div class="cut-info">
+            <span class="micro">FRAME DESK &nbsp; / &nbsp; BEAUTYORA</span>
+            <h2>바로딥 <span>V3</span></h2>
+            <p>인터뷰 쇼츠 시안에서 제품이 보이는 구간을 무음으로 발췌했습니다. 아래 막대는 전체 편집본의 컷 길이를 나타냅니다.</p>
+            <dl>
+              <div><dt>전체 재생 시간</dt><dd>18.67<small>초</small></dd></div>
+              <div><dt>편집 구간</dt><dd>10<small>컷</small></dd></div>
+              <div><dt>출력 프레임</dt><dd>560</dd></div>
+            </dl>
+            <div class="cut-track" data-from="1.46" data-frames="560" aria-hidden="true">
+              <i style="flex-grow:35"></i><i style="flex-grow:48"></i><i style="flex-grow:64"></i><i style="flex-grow:69"></i><i style="flex-grow:56"></i><i style="flex-grow:43"></i><i style="flex-grow:44"></i><i style="flex-grow:74"></i><i style="flex-grow:65"></i><i style="flex-grow:62"></i>
+              <b style="left:7.821428571428571%"></b>
+            </div>
+            <div class="time-label"><span>00:00</span><span>발췌 시작 &nbsp; 1.46초</span><span>18.67초</span></div>
+            <span class="micro specs">1080 × 1920 &nbsp; / &nbsp; 30 fps &nbsp; / &nbsp; H.264</span>
+          </div>
+        </div><div class="cut-panel" hidden id="clip-3">
+          <video src="assets/clips/fd-idea.mp4" poster="assets/work/fd-idea.webp" controls playsinline muted preload="none" width="432" height="768" aria-label="아이오디아 × 뷰티 제품 장면 발췌 · 무음"></video>
+          <div class="cut-info">
+            <span class="micro">FRAME DESK &nbsp; / &nbsp; BEAUTYORA</span>
+            <h2>아이오디아 × 뷰티 <span>V3</span></h2>
+            <p>인터뷰 쇼츠 시안에서 제품이 보이는 구간을 무음으로 발췌했습니다. 아래 막대는 전체 편집본의 컷 길이를 나타냅니다.</p>
+            <dl>
+              <div><dt>전체 재생 시간</dt><dd>38.87<small>초</small></dd></div>
+              <div><dt>편집 구간</dt><dd>19<small>컷</small></dd></div>
+              <div><dt>출력 프레임</dt><dd>1166</dd></div>
+            </dl>
+            <div class="cut-track" data-from="0.1" data-frames="1166" aria-hidden="true">
+              <i style="flex-grow:63"></i><i style="flex-grow:35"></i><i style="flex-grow:40"></i><i style="flex-grow:49"></i><i style="flex-grow:45"></i><i style="flex-grow:78"></i><i style="flex-grow:70"></i><i style="flex-grow:68"></i><i style="flex-grow:52"></i><i style="flex-grow:83"></i><i style="flex-grow:66"></i><i style="flex-grow:45"></i><i style="flex-grow:63"></i><i style="flex-grow:66"></i><i style="flex-grow:84"></i><i style="flex-grow:81"></i><i style="flex-grow:53"></i><i style="flex-grow:63"></i><i style="flex-grow:62"></i>
+              <b style="left:0.2572898799313894%"></b>
+            </div>
+            <div class="time-label"><span>00:00</span><span>발췌 시작 &nbsp; 0.10초</span><span>38.87초</span></div>
+            <span class="micro specs">1080 × 1920 &nbsp; / &nbsp; 30 fps &nbsp; / &nbsp; H.264</span>
+          </div>
+        </div>
+    </div>
+  </section>
+
+    <section class="chapter" id="frame-desk-1">
+        <div class="chapter-text">
+          <h2><span>01</span>AI가 찾은 구간을 편집의 출발점으로</h2>
+          <div>
+            <p>한국어 음성을 인식해 단어별 시간을 기록하고, 무음이나 반복 발화가 있는 구간을 찾습니다. 화면 변화와 소리 크기도 함께 분석해 러프컷을 만듭니다. 현장 소음 때문에 잘못 인식한 브랜드명은 원음을 듣고 고칩니다.</p>
+
+          </div>
+        </div>
+        <div class="chapter-art triptych">
+  <figure>
+        <button class="enlarge" type="button" data-image="fd-touch" aria-haspopup="dialog" aria-label="닥터스터치 · 도입부 제목 확대">
+          <img src="assets/work/fd-touch.webp" alt="닥터스터치 · 도입부 제목" width="691" height="1228" loading="lazy" decoding="async"><span aria-hidden="true"><svg><use href="#plus"></use></svg></span>
+        </button>
+        <figcaption>닥터스터치 · 도입부 제목</figcaption>
+      </figure><figure>
+        <button class="enlarge" type="button" data-image="fd-deep" aria-haspopup="dialog" aria-label="바로딥 · 자막과 강조 영역 확대">
+          <img src="assets/work/fd-deep.webp" alt="바로딥 · 자막과 강조 영역" width="691" height="1228" loading="lazy" decoding="async"><span aria-hidden="true"><svg><use href="#plus"></use></svg></span>
+        </button>
+        <figcaption>바로딥 · 자막과 강조 영역</figcaption>
+      </figure><figure>
+        <button class="enlarge" type="button" data-image="fd-idea" aria-haspopup="dialog" aria-label="아이오디아 × 뷰티 · 세로 구도 확대">
+          <img src="assets/work/fd-idea.webp" alt="아이오디아 × 뷰티 · 세로 구도" width="691" height="1228" loading="lazy" decoding="async"><span aria-hidden="true"><svg><use href="#plus"></use></svg></span>
+        </button>
+        <figcaption>아이오디아 × 뷰티 · 세로 구도</figcaption>
+      </figure>
+</div>
+
+      </section><section class="chapter" id="frame-desk-2">
+        <div class="chapter-text">
+          <h2><span>02</span>말은 이어 가고 화면은 제품으로</h2>
+          <div>
+            <p>히노아 영상의 12.73초부터는 제품을 비춥니다. 원본 영상의 99.88초 장면과 49.62초에 시작한 대사를 따로 선택했습니다. 다음 컷에서는 말하는 시점에 맞춰 핵심 단어의 색을 바꿨습니다.</p>
+
+          </div>
+        </div>
+        <div class="chapter-art timing">
+  <figure>
+        <button class="enlarge" type="button" data-image="fd-hinoa" aria-haspopup="dialog" aria-label="히노아 V7 · 15초대의 제품 컷과 강조 자막 확대">
+          <img src="assets/work/fd-hinoa.webp" alt="히노아 V7 · 15초대의 제품 컷과 강조 자막" width="691" height="1228" loading="lazy" decoding="async"><span aria-hidden="true"><svg><use href="#plus"></use></svg></span>
+        </button>
+        <figcaption>히노아 V7 · 15초대의 제품 컷과 강조 자막</figcaption>
+      </figure><div class="edit-notes">
+      <span class="micro">HINOA V7 &nbsp; / &nbsp; CUT 07</span>
+      <h3>화면과 대사의 시작점을 따로 잡았습니다.</h3>
+      <dl><div><dt>원본 영상</dt><dd>99.88초</dd></div><div><dt>원본 음성</dt><dd>49.62초</dd></div><div><dt>완성본 자막</dt><dd>12.73 – 15.03초</dd></div></dl>
+      <p>“편백수를 고함량으로 넣은”</p>
+      <p>다음 자막이 나타날 때 제품 화면을 유지한 채 강조할 단어에 노란색을 입혔습니다.</p>
+    </div>
+</div>
+        <div class="caption-lab">
+  <div class="cap-stage">
+    <div hidden data-still="0">
+      <img src="assets/work/fd-seven.webp" alt="히노아 07번 컷의 제품 원본 프레임" width="960" height="1706" loading="lazy" decoding="async">
+    </div><div data-still="1">
+      <img src="assets/work/fd-eight.webp" alt="히노아 08번 컷의 제품 원본 프레임" width="960" height="1706" loading="lazy" decoding="async">
+    </div>
+    <span class="cap-lines" aria-live="polite"><strong>80% 편백수</strong>를 넣었고요</span>
+  </div>
+  <div class="cap-controls">
+    <span class="micro">FRAME DESK &nbsp; / &nbsp; CAPTION TEST</span>
+    <h3>두 컷의 자막을 편집해 보세요.</h3>
+    <p>히노아 원본 영상의 두 장면과 실제 편집값으로 재구성한 체험입니다. 별표로 감싼 문구에 강조색이 적용됩니다.</p>
+    <div role="group" class="cue-buttons" aria-label="편집할 컷 선택">
+      <button type="button" data-cue="0" data-text="편백수를 고함량으로 넣은" aria-pressed="false">07번 컷 <small>12.73 – 15.03초</small></button><button type="button" data-cue="1" data-text="*80% 편백수*를 넣었고요" aria-pressed="true">08번 컷 <small>15.03 – 17.67초</small></button>
+    </div>
+    <label>자막 문구<input type="text" maxlength="32" value="*80% 편백수*를 넣었고요" autocomplete="off" spellcheck="false"></label>
+    <div class="ranges">
+      <label>크기 <output>60 px</output><input type="range" name="size" min="32" max="86" value="60"></label>
+      <label>위치 <output>73.6%</output><input type="range" name="y" min="20" max="82" step=".1" value="73.6"></label>
+    </div>
+    <button type="button" class="restore-cap">원래 편집값으로 ↺</button>
+  </div>
+</div>
+      </section><section class="chapter" id="frame-desk-3">
+        <div class="chapter-text">
+          <h2><span>03</span>자동 배치 뒤에 남는 세 구간</h2>
+          <div>
+            <p>로고는 화면 상단 중앙에 두되 닥터스터치 편집본에서는 인터뷰이의 얼굴과 겹치는 세 구간만 왼쪽으로 옮겼습니다. 컷별 설정을 저장하고 출력한 뒤 검은 프레임, 음성과 영상 길이 차이를 검사했습니다.</p>
+
+          </div>
+        </div>
+        <div class="chapter-art quality">
+  <figure>
+        <button class="enlarge" type="button" data-image="fd-touch" aria-haspopup="dialog" aria-label="닥터스터치 V3 · 기본 위치가 적용된 제품 컷 확대">
+          <img src="assets/work/fd-touch.webp" alt="닥터스터치 V3 · 기본 위치가 적용된 제품 컷" width="691" height="1228" loading="lazy" decoding="async"><span aria-hidden="true"><svg><use href="#plus"></use></svg></span>
+        </button>
+        <figcaption>닥터스터치 V3 · 기본 위치가 적용된 제품 컷</figcaption>
+      </figure><div class="edit-notes">
+      <span class="micro">DRS TOUCH V3 &nbsp; / &nbsp; LOGO POSITION</span>
+      <h3>왼쪽 위로 옮긴 구간</h3>
+      <dl><div><dt>01</dt><dd>07.97 – 09.90초</dd></div><div><dt>02</dt><dd>14.03 – 15.10초</dd></div><div><dt>03</dt><dd>18.67 – 22.50초</dd></div></dl>
+      <p>최신 검토본 네 편 모두 영상과 음성의 길이 차이가 0ms로 기록됐습니다. 마지막에는 자막을 직접 읽고 제품이 가려지지 않는지 확인했습니다.</p>
+    </div>
+</div>
+
+      </section>
+
+    <div class="related"><a href="fx-atelier.html">직접 만든 이미지 효과 도구 FX ATELIER ↗</a></div>
+    <div class="continue">
+      <a href="index.html#work" class="case-link">대표 작업 목록</a>
+      <a href="my-labs.html">Next <b>MY, Labs</b> <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+    </div>
+  </main>
+
+  <footer id="contact">
+    <img class="peek" src="assets/work/mabit-hand.webp" width="1440" height="1552" alt="" loading="lazy">
+    <div class="invitation reveal">
+      <p>채용 및 프로젝트 문의</p>
+      <h2 lang="en">Let’s talk<span>.</span></h2>
+      <div class="address">
+        <a class="link" href="mailto:thanks6@naver.com">thanks6@naver.com</a>
+        <button class="circle copy" aria-label="이메일 주소 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M5 16H4.8A1.8 1.8 0 013 14.2V5a2 2 0 012-2h9a2 2 0 012 2v.5"></path></svg></button>
+      </div>
+      <span class="feedback" role="status"></span>
+    </div>
+    <div class="end">
+      <a class="logo" href="#top" aria-label="맨 위로"><svg><use href="#monogram"></use></svg></a>
+      <small>©2026 Jung Young Il</small>
+      <a class="link" href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <dialog id="project" aria-labelledby="case-name">
+    <div class="case-top">
+      <span class="case-index" aria-live="polite"></span>
+      <div class="sizes" role="group" aria-label="화면 크기 전환">
+        <button type="button" data-size="desktop" aria-pressed="true" aria-label="PC 화면 보기" title="PC 화면"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M12 17v4M7.5 21h9"></path></svg></button>
+        <button type="button" data-size="mobile" aria-pressed="false" aria-label="모바일 화면 보기" title="모바일 화면"><svg viewBox="0 0 24 24"><rect x="6" y="1.5" width="12" height="21" rx="2"></rect><path d="M11 19.5h2"></path></svg></button>
+      </div>
+      <button class="close circle" aria-label="상세 닫기" autofocus><svg><use href="#plus"></use></svg></button>
+    </div>
+    <div class="case-body"></div>
+    <div class="case-end"><button class="next-project" type="button">다음 프로젝트 <b></b></button></div>
+  </dialog>
+  <dialog id="zoom" aria-label="작업 이미지 크게 보기">
+    <button class="circle zoom-close" type="button" aria-label="확대 닫기" autofocus><svg aria-hidden="true"><use href="#plus"></use></svg></button>
+    <div class="zoom-canvas"></div>
+  </dialog>
+</body></html>

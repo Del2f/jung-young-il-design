@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { stories } from './src/stories.mjs';
 const base = 'dist/';
 const read = f=>fs.readFileSync(base+f,'utf8');
-const url = file => 'data:'+({svg:'image/svg+xml',webp:'image/webp',woff2:'font/woff2'}[file.split('.').pop()])+';base64,'+fs.readFileSync(base+file).toString('base64');
+const url = file => 'data:'+({mp4:'video/mp4',svg:'image/svg+xml',webp:'image/webp',woff2:'font/woff2'}[file.split('.').pop()])+';base64,'+fs.readFileSync(base+file).toString('base64');
 let html=read('index.html');
 // For the portable file each story remains a separate view with browser history.
 const chapters = stories.map(({slug}) => {
@@ -14,6 +14,8 @@ html = html.replace('</main>', '</main>\n'+chapters.join('\n'))
   .replaceAll('href="index.html#','href="#')
   .replace(/href="([\w-]+)\.html"/g,'href="#story-$1"')
   .replace(/src="assets\/work\/([\w-]+)\.webp"/g,'data-art="$1"');
+html=html.replace(/poster="assets\/work\/([\w-]+)\.webp"/g,'data-poster="$1"')
+  .replace(/src="assets\/clips\/([\w-]+)\.mp4"/g,'data-clip="$1"');
 const scripts=[];
 html=html.replace(/<script defer src="([^"]+)"><\/script>/g,(_,p)=>{scripts.push(read(p));return ''})
   .replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,p)=>'<style>'+read(p)+'</style>')
@@ -25,6 +27,9 @@ for (const p of ['assets','assets/work']) {
     if (!file.endsWith('.webp') || (p==='assets'&&!['moru','yeon','sono','stride'].includes(file.slice(0,-5)))) continue;
     data[file.slice(0,-5)] = url(p+'/'+file);
   }
+}
+for (const file of fs.readdirSync(base+'assets/clips')) {
+  if (file.endsWith('.mp4')) data[file]=url('assets/clips/'+file);
 }
 scripts.push(fs.readFileSync('src/offline.js','utf8'));
 const js = scripts.join('\n;\n')

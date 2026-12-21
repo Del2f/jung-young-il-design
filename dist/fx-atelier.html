@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>FX ATELIER · 시안을 비교하려고 만든 웹 편집기 — 정영일</title>
-  <meta name="description" content="한 장씩 효과를 바꾸다 보면 처음 봤던 질감이 잘 기억나지 않았습니다. 웹디자이너로서 필요한 기능을 정리하고 Claude와 함께 이미지에 특수효과를 입히는 사이트를 직접 만들었습니다.">
+  <title>FX ATELIER · 웹디자이너가 직접 만든 이미지 효과 사이트 — 정영일</title>
+  <meta name="description" content="한 장씩 효과를 바꾸다 보면 처음 봤던 질감이 잘 기억나지 않았습니다. 비교·레이어·저장을 먼저 설계하고, Claude와 대화하며 브라우저에서 작동하는 편집기를 구현했습니다. 쁘띠박스 포스터와 마이베스룸 피드에 직접 사용했습니다.">
   <meta name="theme-color" content="#f7f7f4">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/inter.woff2" as="font" crossorigin>
@@ -14,12 +14,14 @@
   <link rel="stylesheet" href="portfolio.css">
   <link rel="stylesheet" href="features.css">
   <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="collections.css">
   <script defer src="concepts.js"></script>
   <script defer src="media.js"></script>
   <script defer src="work.js"></script>
   <script defer src="projects.js"></script>
   <script defer src="main.js"></script>
   <script defer src="motion.js"></script>
+  <script defer src="collections.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#article">본문 바로 보기</a>
@@ -62,7 +64,7 @@
       <div class="chapters">
         <a href="#fx-atelier-1">편집 기능</a><a href="#fx-atelier-2">적용 결과</a>
       </div>
-      <span>02 / 03</span>
+      <span>02 / 09</span>
     </nav>
     <div class="opening">
       <div>
@@ -70,11 +72,19 @@
         <h1>FX ATELIER</h1>
       </div>
       <div>
-        <h2>시안을 비교하려고 만든 웹 편집기</h2>
-        <p>한 장씩 효과를 바꾸다 보면 처음 봤던 질감이 잘 기억나지 않았습니다. 웹디자이너로서 필요한 기능을 정리하고 Claude와 함께 이미지에 특수효과를 입히는 사이트를 직접 만들었습니다.</p>
+        <h2>웹디자이너가 직접 만든 이미지 효과 사이트</h2>
+        <p>한 장씩 효과를 바꾸다 보면 처음 봤던 질감이 잘 기억나지 않았습니다. 비교·레이어·저장을 먼저 설계하고, Claude와 대화하며 브라우저에서 작동하는 편집기를 구현했습니다. 쁘띠박스 포스터와 마이베스룸 피드에 직접 사용했습니다.</p>
       </div>
     </div>
-    <div class="story-cover"><img src="assets/work/fx-screen.webp" alt="쁘띠박스 포스터에 여러 효과를 적용해 비교하는 실제 편집 화면" width="1590" height="837" loading="eager" decoding="async"></div>
+    <div class="story-cover ">
+    <img src="assets/work/fx-screen.webp" alt="쁘띠박스 포스터에 여러 효과를 적용해 비교하는 실제 편집 화면" width="1590" height="837" loading="eager" decoding="async">
+
+  </div>
+<div class="fx-notes">
+    <div><b>01</b><h2>디자인 문제 정의</h2><p>같은 원본을 여러 번 내보내지 않고 효과의 차이를 한눈에 비교하고 싶었습니다.</p></div>
+    <div><b>02</b><h2>Claude와 웹 구현</h2><p>프리셋을 누르고 효과를 겹쳐 강도를 바꾸는 순서를 정했습니다. 실제 포스터를 넣어 보며 레이어 편집과 저장 기능을 다듬었습니다.</p></div>
+    <div><b>03</b><h2>실제 피드에 적용</h2><p>칫솔과 바디워시에 다른 조합을 적용하고 결과를 저장했습니다.</p><a class="case-link" href="#project/fx-atelier" aria-haspopup="dialog">작업 화면과 비교 데모 열기 ↗</a></div>
+  </div>
     <section class="chapter" id="fx-atelier-1">
         <div class="chapter-text">
           <h2><span>01</span>비교하고, 겹치고, 저장하기</h2>
@@ -84,31 +94,47 @@
           </div>
         </div>
         <div class="chapter-art two">
-          <figure><button class="enlarge" type="button" data-image="fx-brush-ui" aria-haspopup="dialog" aria-label="칫솔 · 효과 레이어 편집 확대">
-              <img src="assets/work/fx-brush-ui.webp" alt="칫솔 · 효과 레이어 편집" width="1590" height="837" loading="lazy" decoding="async"><span aria-hidden="true"><svg><use href="#plus"></use></svg></span>
-            </button><figcaption>칫솔 · 효과 레이어 편집</figcaption></figure><figure><button class="enlarge" type="button" data-image="fx-wash-ui" aria-haspopup="dialog" aria-label="바디워시 · 전체 강도 조절 확대">
-              <img src="assets/work/fx-wash-ui.webp" alt="바디워시 · 전체 강도 조절" width="1590" height="837" loading="lazy" decoding="async"><span aria-hidden="true"><svg><use href="#plus"></use></svg></span>
-            </button><figcaption>바디워시 · 전체 강도 조절</figcaption></figure>
-        </div>
+  <figure>
+        <button class="enlarge" type="button" data-image="fx-brush-ui" aria-haspopup="dialog" aria-label="칫솔 · 효과 레이어 편집 확대">
+          <img src="assets/work/fx-brush-ui.webp" alt="칫솔 · 효과 레이어 편집" width="1590" height="837" loading="lazy" decoding="async"><span aria-hidden="true"><svg><use href="#plus"></use></svg></span>
+        </button>
+        <figcaption>칫솔 · 효과 레이어 편집</figcaption>
+      </figure><figure>
+        <button class="enlarge" type="button" data-image="fx-wash-ui" aria-haspopup="dialog" aria-label="바디워시 · 전체 강도 조절 확대">
+          <img src="assets/work/fx-wash-ui.webp" alt="바디워시 · 전체 강도 조절" width="1590" height="837" loading="lazy" decoding="async"><span aria-hidden="true"><svg><use href="#plus"></use></svg></span>
+        </button>
+        <figcaption>바디워시 · 전체 강도 조절</figcaption>
+      </figure>
+</div>
+
       </section><section class="chapter" id="fx-atelier-2">
         <div class="chapter-text">
           <h2><span>02</span>흰 제품 두 가지, 서로 다른 질감</h2>
           <div>
-            <p>칫솔은 손잡이와 칫솔모가 배경과 분리되도록 흑백 면을 나눴습니다. 바디워시는 타일 위의 반사광에 블룸과 필름 입자를 더했습니다. 두 이미지 모두 같은 도구에서 4:5 비율로 내보냈습니다.</p>
+            <p>칫솔은 가우시안 블러, RGB 시프트, 픽셀 스트레치와 필름 입자를 겹쳐 흑백의 경계를 흔들었습니다. 바디워시는 필름 톤에 블룸과 입자를 더한 뒤 타일의 반사광이 남도록 전체 강도를 50%로 낮췄습니다. 두 이미지 모두 같은 도구에서 4:5 비율로 내보냈습니다.</p>
             <a class="case-link" aria-haspopup="dialog" href="#project/fx-atelier">편집 화면과 비교 데모 열기 <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="chapter-art results">
-          <figure><button class="enlarge" type="button" data-image="fx-brush" aria-haspopup="dialog" aria-label="칫솔 · 1080 × 1350 확대">
-              <img src="assets/work/fx-brush.webp" alt="칫솔 · 1080 × 1350" width="1080" height="1350" loading="lazy" decoding="async"><span aria-hidden="true"><svg><use href="#plus"></use></svg></span>
-            </button><figcaption>칫솔 · 1080 × 1350</figcaption></figure><figure><button class="enlarge" type="button" data-image="fx-wash" aria-haspopup="dialog" aria-label="바디워시 · 1080 × 1350 확대">
-              <img src="assets/work/fx-wash.webp" alt="바디워시 · 1080 × 1350" width="1080" height="1350" loading="lazy" decoding="async"><span aria-hidden="true"><svg><use href="#plus"></use></svg></span>
-            </button><figcaption>바디워시 · 1080 × 1350</figcaption></figure>
-        </div>
+  <figure>
+        <button class="enlarge" type="button" data-image="fx-brush" aria-haspopup="dialog" aria-label="칫솔 · 1080 × 1350 확대">
+          <img src="assets/work/fx-brush.webp" alt="칫솔 · 1080 × 1350" width="1080" height="1350" loading="lazy" decoding="async"><span aria-hidden="true"><svg><use href="#plus"></use></svg></span>
+        </button>
+        <figcaption>칫솔 · 1080 × 1350</figcaption>
+      </figure><figure>
+        <button class="enlarge" type="button" data-image="fx-wash" aria-haspopup="dialog" aria-label="바디워시 · 1080 × 1350 확대">
+          <img src="assets/work/fx-wash.webp" alt="바디워시 · 1080 × 1350" width="1080" height="1350" loading="lazy" decoding="async"><span aria-hidden="true"><svg><use href="#plus"></use></svg></span>
+        </button>
+        <figcaption>바디워시 · 1080 × 1350</figcaption>
+      </figure>
+</div>
+
       </section>
+
+
     <div class="continue">
       <a href="index.html#work" class="case-link">대표 작업 목록</a>
-      <a href="petite-box.html">Next <b>Petite Box</b> <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+      <a href="frame-desk.html">Next <b>Frame Desk</b> <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
     </div>
   </main>
 

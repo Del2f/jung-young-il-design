@@ -1,0 +1,40 @@
+---
+import Plate from './Plate.astro';
+const {part}=Astro.props;
+const {type,art}=part;
+---
+<div class={'chapter-art '+type}>
+  {type==='compare' ? <figure class="wipe">
+    <div class="wipe-art">
+      {art.map(([key,label])=><Plate name={key} alt={label}/>)}
+      <span aria-hidden="true">↔</span>
+      <input type="range" min="0" max="100" value="50" aria-label="보정 전후 경계 이동" />
+    </div>
+    <figcaption><span>{art[0][1]}</span><span>좌우로 밀어 비교</span><span>{art[1][1]}</span></figcaption>
+  </figure> : <>
+    {type==='sequence' && <div role="group" class="still-select" aria-label="브랜드 필름 장면 선택">{art.map(([key,label],i)=><button type="button" aria-pressed={i===0?'true':'false'} aria-controls={'still-'+key}>{label}</button>)}</div>}
+    {art.map(([key,caption],i)=>
+      <figure hidden={type==='sequence' && i>0} id={type==='sequence'?'still-'+key:undefined}>
+        {part.video ? <video src={'assets/clips/'+key+'.mp4'} poster={'assets/work/'+key+'.webp'} muted controls playsinline preload="none" aria-label={caption+' · 무음'}/> :
+        <button class="enlarge" type="button" data-image={key} aria-haspopup="dialog" aria-label={caption+' 확대'}>
+          <Plate name={key} alt={caption} /><span aria-hidden="true"><svg><use href="#plus"/></svg></span>
+        </button>}
+        <figcaption>{caption}</figcaption>
+      </figure>
+    )}
+    {type==='timing' && <div class="edit-notes">
+      <span class="micro">HINOA V7 &nbsp; / &nbsp; CUT 07</span>
+      <h3>화면과 대사의 시작점을 따로 잡았습니다.</h3>
+      <dl><div><dt>원본 영상</dt><dd>99.88초</dd></div><div><dt>원본 음성</dt><dd>49.62초</dd></div><div><dt>완성본 자막</dt><dd>12.73 – 15.03초</dd></div></dl>
+      <p>“편백수를 고함량으로 넣은”</p>
+      <p>다음 자막이 나타날 때 제품 화면을 유지한 채 강조할 단어에 노란색을 입혔습니다.</p>
+    </div>}
+    {type==='quality' && <div class="edit-notes">
+      <span class="micro">DRS TOUCH V3 &nbsp; / &nbsp; LOGO POSITION</span>
+      <h3>왼쪽 위로 옮긴 구간</h3>
+      <dl>{['07.97 – 09.90초','14.03 – 15.10초','18.67 – 22.50초'].map((r,i)=><div><dt>0{i+1}</dt><dd>{r}</dd></div>)}</dl>
+      <p>최신 검토본 네 편 모두 영상과 음성의 길이 차이가 0ms로 기록됐습니다. 마지막에는 자막을 직접 읽고 제품이 가려지지 않는지 확인했습니다.</p>
+    </div>}
+    {part.sync && <button type="button" class="sync pill">두 영상 함께 재생 ↻</button>}
+  </>}
+</div>
