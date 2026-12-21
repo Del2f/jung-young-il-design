@@ -1,19 +1,21 @@
-# 정영일 · Web Designer
+# 정영일 · 커머스 웹디자인 포트폴리오
 
-빌드 없이 실행하는 정적 포트폴리오입니다. 웹 서버의 문서 루트를 `dist/`로 지정하면 됩니다.
+정적 사이트의 문서 루트는 `dist/`입니다. 빌드나 패키지 설치 없이 실행할 수 있습니다. GitHub Pages의 하위 경로와 로컬 파일에서 모두 상대 경로를 사용합니다.
 
-## 사이트 수정
+## 콘텐츠
 
-- 소개와 연락처, 화면 구성은 `dist/index.html`에서 수정합니다.
-- 프로젝트 순서와 설명, 색상은 `dist/projects.js`의 `projects` 배열에서 수정합니다. 대표 이미지는 `dist/assets/프로젝트ID.webp`에 같은 이름으로 저장합니다.
-- 반응형 레이아웃과 애니메이션은 `dist/style.css`, 풍경 전환과 소리, 이메일 복사는 `dist/main.js`에서 관리합니다.
-- 하위 경로에서도 열리도록 사이트 내부 파일은 상대 경로로 연결합니다. 폰트 배포 시 `dist/assets/`의 OFL 라이선스 파일 두 개를 유지합니다.
+- `dist/work.js`에서 실무 프로젝트, 담당 범위, 공개 링크와 AI 활용 예시를 관리합니다. `id`는 `#project/fx-atelier`와 같은 상세 주소에 쓰입니다.
+- `dist/assets/work/`에는 공개용으로 선별한 WebP만 둡니다. `dist/media.js`에는 파일명에서 확장자를 뺀 키와 실제 가로·세로 픽셀 수를 기록합니다. 화면 전환을 제공할 사례에는 `device: true`와 PC·모바일 이미지 한 쌍을 가진 `screen` 블록을 지정합니다.
+- `dist/concepts.js`의 네 작업은 개인 콘셉트입니다. 실무 프로젝트와 구분하며 원래의 반응형 시안 기능을 유지합니다.
+- `dist/projects.js`는 갤러리, 상세 주소, 이미지 확대, AI 작업 단계와 FX 비교 데모를 처리합니다. 데모는 이 포트폴리오용으로 만든 예시입니다. FX ATELIER의 실제 출력물은 별도 이미지 두 장입니다.
+- 소개와 경력, 연락처는 `dist/index.html`에 있습니다. 기존 풍경 전환과 배경음은 `dist/main.js`, 기본 스타일과 실무 작업 스타일은 각각 `dist/style.css`, `dist/portfolio.css`에서 관리합니다.
+- Inter와 서명 폰트, Pretendard 1.3.9 기반으로 이름을 바꾼 한글 부분 글꼴(Jyi Sans)을 사용합니다. `dist/assets/`의 OFL 문서 세 개를 유지합니다. 추가한 글자 중 부분 글꼴에 없는 문자는 시스템 글꼴로 표시됩니다.
 
-## 확인
+## 로컬 검증
 
-Node.js 18 이상에서 저장소 루트의 `node check.mjs`를 실행합니다. 페이지 내부 링크와 로컬 파일, 프로젝트 이미지, JavaScript 문법을 검사합니다. GitHub Actions에서도 main 브랜치에 푸시하거나 풀 리퀘스트를 열 때 검사합니다.
+저장소 루트에서 Node.js 18 이상으로 `node check.mjs`를 실행합니다. 사용 중인 파일과 내부 링크, 상세 주소, 작품 데이터, WebP 픽셀 크기, JavaScript 문법을 검사합니다.
 
-로컬 서버가 필요하면 Python 3으로 `python -m http.server 8000 --bind 127.0.0.1 --directory dist`를 실행한 후 [로컬 사이트](http://127.0.0.1:8000/)를 엽니다. 모바일과 데스크톱에서 작업 상세 보기, 화면 크기 전환, 이메일 복사를 확인합니다.
+`python -m http.server 8000 --bind 127.0.0.1 --directory dist`로 [로컬 사이트](http://127.0.0.1:8000/)를 열 수 있습니다. PC와 모바일에서 목록 전환, 상세 보기, 뒤로 가기, 확대, FX 효과 조절, 이메일 복사와 동작 줄이기 설정을 확인합니다.
 
 ## GitHub Pages 자동 배포
 

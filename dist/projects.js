@@ -1,104 +1,247 @@
 (() => {
   'use strict';
-  // 콘셉트 프로젝트. 실제 작업으로 교체할 때 이 목록과 assets 폴더를 함께 수정하세요.
-  const projects = [
-    {
-      id:'stride', name:'STRIDE', category:'Digital Campaign', industry:'러닝 웨어',
-      brief:'달리는 사람의 시선이 향하는 쪽으로 사진을 넓게 쓰고, 뒤로 길게 뻗은 붉은 잔상 위에 기울어진 글자를 얹었습니다. 모바일에서는 카피를 아래로 내려 러너의 얼굴이 가려지지 않게 했습니다.',
-      headline:'Built for<br>motion.', brand:'STRIDE', menu:'Collections　  Stories　  Store',
-      caption:'SS 26　 /　 PERFORMANCE RUNNING', palette:['#d12214','#1a1918','#f7f5f2']
-    },
-    {
-      id:'moru', name:'Moru Architects', category:'Portfolio Website', industry:'건축 설계',
-      brief:'건물의 긴 처마와 수평을 이루도록 메뉴와 작품명을 배치했습니다. 설계 사무소의 이름은 가볍게 두고, 작품의 위치와 용도는 사진 아래쪽에 모아 공간을 먼저 감상할 수 있게 했습니다.',
-      headline:'House of<br>Stillness', brand:'MORU',menu:'Projects　  Studio　  Contact',
-      caption:'JEJU, KOREA　 /　 RESIDENTIAL', palette:['#24291f','#ba9f7e','#f1eee6']
-    },
-    {
-      id:'sono', name:'Sono', category:'Product Website', industry:'오디오',
-      brief:'헤드폰의 알루미늄 표면과 메시의 결을 가까이서 보여 주는 제품 소개 화면입니다. 차가운 푸른색 배경 위에 검은 글자를 두고 제품명과 특징을 한눈에 읽을 수 있게 정리했습니다.',
-      headline:'Pure<br>sound.', brand:'sono', menu:'Overview　  Specs　  Shop',
-      caption:'SONO ONE　 /　 WIRELESS HEADPHONES', palette:['#b3c8f4','#181920','#ececef']
-    },
-    {
-      id:'yeon', name:'YEON', category:'Brand Website', industry:'향수',
-      brief:'수면에 번지는 빛으로 향이 서서히 퍼지는 순간을 표현했습니다. 섬세한 세리프 글자와 넓은 여백으로 유리병의 윤곽을 살리고, 컬렉션 이름은 물결이 잔잔한 곳에 두었습니다.',
-      headline:'Amber<br><em>Veil</em>', brand:'YEON', menu:'Fragrances　  Maison　  Journal',
-      caption:'EAU DE PARFUM　 /　 THE COLLECTION',palette:['#743302','#d28631','#ffeed0']
-    }
-  ];
-  const $ = sel => document.querySelector(sel);
-  const all = sel => [...document.querySelectorAll(sel)];
-  const grid=$('.projects'), dialog=$('#project'), body=$('.case-body');
-  const motion=()=>!matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const plus='<svg aria-hidden="true"><use href="#plus"/></svg>';
-  function mock(p){
+  const $ = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const dialog = $('#project'), zoom = $('#zoom'), body = $('.case-body');
+  const sizes = all('.sizes button');
+  const motion = () => !matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const plus = '<svg aria-hidden="true"><use href="#plus"/></svg>';
+  const title = document.title;
+  const allWork = [...projects, ...studies];
+  const pad = n => String(n).padStart(2, '0');
+  const hash = p => '#project/' + p.id;
+  const fromHash = () => allWork.find(p => location.hash === hash(p));
+  let selected, opener, next;
+
+  function photo(key, alt = '', lazy = true) {
+    const [width, height] = media[key];
+    return `<img src="assets/work/${key}.webp" alt="${alt}" width="${width}" height="${height}" ${lazy ? 'loading="lazy"' : ''} decoding="async">`;
+  }
+
+  function mock(p) {
     return `<span aria-hidden="true" class="mock ${p.id}">
       <img loading="lazy" alt="" width="1536" height="1024" src="assets/${p.id}.webp">
       <span class="mock-head"><strong>${p.brand}</strong><span>${p.menu}</span><i></i></span>
       <span class="mock-text">${p.headline}</span><span class="mock-caption">${p.caption}</span>
     </span>`;
   }
-  projects.forEach((p,i)=>{
-    const item=document.createElement('button');
-    item.className='project reveal';
-    item.setAttribute('aria-label',p.name+' '+p.industry+' 웹디자인 상세 보기');
-    item.setAttribute('aria-haspopup','dialog');
-    item.innerHTML=`<span class="preview">${mock(p)}<span class="lens">View</span></span>
-      <span class="project-meta"><span class="meta-title">${p.name}</span><span class="meta-sub">${p.category}</span>${plus}</span>`;
-    item.addEventListener('click',()=>open(i));
-    const preview=item.querySelector('.preview');
-    preview.addEventListener('pointermove',e=>{
-      if(e.pointerType!=='mouse'||!motion())return;
-      const rect=preview.getBoundingClientRect();
-      preview.style.setProperty('--px',(e.clientX-rect.left)+'px');
-      preview.style.setProperty('--py',(e.clientY-rect.top)+'px');
+
+  function card(p) {
+    const concept = studies.includes(p);
+    const item = document.createElement('a');
+    item.href = hash(p);
+    item.className = 'project reveal entry-' + p.id;
+    item.setAttribute('aria-label', [p.label || p.name, concept ? '콘셉트' : p.role, '상세 보기'].join(' · '));
+    item.setAttribute('aria-haspopup', 'dialog');
+    const art = concept ? mock(p) : `<span class="cover cover-${p.id}" aria-hidden="true">${p.cover.map(key => photo(key)).join('')}</span>`;
+    item.innerHTML = `<span class="preview">${art}<span class="lens" aria-hidden="true">View ↗</span></span>
+      <span class="project-meta"><span class="meta-title">${p.name}</span><span class="meta-sub">${p.category}</span>${plus}</span>
+      ${concept ? '' : '<span class="project-label">' + p.label + '</span>'}`;
+    const preview = item.querySelector('.preview');
+    preview.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || !motion()) return;
+      const r = preview.getBoundingClientRect();
+      preview.style.setProperty('--px', (event.clientX - r.left) + 'px');
+      preview.style.setProperty('--py', (event.clientY - r.top) + 'px');
     });
-    grid.appendChild(item);
-  });
-  all('.views button').forEach(btn=>btn.onclick=()=>{
-    if(btn.dataset.view===grid.dataset.layout)return;
-    document.querySelectorAll('.project').forEach(el=>el.classList.add('visible'));
-    grid.dataset.layout=btn.dataset.view;
-    all('.views button').forEach(el=>el.setAttribute('aria-pressed',String(btn===el)));
-    if(motion())all('.project').forEach((el,i)=>el.animate([
-      {opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}
-    ],{duration:510,delay:i*60,fill:'backwards',easing:'cubic-bezier(.16,.7,.23,1)'}));
-  });
-  let selected=0, lastFocused;
-  const sizes=all('.sizes button');
-  function resize(size){
-    dialog.dataset.device=size;
-    sizes.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.size===size)));
-    if(motion())$('.display').animate([{opacity:.4,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:390,easing:'ease-out'});
+    $(concept ? '.concept-work' : '.client-work').append(item);
   }
-  sizes.forEach(el=>el.onclick=()=>resize(el.dataset.size));
-  function open(i){
-    selected=i;
-    const p=projects[i],next=projects[(i+1)%projects.length];
-    body.innerHTML=`<div class="case-intro"><div><h2 id="case-name">${p.name}</h2>
+  allWork.forEach(card);
+
+  all('.views button').forEach(button => button.addEventListener('click', () => {
+    if (button.dataset.view === $('.client-work').dataset.layout) return;
+    all('.projects').forEach(grid => grid.dataset.layout = button.dataset.view);
+    all('.views button').forEach(el => el.setAttribute('aria-pressed', String(button === el)));
+    all('.project').forEach((el, i) => {
+      el.classList.add('visible');
+      if (motion()) el.animate([{opacity:0, transform:'translateY(14px)'},{opacity:1, transform:'none'}],
+        {duration:360, delay:i*30, fill:'backwards', easing:'ease-out'});
+    });
+  }));
+
+  function changeDevice(size) {
+    dialog.dataset.device = size;
+    sizes.forEach(el => el.setAttribute('aria-pressed', String(el.dataset.size === size)));
+    all('.screen figure').forEach((fig,i) => fig.hidden = i !== Number(size === 'mobile'));
+    const display = dialog.querySelector('.display, .screen');
+    if (motion() && display) display.animate([{opacity:.5},{opacity:1}], {duration:280});
+  }
+  sizes.forEach(el => el.addEventListener('click', () => {
+    changeDevice(el.dataset.size);
+    const preview = dialog.querySelector('.display, .screen');
+    if (preview.getBoundingClientRect().top < $('.case-top').offsetHeight) preview.scrollIntoView({block:'start'});
+  }));
+
+  function visual([key, alt, caption]) {
+    return `<figure><button class="enlarge" type="button" aria-label="${caption} 확대" aria-haspopup="dialog" data-image="${key}">
+      ${photo(key,alt)}<span aria-hidden="true">${plus}</span></button><figcaption>${caption}</figcaption></figure>`;
+  }
+  function lab() {
+    return `<section class="block lab">
+      <div class="block-text"><h3><span>02</span> 사진의 질감을 직접 바꿔 보세요</h3>
+      <p>포트폴리오용으로 새로 만든 비교 예시입니다. 같은 사진에 명암과 입자 효과를 적용하고 경계선을 옮겨 원본과 비교할 수 있습니다.</p></div>
+      <div class="lab-stage">
+        <div class="lab-image">
+          ${photo('fx-sample', '마이베스룸 칫솔과 치약을 함께 놓은 제품 사진')}
+          <div class="effect" aria-hidden="true">${photo('fx-sample')}<canvas width="640" height="640"></canvas></div>
+          <span aria-hidden="true">원본</span><span aria-hidden="true">효과</span>
+          <i aria-hidden="true"></i>
+          <input type="range" aria-label="원본과 효과 비교 위치" value="47" min="0" max="100" name="split">
+        </div>
+        <div class="lab-settings">
+          <div class="lab-title"><strong>FX ATELIER</strong><span>포트폴리오 데모</span></div>
+          <label>명암 대비 <output for="contrast"></output>
+            <input type="range" id="contrast" min="65" max="170" value="132"></label>
+          <label>필름 입자 <output for="grain"></output>
+            <input type="range" id="grain" min="0" max="100" value="56"></label>
+          <label>채도 <output for="saturation"></output>
+            <input type="range" id="saturation" min="0" max="160" value="0"></label>
+          <button type="button" class="reset-fx">초기 설정으로</button>
+        </div>
+      </div></section>`;
+  }
+
+  function setupLab() {
+    const stage = $('.lab-stage');
+    const ranges = all('.lab-stage input');
+    const ctx = stage.querySelector('canvas').getContext('2d');
+    if (ctx) {
+      const noise = ctx.createImageData(640,640);
+      for (let i=0; i<noise.data.length; i+=4) {
+        const grey = Math.random()*255;
+        noise.data[i] = noise.data[i+1] = noise.data[i+2] = grey;
+        noise.data[i+3] = 255;
+      }
+      ctx.putImageData(noise,0,0);
+    }
+    function apply() {
+      const [split, contrast, grain, saturation] = ranges.map(r=>r.valueAsNumber);
+      stage.style.setProperty('--split', split+'%');
+      stage.style.setProperty('--contrast', contrast+'%');
+      stage.style.setProperty('--grain', grain/138);
+      stage.style.setProperty('--saturation', saturation+'%');
+      ranges[0].setAttribute('aria-valuetext','원본 '+split+'%, 효과 '+(100-split)+'%');
+      ranges.slice(1).forEach(r=>r.previousElementSibling.value = r.value + '%');
+    }
+    stage.addEventListener('input',apply);
+    $('.reset-fx').onclick = () => {
+      ranges.forEach(r=>r.value = r.defaultValue);
+      apply();
+    };
+    apply();
+  }
+
+  function article(p) {
+    const links = (p.links || []).map(([name, url]) =>
+      `<a class="case-link" target="_blank" rel="noopener noreferrer" href="${url}">${name} <span aria-hidden="true">↗</span><span class="sr">새 창</span></a>`).join('');
+    return `<div class="case-intro">
+      <div><p class="kicker">${p.category}　/　${p.year}</p><h2 id="case-name">${p.name}</h2>
+      <p class="case-type">${p.label}</p></div>
+      <div class="brief"><h3>${p.summary}</h3><p>${p.brief}</p><p class="role">담당　${p.role}</p>
+      ${links ? '<div class="external">' + links + '</div>' : ''}</div></div>
+      ${p.blocks.map((b,i) => `<section class="block ${i === 0 ? 'lead-block' : ''}">
+        <div class="block-text"><h3><span>${pad(i+1)}</span> ${b.title}</h3><p>${b.copy}</p></div>
+        <div class="plates ${b.layout}">${b.images.map(visual).join('')}</div></section>`).join('')}
+      ${p.id === 'fx-atelier' ? lab() : ''}`;
+  }
+  function study(p) {
+    return `<div class="case-intro"><div><h2 id="case-name">${p.name}</h2>
       <p class="case-type">${p.industry}　 /　 ${p.category}</p></div>
       <div class="brief"><p>${p.brief}</p>
         <div class="swatches" aria-label="사용 색상">${p.palette.map(c=>'<span style="--swatch:'+c+'">'+c.toUpperCase()+'</span>').join('')}</div>
       </div></div>
       <div class="display" role="img" aria-label="${p.name} 콘셉트 홈페이지 시안">${mock(p)}</div>`;
-    $('.next-project b').textContent=next.name;
-    if(!dialog.open){
-      lastFocused=grid.children[i];
+  }
+
+  function show(p) {
+    const concept = studies.includes(p);
+    const group = concept ? studies : projects;
+    const i = group.indexOf(p);
+    next = group[(i+1) % group.length];
+    selected = p;
+    document.title = (p.label || p.name) + ' — 정영일';
+    $('.case-index').textContent = (concept ? 'Concept' : 'Work') + '　' + pad(i+1) + ' / ' + pad(group.length);
+    $('.sizes').hidden = !(concept || p.device);
+    body.innerHTML = concept ? study(p) : article(p);
+    $('.next-project b').textContent = next.name;
+    if (!dialog.open) {
       document.documentElement.classList.add('locked');
       dialog.showModal();
-      resize(matchMedia('(max-width:650px)').matches?'mobile':'desktop');
-    }else{
-      $('.close').focus({preventScroll:true});
-      if(motion())body.animate([{opacity:.1},{opacity:1}],{duration:480});
     }
-    dialog.scrollTop=0;
+    if (p.id === 'fx-atelier') setupLab();
+    changeDevice(matchMedia('(max-width:650px)').matches ? 'mobile' : 'desktop');
+    dialog.scrollTop = 0;
+    $('.close').focus({preventScroll:true});
   }
-  $('.next-project').onclick=()=>open((selected+1)%projects.length);
-  $('.close').onclick=()=>dialog.close();
-  dialog.addEventListener('close',()=>{
-    document.documentElement.classList.remove('locked');
-    body.replaceChildren();
-    lastFocused?.focus({preventScroll:true});
+  function syncProject() {
+    if (zoom.open) zoom.close();
+    const p = fromHash();
+    if (p) {
+      if (selected !== p) show(p);
+    } else if (dialog.open) {
+      dialog.close();
+      document.documentElement.classList.remove('locked');
+      body.replaceChildren();
+      document.title = title;
+      selected = undefined;
+      opener?.focus({preventScroll:true});
+      opener = undefined;
+    }
+  }
+  function visit(fragment, replace = false) {
+    if (location.protocol === 'file:') {
+      // 로컬 문서에서 History API를 제한하는 브라우저도 지원합니다.
+      if (replace) location.replace(fragment);
+      else location.hash = fragment;
+    } else if (replace) {
+      history.replaceState(history.state, '', fragment);
+    } else {
+      history.pushState({portfolio:true}, '', fragment);
+    }
+    syncProject();
+  }
+  // 상세를 한 번 열면 '다음 프로젝트'를 몇 번 눌러도 뒤로 가기 한 번에 목록으로 돌아갑니다.
+  document.addEventListener('click', event => {
+    const a = event.target.closest('a[href^="#project/"]');
+    if (!a || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    opener = a;
+    visit(a.hash);
   });
+  $('.next-project').addEventListener('click', () => {
+    visit(hash(next), true);
+  });
+  function exit() {
+    if (opener || history.state?.portfolio) history.back();
+    else {
+      visit('#work', true);
+      $('#work').scrollIntoView({behavior:'instant'});
+    }
+  }
+  $('.close').addEventListener('click', exit);
+  dialog.addEventListener('cancel', event => { event.preventDefault(); exit(); });
+  window.addEventListener('popstate', syncProject);
+  window.addEventListener('hashchange', syncProject);
+  syncProject();
+
+  body.addEventListener('click', event => {
+    const button = event.target.closest('.enlarge');
+    if (!button) return;
+    $('.zoom-canvas').innerHTML = photo(button.dataset.image, button.querySelector('img').alt, false);
+    zoom.showModal();
+    zoom.scrollTop = 0;
+    zoom.scrollLeft = (zoom.scrollWidth - zoom.clientWidth) / 2;
+  });
+  zoom.addEventListener('click', () => zoom.close());
+  zoom.addEventListener('close', () => $('.zoom-canvas').replaceChildren());
+
+  function example(id) {
+    const sample = processExamples[id];
+    all('.steps button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sample===id)));
+    $('#sample').innerHTML = `<div class="sample-art ${id}">${sample.images.map(([key,alt])=>photo(key,alt)).join('')}</div>
+      <figcaption><strong>${sample.title}</strong>${sample.text}</figcaption>`;
+    if (motion()) $('.sample-art').animate([{opacity:.4},{opacity:1}],{duration:280});
+  }
+  all('.steps button').forEach(b=>b.addEventListener('click',()=>example(b.dataset.sample)));
+  example('plan');
 })();

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>정영일 — JUNG YOUNG IL · Web Designer</title>
-  <meta name="description" content="웹 디자이너 정영일의 포트폴리오. 브랜드 웹사이트, 디지털 캠페인, 제품 페이지 디자인을 소개합니다.">
+  <title>정영일 · 커머스 웹디자이너 — Jung Young Il</title>
+  <meta name="description" content="웹디자이너 정영일의 커머스 포트폴리오. 마이베스룸 공식몰, AI로 직접 만든 이미지 효과 도구 FX ATELIER, 뷰티오라와 쁘띠박스의 디자인 작업을 소개합니다.">
   <meta name="theme-color" content="#1457ac">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/inter.woff2" as="font" crossorigin>
@@ -12,6 +12,10 @@
   <link rel="preload" href="assets/landscape.webp" as="image" media="(aspect-ratio > 4/5)">
   <link rel="preload" href="assets/alpine-mobile.webp" as="image" media="(max-aspect-ratio:4/5)">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <script defer src="concepts.js"></script>
+  <script defer src="media.js"></script>
+  <script defer src="work.js"></script>
   <script defer src="projects.js"></script>
   <script defer src="main.js"></script>
 </head>
@@ -41,6 +45,7 @@
     <a class="logo" href="#home" aria-label="정영일 홈"><svg aria-hidden="true"><use href="#monogram"/></svg></a>
     <nav aria-label="주 메뉴" id="nav">
       <a href="#work" class="link">Work</a>
+      <a href="#process" class="link">AI Process</a>
       <a href="#about" class="link">About</a>
       <a href="#contact" class="link">Contact</a>
     </nav>
@@ -75,8 +80,8 @@
       </div>
       <div class="shade"></div>
       <div class="hero-tools">
-        <div class="edition"><svg aria-hidden="true"><use href="#spark"/></svg><span>Portfolio ©2026</span></div>
-        <a class="explore" href="#work"><span>Scroll to explore</span><i aria-hidden="true"></i></a>
+        <div class="edition"><svg aria-hidden="true"><use href="#spark"/></svg><span>정영일 <span>©2026</span></span></div>
+        <a class="explore" href="#work"><span>작업 보기</span><i aria-hidden="true"></i></a>
         <div class="switcher" role="group" aria-label="배경 전환">
           <span class="count" aria-hidden="true"><b>01</b><i></i><span>03</span></span>
           <button class="circle prev" aria-label="이전 풍경"><svg><use href="#chevron"/></svg></button>
@@ -90,15 +95,40 @@
       <div class="work-head reveal">
         <div>
           <h2 lang="en">Selected Work<span class="dot">.</span></h2>
-          <p class="section-info">웹디자인 콘셉트 프로젝트</p>
+          <p class="section-info">공식몰 · AI 디자인 도구 · 브랜드 · 촬영</p>
         </div>
         <div class="views" role="group" aria-label="작업 보기 방식">
           <button aria-label="그리드로 보기" aria-pressed="true" data-view="grid"><svg viewBox="0 0 20 20"><path d="M1 1h7.5v7.5H1zM11.5 1H19v7.5h-7.5zM1 11.5h7.5V19H1zM11.5 11.5H19V19h-7.5z"/></svg></button>
           <button aria-label="목록으로 보기" aria-pressed="false" data-view="list"><svg viewBox="0 0 20 20"><path d="M0 2h20v2H0zM0 9h20v2H0zM0 16h20v2H0z"/></svg></button>
         </div>
       </div>
-      <div class="projects" data-layout="grid"></div>
-      <noscript><p>프로젝트를 자세히 보려면 자바스크립트를 켜 주세요.</p></noscript>
+      <div class="projects client-work" data-layout="grid"></div>
+      <details class="studies">
+        <summary><span>Concept studies <small>개인 웹디자인 시안 4선</small></span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+        <div class="projects concept-work" data-layout="grid"></div>
+      </details>
+      <noscript><p>작업 상세 보기에는 자바스크립트가 필요합니다. 공개 사이트는 아래에서 볼 수 있습니다.</p>
+      <a href="https://www.mybathroom.co.kr/">마이베스룸 공식몰 ↗</a> · <a href="https://beautyora.kr/">뷰티오라 ↗</a></noscript>
+    </section>
+
+    <section id="process" class="section process" aria-labelledby="process-title">
+      <div class="process-heading reveal">
+        <h2 lang="en" id="process-title">AI in practice<span class="dot">.</span></h2>
+        <p>마이베스룸 1450 차콜 치약</p>
+      </div>
+      <div class="process-layout reveal">
+        <div class="process-copy">
+          <h3>AI로 만든 제품 시안,<br>원본과 나란히 놓고 봅니다.</h3>
+          <p>치약 튜브의 글자가 흐려지거나 앞뒷면이 바뀌면 제품을 정확하게 보여줄 수 없습니다. 기획부터 이미지 검수까지 단계마다 확인할 기준을 정했습니다.</p>
+          <div class="steps" role="group" aria-label="작업 단계별 예시">
+            <button type="button" aria-pressed="true" aria-controls="sample" data-sample="plan"><span>01</span>상세페이지 기획</button>
+            <button type="button" aria-pressed="false" aria-controls="sample" data-sample="source"><span>02</span>제품 기준 정리</button>
+            <button type="button" aria-pressed="false" aria-controls="sample" data-sample="draft"><span>03</span>시안 비교와 검수</button>
+          </div>
+          <div class="process-links"><a class="case-link" href="#project/charcoal">상세페이지 개편 <span aria-hidden="true">↗</span></a><a href="#project/fx-atelier" class="case-link">FX ATELIER 체험 <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <figure id="sample" aria-live="polite" aria-atomic="true"></figure>
+      </div>
     </section>
 
     <section id="about" class="section about">
@@ -111,12 +141,16 @@
         </div>
         <div class="about-text">
           <h2 class="reveal" lang="en">About me<span class="dot">.</span></h2>
-          <h3 class="reveal">안녕하세요.<br>웹 디자이너 정영일입니다.</h3>
-          <p class="bio reveal">사진 한 장의 분위기부터 버튼을 눌렀을 때의 작은 움직임까지, 브랜드의 인상이 화면 곳곳에 이어지도록 웹사이트를 디자인합니다.</p>
+          <h3 class="reveal">커머스 웹디자이너 정영일입니다.</h3>
+          <p class="bio reveal">쇼핑몰에서 상품을 고르고 사진을 찍고 고객의 질문에 직접 답했습니다. 지금도 상세페이지를 만들 때면 고객이 어떤 정보를 알아야 제품을 고를 수 있을지 먼저 생각합니다.</p>
+          <div class="experience reveal">
+            <div><span>최근 프로젝트 · 2025 — 2026</span><b>마이베스룸 · 뷰티오라 · 쁘띠박스</b><p>공식몰 UI, 입점 랜딩페이지, 브랜드 소개서와 매장 그래픽을 디자인했습니다.</p></div>
+            <div><span>2016.04 — 2022.06</span><b>퍼스트엔트레이드 · 디자인 주임</b><p>6년 3개월간 웹디자인과 쇼핑몰 MD를 겸했습니다. 상품 소싱과 매출 분석, 촬영·편집, 자사몰과 오픈마켓 운영을 맡았습니다.</p></div>
+          </div>
           <div class="methods reveal">
-            <details><summary>브랜드 웹사이트<svg><use href="#plus"/></svg></summary><p>브랜드를 가장 잘 보여 주는 이미지와 문장부터 고릅니다. 첫 화면의 인상이 다음 페이지까지 이어지도록 글자와 색, 여백의 기준을 정합니다.</p></details>
-            <details><summary>반응형 UI 디자인<svg><use href="#plus"/></svg></summary><p>작은 화면에서 가장 먼저 읽혀야 할 내용을 정하고, 한 손으로도 다음 작업을 편하게 할 수 있도록 메뉴와 버튼을 배치합니다.</p></details>
-            <details><summary>인터랙션 디자인<svg><use href="#plus"/></svg></summary><p>스크롤에 따라 사진의 깊이를 바꾸거나 선택한 항목을 부드럽게 펼쳐, 사용자가 보고 있던 곳과 다음 화면 사이의 관계를 보여 줍니다.</p></details>
+            <details><summary>웹디자인과 퍼블리싱<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Figma에서 화면의 우선순위를 정하고 HTML, CSS, JavaScript로 시안을 확인합니다. 카페24에서는 상품 목록과 상세 탭, 로그인 화면을 실제 구매 순서에 맞춰 다듬었습니다.</p></details>
+            <details><summary>촬영과 콘텐츠 제작<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>착용 사진과 제품의 구조를 보여 주는 컷을 직접 촬영했습니다. Lightroom과 Photoshop으로 사진을 보정하고 Premiere Pro로 채널에 맞게 영상을 편집합니다.</p></details>
+            <details><summary>디자인 요청과 운영 개선<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>여러 팝업의 인쇄물 요청이 겹쳐 노션에서 행사명과 제작물 종류, 마감일을 한 건씩 받도록 정리했습니다. 뷰티오라 운영센터에서는 자주 찾는 상품과 자료를 앞에 두고, 가끔 쓰는 기능은 별도 탭으로 분리했습니다.</p></details>
           </div>
         </div>
       </div>
@@ -126,7 +160,7 @@
   <footer id="contact">
     <img class="sunset" src="assets/coast.webp" alt="" loading="lazy">
     <div class="invitation reveal">
-      <p>프로젝트 문의 및 협업</p>
+      <p>채용 및 프로젝트 문의</p>
       <h2 lang="en">Let’s talk<span>.</span></h2>
       <div class="address">
         <a class="link" href="mailto:thanks6@naver.com">thanks6@naver.com</a>
@@ -143,15 +177,19 @@
 
   <dialog id="project" aria-labelledby="case-name">
     <div class="case-top">
-      <span>Concept Project</span>
-      <div class="sizes" role="group" aria-label="시안 미리보기">
-        <button data-size="desktop" aria-pressed="true" aria-label="데스크톱 시안"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7.5 21h9"/></svg></button>
-        <button data-size="mobile" aria-pressed="false" aria-label="모바일 시안"><svg viewBox="0 0 24 24"><rect x="6" y="1.5" width="12" height="21" rx="2"/><path d="M11 19.5h2"/></svg></button>
+      <span class="case-index" aria-live="polite"></span>
+      <div class="sizes" role="group" aria-label="화면 크기 전환">
+        <button type="button" data-size="desktop" aria-pressed="true" aria-label="PC 화면 보기" title="PC 화면"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7.5 21h9"/></svg></button>
+        <button type="button" data-size="mobile" aria-pressed="false" aria-label="모바일 화면 보기" title="모바일 화면"><svg viewBox="0 0 24 24"><rect x="6" y="1.5" width="12" height="21" rx="2"/><path d="M11 19.5h2"/></svg></button>
       </div>
       <button class="close circle" aria-label="상세 닫기" autofocus><svg><use href="#plus"/></svg></button>
     </div>
     <div class="case-body"></div>
     <div class="case-end"><button class="next-project" type="button">다음 프로젝트 <b></b></button></div>
+  </dialog>
+  <dialog id="zoom" aria-label="작업 이미지 크게 보기">
+    <button class="circle zoom-close" type="button" aria-label="확대 닫기" autofocus><svg aria-hidden="true"><use href="#plus"/></svg></button>
+    <div class="zoom-canvas"></div>
   </dialog>
 </body>
 </html>

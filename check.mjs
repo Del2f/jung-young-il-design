@@ -1,22 +1,84 @@
 import { readFileSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { strict as assert } from 'node:assert';
+import { runInNewContext } from 'node:vm';
 
 const read = name => readFileSync('dist/' + name, 'utf8');
 const html = read('index.html');
-const css = read('style.css');
-const projects = read('projects.js');
 const refs = new Set();
+const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+assert.equal(ids.length, new Set(ids).size, 'Duplicate element id');
+const scripts = [...html.matchAll(/<script defer src="([^"]+)"/g)].map(m => m[1]);
+const data = ['concepts.js', 'media.js', 'work.js'];
+for (const file of data) {
+  assert(scripts.includes(file) && scripts.indexOf(file) < scripts.indexOf('projects.js'), file);
+}
+const { projects, studies, processExamples, media } = runInNewContext(
+  data.map(read).join('\n') + '\n;({projects,studies,processExamples,media})', {}, {timeout:1000}
+);
+const all = [...projects,...studies];
+const projectIds = new Set(all.map(p=>p.id));
+assert(projects.length && projectIds.size === all.length, 'Check project IDs');
+for (const p of all) assert(/^[a-z0-9-]+$/.test(p.id), p.id);
 for (const [, path] of html.matchAll(/\b(?:href|src|srcset)="([^"]+)"/g)) {
-  if (path.startsWith('#')) assert(html.includes('id="' + path.slice(1) + '"'), path);
+  if (path.startsWith('#project/')) assert(projectIds.has(path.slice(9)), path);
+  else if (path.startsWith('#')) assert(ids.includes(path.slice(1)), path);
   else if (!/^[a-z]+:/i.test(path)) refs.add(path);
 }
-for (const [, path] of css.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) {
-  if (!/^[a-z]+:/i.test(path)) refs.add(path);
+for (const css of [...refs].filter(p=>p.endsWith('.css'))) {
+  for (const [, path] of read(css).matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) {
+    assert(!/^[a-z]+:/i.test(path), 'Use a local asset: '+path);
+    refs.add(path);
+  }
 }
-const ids = [...projects.matchAll(/\bid\s*:\s*['"]([^'"]+)['"]/g)].map(m => m[1]);
-assert(ids.length && new Set(ids).size === ids.length, 'Check project IDs');
-for (const id of ids) refs.add('assets/' + id + '.webp');
+const used = new Set();
+function asset(key) {
+  assert(Object.hasOwn(media,key), 'Unknown image: '+key);
+  const path='assets/work/'+key+'.webp';
+  const buf=readFileSync('dist/'+path);
+  assert.equal(buf.toString('ascii',8,12),'WEBP',path);
+  const type=buf.toString('ascii',12,16);
+  let w, h;
+  if (type === 'VP8 ') {
+    w=buf.readUInt16LE(26)&16383;
+    h=buf.readUInt16LE(28)&16383;
+  } else if (type === 'VP8X') {
+    w=buf.readUIntLE(24,3)+1;
+    h=buf.readUIntLE(27,3)+1;
+  } else if (type === 'VP8L') {
+    const bits=buf.readUInt32LE(21);
+    w=(bits&16383)+1;
+    h=((bits>>>14)&16383)+1;
+  }
+  assert.deepEqual([w,h],Array.from(media[key]),'Wrong dimensions: '+path);
+  used.add(key);
+  refs.add(path);
+}
+for (const p of studies) refs.add('assets/'+p.id+'.webp');
+for (const p of projects) {
+  assert(p.role && p.label && p.brief && p.cover.length && p.blocks.length,p.id);
+  p.cover.forEach(asset);
+  for (const block of p.blocks) {
+    assert(block.title && block.copy && block.images.length,p.id);
+    if (block.layout==='screen') assert(p.device && block.images.length===2,p.id);
+    for (const [key,alt,caption] of block.images) {
+      assert(alt && caption,key);
+      asset(key);
+    }
+  }
+  for (const [text,url] of p.links||[]) assert(text && new URL(url).protocol==='https:',url);
+}
+for (const [,id] of html.matchAll(/data-sample="([^"]+)"/g)) {
+  const sample=processExamples[id];
+  assert(sample && sample.text && sample.title,id);
+  for (const [key,alt] of sample.images) {
+    assert(alt,key);
+    asset(key);
+  }
+}
+for (const [,key] of read('projects.js').matchAll(/\bphoto\('([^']+)'/g)) asset(key);
+for (const key of Object.keys(media)) assert(used.has(key),'Unused media: '+key);
+for (const name of ['Inter','Signature','Pretendard']) refs.add('assets/'+name+'-OFL.txt');
 for (const path of refs) {
   assert(!path.startsWith('/') && !path.includes('..'), path);
   const file = 'dist/' + path.split(/[?#]/)[0];
@@ -24,4 +86,4 @@ for (const path of refs) {
   assert(stat.isFile() && stat.size, path);
   if (file.endsWith('.js')) execFileSync(process.execPath, ['--check', file]);
 }
-console.log('Verified ' + refs.size + ' local files and ' + ids.length + ' projects.');
+console.log('Verified '+refs.size+' local files, '+projects.length+' case studies, '+studies.length+' concepts and '+used.size+' work images.');
