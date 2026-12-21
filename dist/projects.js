@@ -62,29 +62,43 @@
   function changeDevice(size) {
     dialog.dataset.device = size;
     sizes.forEach(el => el.setAttribute('aria-pressed', String(el.dataset.size === size)));
-    all('.screen figure').forEach((fig,i) => fig.hidden = i !== Number(size === 'mobile'));
-    const display = dialog.querySelector('.display, .screen');
-    if (motion() && display) display.animate([{opacity:.5},{opacity:1}], {duration:280});
+    all('.screen').forEach(updateScreen);
   }
   sizes.forEach(el => el.addEventListener('click', () => {
+    if (dialog.dataset.device === el.dataset.size) return;
+    const previews = all('#project .display, #project .screen');
+    const center = dialog.clientHeight / 2;
+    const preview = previews.filter(node => node.getBoundingClientRect().top <= center).pop() || previews[0];
+    const anchor = preview.closest('.examples') || preview;
+    const oldTop = anchor.getBoundingClientRect().top;
     changeDevice(el.dataset.size);
-    const preview = dialog.querySelector('.display, .screen');
-    if (preview.getBoundingClientRect().top < $('.case-top').offsetHeight) preview.scrollIntoView({block:'start'});
+    // 여러 섹션의 높이가 함께 바뀌어도 보고 있던 화면을 유지합니다.
+    const top = anchor.getBoundingClientRect().top;
+    dialog.scrollTop += top - Math.max(oldTop, $('.case-top').offsetHeight + 16);
+    if (motion()) preview.animate([{opacity:.5},{opacity:1}], {duration:280});
   }));
 
   function visual([key, alt, caption]) {
     return `<figure><button class="enlarge" type="button" aria-label="${caption} 확대" aria-haspopup="dialog" data-image="${key}">
       ${photo(key,alt)}<span aria-hidden="true">${plus}</span></button><figcaption>${caption}</figcaption></figure>`;
   }
+  function updateScreen(screen) {
+    const isMobile = dialog.dataset.device === 'mobile';
+    screen.querySelectorAll('figure').forEach((fig,i) => fig.hidden = i !== Number(isMobile));
+  }
+  function choiceImages(block, index) {
+    const count = block.layout === 'screen' ? 2 : 1;
+    return block.images.slice(index * count, (index + 1) * count).map(visual).join('');
+  }
   function gallery(block, index) {
     if (!block.choices) return `<div class="plates ${block.layout}">${block.images.map(visual).join('')}</div>`;
     const options = block.choices.map((choice,i) =>
       `<button type="button" data-choice="${i}" aria-pressed="${i===0}">${choice}</button>`).join('');
     return `<div class="examples" data-block="${index}">
-      <div class="example-bar"><strong>실제 작업 화면</strong>
-        <div class="example-choices" role="group" aria-label="작업 화면 선택">${options}</div>
+      <div class="example-bar"><strong>${block.choiceLabel || '실제 작업 화면'}</strong>
+        <div class="example-choices" role="group" aria-label="${block.choiceLabel || '작업 화면'} 선택">${options}</div>
       </div>
-      <div class="plates ${block.layout}" aria-live="polite" aria-atomic="true">${visual(block.images[0])}</div>
+      <div class="plates ${block.layout}" aria-live="polite" aria-atomic="true">${choiceImages(block,0)}</div>
     </div>`;
   }
   function lab(number) {
@@ -252,7 +266,9 @@
       const block = selected.blocks[examples.dataset.block];
       if (choice.getAttribute('aria-pressed') === 'true') return;
       examples.querySelectorAll('[data-choice]').forEach(b=>b.setAttribute('aria-pressed',String(b===choice)));
-      examples.querySelector('.plates').innerHTML = visual(block.images[choice.dataset.choice]);
+      const plates = examples.querySelector('.plates');
+      plates.innerHTML = choiceImages(block, Number(choice.dataset.choice));
+      if (block.layout === 'screen') updateScreen(plates);
       return;
     }
     const button = event.target.closest('.enlarge');

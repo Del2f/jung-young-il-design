@@ -2,9 +2,9 @@
 const media = {
  "shop": [1728, 940],
  "shop-mobile": [780, 1688],
- "shop-brand": [1550, 930],
- "shop-tube": [1400, 788],
- "shop-tube-mobile": [680, 1088],
+ "shop-brand": [1728, 940],
+ "shop-tube": [1728, 940],
+ "shop-tube-mobile": [780, 1688],
  "shop-serum": [1400, 788],
  "shop-serum-mobile": [680, 1088],
  "beautyora": [1728, 940],
@@ -54,5 +54,14 @@ const media = {
  "pop-cleanser": [850, 850],
  "fx-screen": [1590, 837],
  "fx-brush-ui": [1590, 837],
- "fx-wash-ui": [1590, 837]
+ "fx-wash-ui": [1590, 837],
+ "shop-package": [1728, 940],
+ "shop-package-mobile": [780, 1688],
+ "shop-brand-mobile": [780, 2040],
+ "shop-place": [1728, 940],
+ "shop-place-mobile": [780, 2040],
+ "shop-am": [1728, 940],
+ "shop-am-mobile": [780, 2040],
+ "shop-pm": [1728, 940],
+ "shop-pm-mobile": [780, 2040]
 };
