@@ -1,0 +1,59 @@
+---
+import Layout from '../components/Layout.astro';
+import Plate from '../components/Plate.astro';
+import { stories } from '../stories.mjs';
+export function getStaticPaths() {
+  return stories.map((story,i) => ({
+    params: { story: story.slug },
+    props: { story, next: stories[(i+1)%stories.length], i }
+  }));
+}
+const {story, next, i} = Astro.props;
+const chapterId = index => story.slug+'-'+(index+1);
+---
+<Layout title={story.name+' · '+story.title+' — 정영일'} description={story.intro}>
+  <main class="story wrap" id="article" data-story={story.slug}>
+    <nav class="trail" aria-label="작업 위치">
+      <a href="index.html#work"><svg aria-hidden="true"><use href="#arrow"/></svg>대표 작업</a>
+      <div class="chapters">
+        {story.parts.map((part,index) => <a href={'#'+chapterId(index)}>{part.short}</a>)}
+      </div>
+      <span>0{i+1} / 03</span>
+    </nav>
+    <div class="opening">
+      <div>
+        <p class="folio"><i></i>{story.category}</p>
+        <h1>{story.name}</h1>
+      </div>
+      <div>
+        <h2>{story.title}</h2>
+        <p>{story.intro}</p>
+      </div>
+    </div>
+    <div class="story-cover"><Plate name={story.cover} alt={story.alt} eager /></div>
+    {story.parts.map((part,idx) =>
+      <section class="chapter" id={chapterId(idx)}>
+        <div class="chapter-text">
+          <h2><span>0{idx+1}</span>{part.title}</h2>
+          <div>
+            <p>{part.body}</p>
+            {[part.link,part.extra].filter(Boolean).map(([key,label]) =>
+              <a class="case-link" aria-haspopup="dialog" href={'#project/'+key}>{label} <span aria-hidden="true">↗</span></a>
+            )}
+          </div>
+        </div>
+        <div class={'chapter-art '+part.type}>
+          {part.art.map(([key,caption])=>
+            <figure><button class="enlarge" type="button" data-image={key} aria-haspopup="dialog" aria-label={caption+' 확대'}>
+              <Plate name={key} alt={caption} /><span aria-hidden="true"><svg><use href="#plus"/></svg></span>
+            </button><figcaption>{caption}</figcaption></figure>
+          )}
+        </div>
+      </section>
+    )}
+    <div class="continue">
+      <a href="index.html#work" class="case-link">대표 작업 목록</a>
+      <a href={next.slug+'.html'}>Next <b>{next.name}</b> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </main>
+</Layout>

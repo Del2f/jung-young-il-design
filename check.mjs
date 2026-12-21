@@ -4,10 +4,10 @@ import { strict as assert } from 'node:assert';
 import { runInNewContext } from 'node:vm';
 
 const read = name => readFileSync('dist/' + name, 'utf8');
+import { stories } from './src/stories.mjs';
+
 const html = read('index.html');
 const refs = new Set();
-const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
-assert.equal(ids.length, new Set(ids).size, 'Duplicate element id');
 const scripts = [...html.matchAll(/<script defer src="([^"]+)"/g)].map(m => m[1]);
 const data = ['concepts.js', 'media.js', 'work.js'];
 for (const file of data) {
@@ -20,10 +20,34 @@ const all = [...projects,...studies];
 const projectIds = new Set(all.map(p=>p.id));
 assert(projects.length && projectIds.size === all.length, 'Check project IDs');
 for (const p of all) assert(/^[a-z0-9-]+$/.test(p.id), p.id);
-for (const [, path] of html.matchAll(/\b(?:href|src|srcset)="([^"]+)"/g)) {
-  if (path.startsWith('#project/')) assert(projectIds.has(path.slice(9)), path);
-  else if (path.startsWith('#')) assert(ids.includes(path.slice(1)), path);
-  else if (!/^[a-z]+:/i.test(path)) refs.add(path);
+const pages = new Map([['index.html', html]]);
+for (const {slug, parts} of stories) {
+  assert(html.includes('href="'+slug+'.html"'), 'Missing story link: '+slug);
+  const page = read(slug+'.html');
+  assert(page.includes('data-story="'+slug+'"'), slug);
+  assert.equal([...page.matchAll(/<section class="chapter"/g)].length,parts.length,slug);
+  assert(parts.every(part => part.short && part.title && part.body && part.art.length), slug);
+  pages.set(slug+'.html',page);
+}
+
+for (const [file,page] of pages) {
+  const ids = [...page.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
+  assert.equal(ids.length,new Set(ids).size,'Duplicate element id in '+file);
+  assert.equal((page.match(/<h1\b/g)||[]).length,1,file);
+  for (const [, path] of page.matchAll(/\b(?:href|src|srcset)="([^"]+)"/g)) {
+    if (path.startsWith('#project/')) assert(projectIds.has(path.slice(9)),path);
+    else if (path.startsWith('#')) assert(ids.includes(path.slice(1)),path);
+    else if (!/^[a-z]+:/i.test(path)) {
+      const [target,anchor] = path.split('#');
+      if (anchor) assert(pages.get(target)?.includes('id="'+anchor+'"'),path);
+      refs.add(target);
+    }
+  }
+  for (const [tag,key] of page.matchAll(/<img [^>]*src="assets\/work\/([\w-]+)\.webp"[^>]*>/g)) {
+    assert(media[key] && /\salt(?:=|\s|>)/.test(tag),file+' '+key);
+    const [width,height] = media[key];
+    assert(tag.includes('width="'+width+'"') && tag.includes('height="'+height+'"'),tag);
+  }
 }
 for (const css of [...refs].filter(p=>p.endsWith('.css'))) {
   for (const [, path] of read(css).matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) {
@@ -91,4 +115,4 @@ for (const path of refs) {
   assert(stat.isFile() && stat.size, path);
   if (file.endsWith('.js')) execFileSync(process.execPath, ['--check', file]);
 }
-console.log('Verified '+refs.size+' local files, '+projects.length+' case studies, '+studies.length+' concepts and '+used.size+' work images.');
+console.log('Verified '+pages.size+' pages, '+refs.size+' local files, '+projects.length+' case studies, '+studies.length+' concepts and '+used.size+' work images.');

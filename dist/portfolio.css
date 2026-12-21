@@ -3,17 +3,8 @@
 :root{font-family:Inter,JyiSans,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
 [hidden]{display:none!important}
 body{word-break:keep-all;overflow-wrap:anywhere}
-body,dialog{scrollbar-gutter:stable}
-h1,.signature,.title{overflow-wrap:normal}
-.edition>span{display:flex;gap:.6em;align-items:baseline}
-.edition>span>span{font-size:.92em;font-weight:450}
-@media(max-width:700px){
-  .edition>span{display:grid;gap:.15em;line-height:1.45}
-  .edition>span>span{font-size:.79rem}
-}
-@media(max-width:400px){.edition svg{display:none}}
-.explore{font-size:1rem;letter-spacing:-.025em}
-#work,.process,.about{max-width:2200px;margin-inline:auto}
+dialog{scrollbar-gutter:stable}
+
 .section-info{line-height:1.55;letter-spacing:-.03em}
 .work-head{margin-bottom:clamp(32px,3.1vw,68px)}
 .work-head h2{font-size:clamp(3.25rem,7vw,10rem)}
@@ -39,7 +30,8 @@ h1,.signature,.title{overflow-wrap:normal}
 .cover-editorial img{width:63%;height:auto;position:absolute;box-shadow:0 2vw 2.6vw #21190f20,0 1px 1px #21190f12}
 .cover-editorial img:first-child{right:6.5%;top:12%;transform:rotate(5deg)}
 .cover-editorial img:last-child{left:6%;bottom:12%;transform:rotate(-5deg)}
-.cover-photo img{object-position:50% 50%}
+.cover-photo{background:#e6e9e2}
+.cover-photo img{object-fit:contain;padding:4%}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .project:hover .cover{transform:scale(1.042)}
   .lens{font-size:1rem;letter-spacing:-.035em}

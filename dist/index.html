@@ -1,110 +1,171 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>정영일 · 커머스 웹디자이너 — Jung Young Il</title>
-  <meta name="description" content="웹디자이너 정영일의 커머스 포트폴리오. 마이베스룸 공식몰, AI로 직접 만든 이미지 효과 도구 FX ATELIER, 뷰티오라와 쁘띠박스의 디자인 작업을 소개합니다.">
-  <meta name="theme-color" content="#1457ac">
+  <title>정영일 · 웹 &amp; 브랜드 디자이너 — Jung Young Il</title>
+  <meta name="description" content="웹디자이너 정영일의 포트폴리오. 마이베스룸 캐릭터 마빗과 공식몰, 이미지 편집 도구 FX ATELIER, 쁘띠박스의 매장과 모바일 캠페인을 소개합니다.">
+  <meta name="theme-color" content="#f7f7f4">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/inter.woff2" as="font" crossorigin>
   <link rel="preload" href="assets/sign.woff2" as="font" crossorigin>
-  <link rel="preload" href="assets/landscape.webp" as="image" media="(aspect-ratio > 4/5)">
-  <link rel="preload" href="assets/alpine-mobile.webp" as="image" media="(max-aspect-ratio:4/5)">
+  <link rel="preload" href="assets/jyi-sans.woff2" as="font" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="features.css">
   <script defer src="concepts.js"></script>
   <script defer src="media.js"></script>
   <script defer src="work.js"></script>
   <script defer src="projects.js"></script>
   <script defer src="main.js"></script>
 </head>
-<body>
-  <a class="skip" href="#work">작업 바로 보기</a>
+<body id="top">
+  <a class="skip" href="#work">본문 바로 보기</a>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <symbol id="monogram" viewBox="0 0 92 44">
         <g transform="translate(10 2) skewX(-13)" fill="currentColor">
-          <path d="M18 0H30V25C30 35 24 40 14 40S-2 35-2 25V22H9V25Q9 30.5 13.6 30.5T18 25Z"/>
-          <path d="M30 0H43L50 15L57.5 0H70L55 25V39.5H43.5V25Z"/>
-          <path d="M71.4 0H83V39.5H71.4Z"/>
+          <path d="M18 0H30V25C30 35 24 40 14 40S-2 35-2 25V22H9V25Q9 30.5 13.6 30.5T18 25Z"></path>
+          <path d="M30 0H43L50 15L57.5 0H70L55 25V39.5H43.5V25Z"></path>
+          <path d="M71.4 0H83V39.5H71.4Z"></path>
         </g>
       </symbol>
       <symbol id="spark" viewBox="0 0 40 40">
-        <path d="M20 0V40M0 20H40M5.86 5.86L34.14 34.14M5.86 34.14L34.14 5.86" stroke="currentColor" stroke-width="5.2"/>
+        <path d="M20 0V40M0 20H40M5.86 5.86L34.14 34.14M5.86 34.14L34.14 5.86" stroke="currentColor" stroke-width="5.2"></path>
       </symbol>
       <symbol id="plus" viewBox="0 0 24 24">
-        <path d="M3 12H21M12 3V21" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M3 12H21M12 3V21" stroke="currentColor" stroke-width="1.6"></path>
       </symbol>
-      <symbol id="chevron" viewBox="0 0 24 24">
-        <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M3 12h18m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+      </symbol>
+      <symbol id="sun" viewBox="0 0 100 100">
+        <path fill="none" stroke="currentColor" stroke-width="13" d="M50 0v100M0 50h100M25 6.7l50 86.6M6.7 25l86.6 50M25 93.3l50-86.6M6.7 75l86.6-50"></path>
       </symbol>
     </defs>
   </svg>
-  <header class="header">
-    <a class="logo" href="#home" aria-label="정영일 홈"><svg aria-hidden="true"><use href="#monogram"/></svg></a>
+  <header class="header wrap">
+    <a class="logo" href="#home" aria-label="정영일 홈"><svg aria-hidden="true"><use href="#monogram"></use></svg></a>
     <nav aria-label="주 메뉴" id="nav">
       <a href="#work" class="link">Work</a>
       <a href="#process" class="link">AI Process</a>
       <a href="#about" class="link">About</a>
-      <a href="#contact" class="link">Contact</a>
     </nav>
     <div class="utilities">
-      <button class="sound" type="button" aria-pressed="false" aria-label="배경음">
-        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <span>Sound <span id="sound-label">Off</span></span>
-      </button>
+      <a class="contact-link" href="#contact">Contact<svg aria-hidden="true"><use href="#arrow"></use></svg></a>
       <button class="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
     </div>
   </header>
-  <main>
-    <section class="hero" id="home" aria-label="정영일, 웹 디자이너" aria-roledescription="슬라이드 쇼">
-      <div class="land" aria-hidden="true">
-        <div class="scene is-current">
-          <picture>
-            <source media="(max-aspect-ratio:4/5)" srcset="assets/alpine-mobile.webp">
-            <img src="assets/landscape.webp" fetchpriority="high" alt="">
-          </picture>
-          <div class="flock"><i></i><i></i><i></i><i></i><i></i></div>
-        </div>
-        <div class="scene"><img src="assets/coast.webp" fetchpriority="low" alt=""></div>
-        <div class="scene"><img src="assets/north.webp" fetchpriority="low" alt=""></div>
-      </div>
-      <div class="haze" aria-hidden="true"></div>
-      <div class="title">
-        <p class="signature" lang="en">Web Designer</p>
-        <h1 lang="en"><span>JUNG</span> <span>YOUNG</span> <span>IL</span></h1>
-      </div>
-      <div class="person" aria-hidden="true">
-        <img src="assets/traveler.webp" alt="" fetchpriority="high">
-      </div>
-      <div class="shade"></div>
-      <div class="hero-tools">
-        <div class="edition"><svg aria-hidden="true"><use href="#spark"/></svg><span>정영일 <span>커머스 웹디자인 · AI 도구 제작</span></span></div>
-        <a class="explore" href="#work"><span>작업 보기</span><i aria-hidden="true"></i></a>
-        <div class="switcher" role="group" aria-label="배경 전환">
-          <span class="count" aria-hidden="true"><b>01</b><i></i><span>03</span></span>
-          <button class="circle prev" aria-label="이전 풍경"><svg><use href="#chevron"/></svg></button>
-          <button class="circle next" aria-label="다음 풍경"><svg><use href="#chevron"/></svg></button>
-          <span class="sr" id="scene-name" aria-live="polite">세 장 중 첫 번째, 여름 산</span>
-        </div>
-      </div>
-    </section>
 
-    <section class="section work" id="work">
+  <main>
+    <section class="hero wrap" id="home" aria-labelledby="designer">
+  <div class="intro">
+    <p class="eyebrow"><i></i> Web &amp; Brand Designer</p>
+    <h1 id="designer" lang="en"><span>Jung<svg aria-hidden="true"><use href="#sun"></use></svg></span> <span>Young Il</span></h1>
+    <p class="intro-text">웹디자이너 <strong>정영일</strong>입니다.<br>브랜드의 얼굴을 그리고, 쇼핑 경험을 설계합니다.</p>
+    <a class="explore" href="#work">대표 작업 보기 <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+  </div>
+  <div class="exhibit" role="group" aria-label="마빗 입체 비주얼" aria-roledescription="슬라이드 쇼">
+    <a class="sculpture" href="my-bathroom.html" aria-label="마이베스룸 마빗 디자인 이야기">
+      <span class="scene pose-rest is-current" aria-hidden="false">
+          <img src="assets/work/mabit-rest.webp" alt="두 팔로 무릎을 감싸고 쉬는 마빗" width="1080" height="1393" loading="eager" fetchpriority="high">
+        </span><span class="scene pose-brush" aria-hidden="true">
+          <img src="assets/work/mabit-brush.webp" alt="칫솔을 안고 졸고 있는 마빗" width="1080" height="1447" loading="lazy" fetchpriority="low">
+        </span><span class="scene pose-read" aria-hidden="true">
+          <img src="assets/work/mabit-read.webp" alt="나무 의자에 앉아 책을 보는 마빗" width="1080" height="1393" loading="lazy" fetchpriority="low">
+        </span>
+      <span class="scribble" aria-hidden="true">Mabit
+        <svg viewBox="0 0 100 78" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M92 3C82 58 24 53 36 34C48 11 82 60 7 68M21 54Q12 61 6 68L24 74"></path>
+        </svg>
+      </span>
+    </a>
+    <div class="controls">
+      <a href="my-bathroom.html" class="caption link">MY, BATHROOM <span> / </span> Mabit <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+      <div class="switcher" role="group" aria-label="캐릭터 포즈 전환">
+        <span class="count" aria-hidden="true"><b>01</b> / 03</span>
+        <button class="circle prev" aria-label="이전 포즈"><svg aria-hidden="true"><use href="#arrow"></use></svg></button>
+        <button class="circle next" aria-label="다음 포즈"><svg aria-hidden="true"><use href="#arrow"></use></svg></button>
+        <span class="sr" id="scene-name" aria-live="polite">1 / 3, 두 팔로 무릎을 감싸고 쉬는 마빗</span>
+      </div>
+    </div>
+  </div>
+</section>
+    <section id="work" class="section featured" aria-labelledby="features">
+  <div class="feature-head reveal">
+    <h2 id="features">Selected Work<span class="dot">.</span></h2>
+    <a href="#archive" class="case-link">전체 작업 <span aria-hidden="true">↓</span></a>
+  </div>
+  <article class="feature-main reveal">
+    <div class="feature-text">
+      <p class="folio"><b>01</b> Brand &amp; Commerce</p>
+      <h3>MY, BATHROOM</h3>
+      <h4>마빗이 사는 욕실</h4>
+      <p>치약 상자에서 고개를 내미는 토끼가 공식몰의 안내자가 되고, 매장에서는 진열대 위로 귀를 내밉니다. 마이베스룸의 캐릭터 마빗을 그리고, 제품을 만나는 장소마다 다른 표정과 몸짓을 입혔습니다.</p>
+      <a class="pill" href="my-bathroom.html">브랜드 이야기 보기<svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+    </div>
+    <a class="poster" href="my-bathroom.html" aria-label="마빗과 마이베스룸 브랜드 이야기">
+      <img src="assets/work/mabit-tube.webp" alt="치약 뚜껑을 당기는 마빗" width="1440" height="810" loading="lazy" decoding="async">
+      <img src="assets/work/mabit-stamp.webp" alt width="850" height="852" loading="lazy" decoding="async">
+    </a>
+  </article>
+  <div class="applications reveal">
+    <a href="#project/mabit" aria-haspopup="dialog">
+        <span class="application-art"><img src="assets/work/mabit-line.webp" alt width="1440" height="1421" loading="lazy" decoding="async"></span>
+        <strong>마빗 캐릭터<svg aria-hidden="true"><use href="#arrow"></use></svg></strong>
+        <span>선화부터 입체 시안까지</span>
+      </a><a href="#project/shop" aria-haspopup="dialog">
+        <span class="application-art"><img src="assets/work/shop.webp" alt width="1728" height="940" loading="lazy" decoding="async"></span>
+        <strong>공식몰<svg aria-hidden="true"><use href="#arrow"></use></svg></strong>
+        <span>카페24 반응형 웹디자인</span>
+      </a><a href="#project/vmd" aria-haspopup="dialog">
+        <span class="application-art"><img src="assets/work/vmd-arch.webp" alt width="1210" height="908" loading="lazy" decoding="async"></span>
+        <strong>매장 디스플레이<svg aria-hidden="true"><use href="#arrow"></use></svg></strong>
+        <span>제품을 가리지 않는 매대 구성</span>
+      </a>
+  </div>
+  <div class="feature-pair">
+    <article class="reveal">
+      <a class="story-art editor" href="fx-atelier.html" aria-label="FX ATELIER 제작 이야기">
+        <img src="assets/work/fx-brush-ui.webp" alt="실제 FX ATELIER 이미지 편집 화면" width="1590" height="837" loading="lazy" decoding="async">
+        <img src="assets/work/fx-brush.webp" alt="흑백으로 연출한 칫솔 피드" width="1080" height="1350" loading="lazy" decoding="async">
+      </a>
+      <div class="feature-text">
+        <p class="folio"><b>02</b> AI &amp; Creative Tool</p>
+        <h3>FX ATELIER</h3>
+        <h4>직접 만든 이미지 특수효과 사이트</h4>
+        <p>같은 포스터에 여러 질감을 입혀 한눈에 비교하고 싶었습니다. Claude와 함께 웹 편집기를 만들어 쁘띠박스 포스터와 마이베스룸 피드 작업에 사용했습니다.</p>
+        <a class="pill" href="fx-atelier.html">제작 과정과 결과물<svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+      </div>
+    </article>
+    <article class="reveal">
+      <a class="story-art shopfront" href="petite-box.html" aria-label="쁘띠박스 캠페인 이야기">
+        <img src="assets/work/petite.webp" alt="핑크색 진열대와 라이트 패널이 있는 쁘띠박스 매장" width="1200" height="781" loading="lazy" decoding="async">
+      </a>
+      <div class="feature-text">
+        <p class="folio"><b>03</b> Retail Campaign</p>
+        <h3>Petite Box</h3>
+        <h4>손안의 화면에서 매장까지</h4>
+        <p>같은 분홍색 캠페인도 읽는 거리에 따라 다르게 구성했습니다. 휴대폰에는 체험 순서를, 매장 조명 패널에는 한 문장을, 제품 앞에는 핵심 특징을 남겼습니다.</p>
+        <a class="pill" href="petite-box.html">캠페인 보기<svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+      </div>
+    </article>
+  </div>
+</section>
+    <section class="section work" id="archive">
       <div class="work-head reveal">
         <div>
-          <h2 lang="en">Selected Work<span class="dot">.</span></h2>
-          <p class="section-info">커머스 웹 · AI 도구 · 브랜드 디자인 · 촬영</p>
+          <h2 lang="en">Work Index<span class="dot">.</span></h2>
+          <p class="section-info">실무 프로젝트 9선</p>
         </div>
         <div class="views" role="group" aria-label="작업 보기 방식">
-          <button aria-label="그리드로 보기" aria-pressed="true" data-view="grid"><svg viewBox="0 0 20 20"><path d="M1 1h7.5v7.5H1zM11.5 1H19v7.5h-7.5zM1 11.5h7.5V19H1zM11.5 11.5H19V19h-7.5z"/></svg></button>
-          <button aria-label="목록으로 보기" aria-pressed="false" data-view="list"><svg viewBox="0 0 20 20"><path d="M0 2h20v2H0zM0 9h20v2H0zM0 16h20v2H0z"/></svg></button>
+          <button aria-label="그리드로 보기" aria-pressed="true" data-view="grid"><svg viewBox="0 0 20 20"><path d="M1 1h7.5v7.5H1zM11.5 1H19v7.5h-7.5zM1 11.5h7.5V19H1zM11.5 11.5H19V19h-7.5z"></path></svg></button>
+          <button aria-label="목록으로 보기" aria-pressed="false" data-view="list"><svg viewBox="0 0 20 20"><path d="M0 2h20v2H0zM0 9h20v2H0zM0 16h20v2H0z"></path></svg></button>
         </div>
       </div>
       <div class="projects client-work" data-layout="grid"></div>
       <details class="studies">
-        <summary><span>Concept studies <small>개인 웹디자인 시안 4선</small></span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+        <summary><span>Concept studies <small>개인 웹디자인 시안 4선</small></span><svg aria-hidden="true"><use href="#plus"></use></svg></summary>
         <div class="projects concept-work" data-layout="grid"></div>
       </details>
       <noscript><p>작업 상세 보기에는 자바스크립트가 필요합니다. 공개 사이트는 아래에서 볼 수 있습니다.</p>
@@ -136,7 +197,7 @@
       <div class="about-layout">
         <div class="about-art reveal" aria-hidden="true">
           <div class="photo">
-            <img src="assets/studio.webp" class="studio" alt="" loading="lazy">
+            <img src="assets/work/fx-sample.webp" width="820" height="820" class="studio" alt="" loading="lazy">
           </div>
           <span class="autograph">Young Il</span>
         </div>
@@ -145,13 +206,13 @@
           <h3 class="reveal">커머스 웹디자이너 정영일입니다.</h3>
           <p class="bio reveal">쇼핑몰에서 상품을 고르고 사진을 찍고 고객의 질문에 직접 답했습니다. 지금도 상세페이지를 만들 때면 고객이 어떤 정보를 알아야 제품을 고를 수 있을지 먼저 생각합니다.</p>
           <div class="experience reveal">
-            <div><span>최근 프로젝트 · 2025 — 2026</span><b>마이베스룸 · 뷰티오라 · 쁘띠박스</b><p>공식몰과 입점 페이지를 만들고 브랜드 소개서, 매대와 인쇄물을 디자인했습니다. 이미지 특수효과가 필요할 때는 Claude와 함께 만든 FX ATELIER를 사용했습니다.</p></div>
+            <div><span>최근 프로젝트 · 2025 — 2026</span><b>마이베스룸 · 뷰티오라 · 쁘띠박스</b><p>마이베스룸의 캐릭터 마빗과 공식몰을 디자인하고, 입점 페이지와 브랜드 소개서, 매장 그래픽까지 제작했습니다. 이미지 특수효과가 필요할 때는 Claude와 함께 만든 FX ATELIER를 사용했습니다.</p></div>
             <div><span>2016.04 — 2022.06</span><b>퍼스트엔트레이드 · 디자인 주임</b><p>6년 3개월간 웹디자인과 쇼핑몰 MD를 겸했습니다. 상품 소싱과 매출 분석, 촬영·편집, 자사몰과 오픈마켓 운영을 맡았습니다.</p></div>
           </div>
           <div class="methods reveal">
-            <details><summary>웹디자인과 퍼블리싱<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Figma에서 화면의 우선순위를 정하고 HTML, CSS, JavaScript로 시안을 확인합니다. 카페24에서는 상품 목록과 상세 탭, 로그인 화면을 실제 구매 순서에 맞춰 다듬었습니다.</p></details>
-            <details><summary>촬영과 콘텐츠 제작<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>착용 사진과 제품의 구조를 보여 주는 컷을 직접 촬영했습니다. Lightroom과 Photoshop으로 사진을 보정하고 Premiere Pro로 채널에 맞게 영상을 편집합니다.</p></details>
-            <details><summary>디자인 요청과 운영 개선<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>여러 팝업의 인쇄물 요청이 겹쳐 노션에서 행사명과 제작물 종류, 마감일을 한 건씩 받도록 정리했습니다. 뷰티오라 운영센터에서는 자주 찾는 상품과 자료를 앞에 두고, 가끔 쓰는 기능은 별도 탭으로 분리했습니다.</p></details>
+            <details><summary>웹디자인과 퍼블리싱<svg aria-hidden="true"><use href="#plus"></use></svg></summary><p>Figma에서 화면의 우선순위를 정하고 HTML, CSS, JavaScript로 시안을 확인합니다. 카페24에서는 상품 목록과 상세 탭, 로그인 화면을 실제 구매 순서에 맞춰 다듬었습니다.</p></details>
+            <details><summary>촬영과 콘텐츠 제작<svg aria-hidden="true"><use href="#plus"></use></svg></summary><p>착용 사진과 제품의 구조를 보여 주는 컷을 직접 촬영했습니다. Lightroom과 Photoshop으로 사진을 보정하고 Premiere Pro로 채널에 맞게 영상을 편집합니다.</p></details>
+            <details><summary>디자인 요청과 운영 개선<svg aria-hidden="true"><use href="#plus"></use></svg></summary><p>여러 팝업의 인쇄물 요청이 겹쳐 노션에서 행사명과 제작물 종류, 마감일을 한 건씩 받도록 정리했습니다. 뷰티오라 운영센터에서는 자주 찾는 상품과 자료를 앞에 두고, 가끔 쓰는 기능은 별도 탭으로 분리했습니다.</p></details>
           </div>
         </div>
       </div>
@@ -159,20 +220,20 @@
   </main>
 
   <footer id="contact">
-    <img class="sunset" src="assets/coast.webp" alt="" loading="lazy">
+    <img class="peek" src="assets/work/mabit-hand.webp" width="1440" height="1552" alt="" loading="lazy">
     <div class="invitation reveal">
       <p>채용 및 프로젝트 문의</p>
       <h2 lang="en">Let’s talk<span>.</span></h2>
       <div class="address">
         <a class="link" href="mailto:thanks6@naver.com">thanks6@naver.com</a>
-        <button class="circle copy" aria-label="이메일 주소 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4.8A1.8 1.8 0 013 14.2V5a2 2 0 012-2h9a2 2 0 012 2v.5"/></svg></button>
+        <button class="circle copy" aria-label="이메일 주소 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M5 16H4.8A1.8 1.8 0 013 14.2V5a2 2 0 012-2h9a2 2 0 012 2v.5"></path></svg></button>
       </div>
       <span class="feedback" role="status"></span>
     </div>
     <div class="end">
-      <a class="logo" href="#home" aria-label="정영일 홈"><svg><use href="#monogram"/></svg></a>
+      <a class="logo" href="#top" aria-label="맨 위로"><svg><use href="#monogram"></use></svg></a>
       <small>©2026 Jung Young Il</small>
-      <a class="link" href="#home">Back to top</a>
+      <a class="link" href="#top">Back to top</a>
     </div>
   </footer>
 
@@ -180,17 +241,16 @@
     <div class="case-top">
       <span class="case-index" aria-live="polite"></span>
       <div class="sizes" role="group" aria-label="화면 크기 전환">
-        <button type="button" data-size="desktop" aria-pressed="true" aria-label="PC 화면 보기" title="PC 화면"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4M7.5 21h9"/></svg></button>
-        <button type="button" data-size="mobile" aria-pressed="false" aria-label="모바일 화면 보기" title="모바일 화면"><svg viewBox="0 0 24 24"><rect x="6" y="1.5" width="12" height="21" rx="2"/><path d="M11 19.5h2"/></svg></button>
+        <button type="button" data-size="desktop" aria-pressed="true" aria-label="PC 화면 보기" title="PC 화면"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M12 17v4M7.5 21h9"></path></svg></button>
+        <button type="button" data-size="mobile" aria-pressed="false" aria-label="모바일 화면 보기" title="모바일 화면"><svg viewBox="0 0 24 24"><rect x="6" y="1.5" width="12" height="21" rx="2"></rect><path d="M11 19.5h2"></path></svg></button>
       </div>
-      <button class="close circle" aria-label="상세 닫기" autofocus><svg><use href="#plus"/></svg></button>
+      <button class="close circle" aria-label="상세 닫기" autofocus><svg><use href="#plus"></use></svg></button>
     </div>
     <div class="case-body"></div>
     <div class="case-end"><button class="next-project" type="button">다음 프로젝트 <b></b></button></div>
   </dialog>
   <dialog id="zoom" aria-label="작업 이미지 크게 보기">
-    <button class="circle zoom-close" type="button" aria-label="확대 닫기" autofocus><svg aria-hidden="true"><use href="#plus"/></svg></button>
+    <button class="circle zoom-close" type="button" aria-label="확대 닫기" autofocus><svg aria-hidden="true"><use href="#plus"></use></svg></button>
     <div class="zoom-canvas"></div>
   </dialog>
-</body>
-</html>
+</body></html>

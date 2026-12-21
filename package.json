@@ -1,0 +1,16 @@
+{
+  "name": "jung-young-il-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "astro build && node build.mjs && node check.mjs",
+    "check": "node check.mjs",
+    "offline": "node standalone.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "astro": "6.3.8"
+  }
+}

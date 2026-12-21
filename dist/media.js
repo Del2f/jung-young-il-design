@@ -63,5 +63,17 @@ const media = {
  "shop-am": [1728, 940],
  "shop-am-mobile": [780, 2040],
  "shop-pm": [1728, 940],
- "shop-pm-mobile": [780, 2040]
+ "shop-pm-mobile": [780, 2040],
+ "mabit-line": [1440, 1421],
+ "mabit-hand": [1440, 1552],
+ "mabit-tube": [1440, 810],
+ "mabit-paw": [1440, 1384],
+ "mabit-stamp": [850, 852],
+ "mabit-volume": [1440, 1857],
+ "mabit-rest": [1080, 1393],
+ "mabit-brush": [1080, 1447],
+ "mabit-read": [1080, 1393],
+ "mabit-bath": [800, 847],
+ "mabit-clean": [1080, 1144],
+ "mabit-teeth": [1080, 1401]
 };

@@ -46,7 +46,7 @@
     });
     $(concept ? '.concept-work' : '.client-work').append(item);
   }
-  allWork.forEach(card);
+  if ($('.client-work')) allWork.forEach(card);
 
   all('.views button').forEach(button => button.addEventListener('click', () => {
     if (button.dataset.view === $('.client-work').dataset.layout) return;
@@ -249,8 +249,9 @@
   function exit() {
     if (opener || history.state?.portfolio) history.back();
     else {
-      visit('#work', true);
-      $('#work').scrollIntoView({behavior:'instant'});
+      const back = $('.client-work') ? '#work' : '#article';
+      visit(back, true);
+      $(back).scrollIntoView({behavior:'instant'});
     }
   }
   $('.close').addEventListener('click', exit);
@@ -259,7 +260,7 @@
   window.addEventListener('hashchange', syncProject);
   syncProject();
 
-  body.addEventListener('click', event => {
+  document.addEventListener('click', event => {
     const choice = event.target.closest('[data-choice]');
     if (choice) {
       const examples = choice.closest('.examples');
@@ -289,5 +290,5 @@
     if (motion()) $('.sample-art').animate([{opacity:.4},{opacity:1}],{duration:280});
   }
   all('.steps button').forEach(b=>b.addEventListener('click',()=>example(b.dataset.sample)));
-  example('plan');
+  if ($('#sample')) example('plan');
 })();

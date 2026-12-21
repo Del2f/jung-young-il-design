@@ -1,0 +1,62 @@
+---
+import Plate from './Plate.astro';
+---
+<section id="work" class="section featured" aria-labelledby="features">
+  <div class="feature-head reveal">
+    <h2 id="features">Selected Work<span class="dot">.</span></h2>
+    <a href="#archive" class="case-link">전체 작업 <span aria-hidden="true">↓</span></a>
+  </div>
+  <article class="feature-main reveal">
+    <div class="feature-text">
+      <p class="folio"><b>01</b> Brand &amp; Commerce</p>
+      <h3>MY, BATHROOM</h3>
+      <h4>마빗이 사는 욕실</h4>
+      <p>치약 상자에서 고개를 내미는 토끼가 공식몰의 안내자가 되고, 매장에서는 진열대 위로 귀를 내밉니다. 마이베스룸의 캐릭터 마빗을 그리고, 제품을 만나는 장소마다 다른 표정과 몸짓을 입혔습니다.</p>
+      <a class="pill" href="my-bathroom.html">브랜드 이야기 보기<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <a class="poster" href="my-bathroom.html" aria-label="마빗과 마이베스룸 브랜드 이야기">
+      <Plate name="mabit-tube" alt="치약 뚜껑을 당기는 마빗" />
+      <Plate name="mabit-stamp" alt="" />
+    </a>
+  </article>
+  <div class="applications reveal">
+    {[
+      ['mabit','mabit-line','마빗 캐릭터','선화부터 입체 시안까지'],
+      ['shop','shop','공식몰','카페24 반응형 웹디자인'],
+      ['vmd','vmd-arch','매장 디스플레이','제품을 가리지 않는 매대 구성']
+    ].map(([id,key,name,desc])=>
+      <a href={'#project/'+id} aria-haspopup="dialog">
+        <span class="application-art"><Plate name={key} alt=""/></span>
+        <strong>{name}<svg aria-hidden="true"><use href="#arrow"/></svg></strong>
+        <span>{desc}</span>
+      </a>
+    )}
+  </div>
+  <div class="feature-pair">
+    <article class="reveal">
+      <a class="story-art editor" href="fx-atelier.html" aria-label="FX ATELIER 제작 이야기">
+        <Plate name="fx-brush-ui" alt="실제 FX ATELIER 이미지 편집 화면"/>
+        <Plate name="fx-brush" alt="흑백으로 연출한 칫솔 피드"/>
+      </a>
+      <div class="feature-text">
+        <p class="folio"><b>02</b> AI &amp; Creative Tool</p>
+        <h3>FX ATELIER</h3>
+        <h4>직접 만든 이미지 특수효과 사이트</h4>
+        <p>같은 포스터에 여러 질감을 입혀 한눈에 비교하고 싶었습니다. Claude와 함께 웹 편집기를 만들어 쁘띠박스 포스터와 마이베스룸 피드 작업에 사용했습니다.</p>
+        <a class="pill" href="fx-atelier.html">제작 과정과 결과물<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </article>
+    <article class="reveal">
+      <a class="story-art shopfront" href="petite-box.html" aria-label="쁘띠박스 캠페인 이야기">
+        <Plate name="petite" alt="핑크색 진열대와 라이트 패널이 있는 쁘띠박스 매장"/>
+      </a>
+      <div class="feature-text">
+        <p class="folio"><b>03</b> Retail Campaign</p>
+        <h3>Petite Box</h3>
+        <h4>손안의 화면에서 매장까지</h4>
+        <p>같은 분홍색 캠페인도 읽는 거리에 따라 다르게 구성했습니다. 휴대폰에는 체험 순서를, 매장 조명 패널에는 한 문장을, 제품 앞에는 핵심 특징을 남겼습니다.</p>
+        <a class="pill" href="petite-box.html">캠페인 보기<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </article>
+  </div>
+</section>

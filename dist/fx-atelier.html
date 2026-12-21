@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>FX ATELIER · 시안을 비교하려고 만든 웹 편집기 — 정영일</title>
+  <meta name="description" content="한 장씩 효과를 바꾸다 보면 처음 봤던 질감이 잘 기억나지 않았습니다. 웹디자이너로서 필요한 기능을 정리하고 Claude와 함께 이미지에 특수효과를 입히는 사이트를 직접 만들었습니다.">
+  <meta name="theme-color" content="#f7f7f4">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/inter.woff2" as="font" crossorigin>
+  <link rel="preload" href="assets/sign.woff2" as="font" crossorigin>
+  <link rel="preload" href="assets/jyi-sans.woff2" as="font" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="portfolio.css">
+  <link rel="stylesheet" href="features.css">
+  <script defer src="concepts.js"></script>
+  <script defer src="media.js"></script>
+  <script defer src="work.js"></script>
+  <script defer src="projects.js"></script>
+  <script defer src="main.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#article">본문 바로 보기</a>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="monogram" viewBox="0 0 92 44">
+        <g transform="translate(10 2) skewX(-13)" fill="currentColor">
+          <path d="M18 0H30V25C30 35 24 40 14 40S-2 35-2 25V22H9V25Q9 30.5 13.6 30.5T18 25Z"></path>
+          <path d="M30 0H43L50 15L57.5 0H70L55 25V39.5H43.5V25Z"></path>
+          <path d="M71.4 0H83V39.5H71.4Z"></path>
+        </g>
+      </symbol>
+      <symbol id="spark" viewBox="0 0 40 40">
+        <path d="M20 0V40M0 20H40M5.86 5.86L34.14 34.14M5.86 34.14L34.14 5.86" stroke="currentColor" stroke-width="5.2"></path>
+      </symbol>
+      <symbol id="plus" viewBox="0 0 24 24">
+        <path d="M3 12H21M12 3V21" stroke="currentColor" stroke-width="1.6"></path>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M3 12h18m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+      </symbol>
+      <symbol id="sun" viewBox="0 0 100 100">
+        <path fill="none" stroke="currentColor" stroke-width="13" d="M50 0v100M0 50h100M25 6.7l50 86.6M6.7 25l86.6 50M25 93.3l50-86.6M6.7 75l86.6-50"></path>
+      </symbol>
+    </defs>
+  </svg>
+  <header class="header wrap">
+    <a class="logo" href="index.html#home" aria-label="정영일 홈"><svg aria-hidden="true"><use href="#monogram"></use></svg></a>
+    <nav aria-label="주 메뉴" id="nav">
+      <a href="index.html#work" class="link">Work</a>
+      <a href="index.html#process" class="link">AI Process</a>
+      <a href="index.html#about" class="link">About</a>
+    </nav>
+    <div class="utilities">
+      <a class="contact-link" href="#contact">Contact<svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+      <button class="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+    </div>
+  </header>
+
+  <main class="story wrap" id="article" data-story="fx-atelier">
+    <nav class="trail" aria-label="작업 위치">
+      <a href="index.html#work"><svg aria-hidden="true"><use href="#arrow"></use></svg>대표 작업</a>
+      <div class="chapters">
+        <a href="#fx-atelier-1">편집 기능</a><a href="#fx-atelier-2">적용 결과</a>
+      </div>
+      <span>02 / 03</span>
+    </nav>
+    <div class="opening">
+      <div>
+        <p class="folio"><i></i>AI · Web Development · Art Direction</p>
+        <h1>FX ATELIER</h1>
+      </div>
+      <div>
+        <h2>시안을 비교하려고 만든 웹 편집기</h2>
+        <p>한 장씩 효과를 바꾸다 보면 처음 봤던 질감이 잘 기억나지 않았습니다. 웹디자이너로서 필요한 기능을 정리하고 Claude와 함께 이미지에 특수효과를 입히는 사이트를 직접 만들었습니다.</p>
+      </div>
+    </div>
+    <div class="story-cover"><img src="assets/work/fx-screen.webp" alt="쁘띠박스 포스터에 여러 효과를 적용해 비교하는 실제 편집 화면" width="1590" height="837" loading="eager" decoding="async"></div>
+    <section class="chapter" id="fx-atelier-1">
+        <div class="chapter-text">
+          <h2><span>01</span>비교하고, 겹치고, 저장하기</h2>
+          <div>
+            <p>작업 화면 아래에 48가지 프리셋을 나란히 놓고 효과의 차이를 바로 볼 수 있게 했습니다. 81가지 필터 중에서 레이어마다 필요한 효과를 겹치고 강도를 조절합니다. 자주 쓰는 조합은 이름을 붙여 다른 사진에 다시 적용합니다.</p>
+
+          </div>
+        </div>
+        <div class="chapter-art two">
+          <figure><button class="enlarge" type="button" data-image="fx-brush-ui" aria-haspopup="dialog" aria-label="칫솔 · 효과 레이어 편집 확대">
+              <img src="assets/work/fx-brush-ui.webp" alt="칫솔 · 효과 레이어 편집" width="1590" height="837" loading="lazy" decoding="async"><span aria-hidden="true"><svg><use href="#plus"></use></svg></span>
+            </button><figcaption>칫솔 · 효과 레이어 편집</figcaption></figure><figure><button class="enlarge" type="button" data-image="fx-wash-ui" aria-haspopup="dialog" aria-label="바디워시 · 전체 강도 조절 확대">
+              <img src="assets/work/fx-wash-ui.webp" alt="바디워시 · 전체 강도 조절" width="1590" height="837" loading="lazy" decoding="async"><span aria-hidden="true"><svg><use href="#plus"></use></svg></span>
+            </button><figcaption>바디워시 · 전체 강도 조절</figcaption></figure>
+        </div>
+      </section><section class="chapter" id="fx-atelier-2">
+        <div class="chapter-text">
+          <h2><span>02</span>흰 제품 두 가지, 서로 다른 질감</h2>
+          <div>
+            <p>칫솔은 손잡이와 칫솔모가 배경과 분리되도록 흑백 면을 나눴습니다. 바디워시는 타일 위의 반사광에 블룸과 필름 입자를 더했습니다. 두 이미지 모두 같은 도구에서 4:5 비율로 내보냈습니다.</p>
+            <a class="case-link" aria-haspopup="dialog" href="#project/fx-atelier">편집 화면과 비교 데모 열기 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="chapter-art results">
+          <figure><button class="enlarge" type="button" data-image="fx-brush" aria-haspopup="dialog" aria-label="칫솔 · 1080 × 1350 확대">
+              <img src="assets/work/fx-brush.webp" alt="칫솔 · 1080 × 1350" width="1080" height="1350" loading="lazy" decoding="async"><span aria-hidden="true"><svg><use href="#plus"></use></svg></span>
+            </button><figcaption>칫솔 · 1080 × 1350</figcaption></figure><figure><button class="enlarge" type="button" data-image="fx-wash" aria-haspopup="dialog" aria-label="바디워시 · 1080 × 1350 확대">
+              <img src="assets/work/fx-wash.webp" alt="바디워시 · 1080 × 1350" width="1080" height="1350" loading="lazy" decoding="async"><span aria-hidden="true"><svg><use href="#plus"></use></svg></span>
+            </button><figcaption>바디워시 · 1080 × 1350</figcaption></figure>
+        </div>
+      </section>
+    <div class="continue">
+      <a href="index.html#work" class="case-link">대표 작업 목록</a>
+      <a href="petite-box.html">Next <b>Petite Box</b> <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
+    </div>
+  </main>
+
+  <footer id="contact">
+    <img class="peek" src="assets/work/mabit-hand.webp" width="1440" height="1552" alt="" loading="lazy">
+    <div class="invitation reveal">
+      <p>채용 및 프로젝트 문의</p>
+      <h2 lang="en">Let’s talk<span>.</span></h2>
+      <div class="address">
+        <a class="link" href="mailto:thanks6@naver.com">thanks6@naver.com</a>
+        <button class="circle copy" aria-label="이메일 주소 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><rect x="8" y="8" width="12" height="13" rx="2"></rect><path d="M5 16H4.8A1.8 1.8 0 013 14.2V5a2 2 0 012-2h9a2 2 0 012 2v.5"></path></svg></button>
+      </div>
+      <span class="feedback" role="status"></span>
+    </div>
+    <div class="end">
+      <a class="logo" href="#top" aria-label="맨 위로"><svg><use href="#monogram"></use></svg></a>
+      <small>©2026 Jung Young Il</small>
+      <a class="link" href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <dialog id="project" aria-labelledby="case-name">
+    <div class="case-top">
+      <span class="case-index" aria-live="polite"></span>
+      <div class="sizes" role="group" aria-label="화면 크기 전환">
+        <button type="button" data-size="desktop" aria-pressed="true" aria-label="PC 화면 보기" title="PC 화면"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M12 17v4M7.5 21h9"></path></svg></button>
+        <button type="button" data-size="mobile" aria-pressed="false" aria-label="모바일 화면 보기" title="모바일 화면"><svg viewBox="0 0 24 24"><rect x="6" y="1.5" width="12" height="21" rx="2"></rect><path d="M11 19.5h2"></path></svg></button>
+      </div>
+      <button class="close circle" aria-label="상세 닫기" autofocus><svg><use href="#plus"></use></svg></button>
+    </div>
+    <div class="case-body"></div>
+    <div class="case-end"><button class="next-project" type="button">다음 프로젝트 <b></b></button></div>
+  </dialog>
+  <dialog id="zoom" aria-label="작업 이미지 크게 보기">
+    <button class="circle zoom-close" type="button" aria-label="확대 닫기" autofocus><svg aria-hidden="true"><use href="#plus"></use></svg></button>
+    <div class="zoom-canvas"></div>
+  </dialog>
+</body></html>
