@@ -19,6 +19,7 @@ const root = home ? '' : 'index.html';
   <link is:inline rel="stylesheet" href="features.css">
   <link is:inline rel="stylesheet" href="motion.css">
   <link is:inline rel="stylesheet" href="collections.css">
+  <link is:inline rel="stylesheet" href="commerce.css">
   <script is:inline defer src="concepts.js"></script>
   <script is:inline defer src="media.js"></script>
   <script is:inline defer src="work.js"></script>
@@ -53,7 +54,8 @@ const root = home ? '' : 'index.html';
     <a class="logo" href={root+'#home'} aria-label="정영일 홈"><svg aria-hidden="true"><use href="#monogram"/></svg></a>
     <nav aria-label="주 메뉴" id="nav">
       <a href={root+'#work'} class="link">Work</a>
-      <a href={root+'#process'} class="link">AI Process</a>
+      <a href={root+'#process'} class="link">AI Lab</a>
+      <a href={root+'#archive'} class="link">Archive</a>
       <a href={root+'#about'} class="link">About</a>
     </nav>
     <div class="utilities">
@@ -72,6 +74,7 @@ const root = home ? '' : 'index.html';
         <button class="circle copy" aria-label="이메일 주소 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4.8A1.8 1.8 0 013 14.2V5a2 2 0 012-2h9a2 2 0 012 2v.5"/></svg></button>
       </div>
       <span class="feedback" role="status"></span>
+      <a class="save-book" href="assets/Jung-Young-Il-Application.pdf" download="Jung-Young-Il-Application.pdf">지원용 PDF · 12쪽 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
     <div class="end">
       <a class="logo" href="#top" aria-label="맨 위로"><svg><use href="#monogram"/></svg></a>

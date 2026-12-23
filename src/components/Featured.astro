@@ -1,79 +1,67 @@
 ---
-import { stories } from '../stories.mjs';
 import Plate from './Plate.astro';
+const projects = [
+  {
+    name:'MY, BATHROOM', category:'Cafe24 · Responsive Web', id:'my-bathroom',
+    title:'브랜드를 둘러보다 제품을 만나는 공식몰',
+    text:'처음 온 고객은 마빗을 따라 욕실을 둘러보고, 살 제품을 정한 고객은 배너에서 바로 구매할 수 있습니다. 화면 폭에 따라 제품 사진과 구매 버튼의 위치를 바꿨습니다.',
+    choices:[
+      ['공식몰 홈','shop','shop-mobile','공식몰 첫 화면에서 브랜드와 제품으로 이어지는 바로가기'],
+      ['제품 배너','shop-tube','shop-tube-mobile','차콜 치약과 구매 버튼을 배치한 배너'],
+      ['브랜드 소개','shop-place','shop-place-mobile','마빗이 고개를 내미는 브랜드 소개 화면']
+    ]
+  },
+  {
+    name:'MY, Labs',category:'Product Detail · KR / JP',id:'my-labs',
+    title:'흰 배경에서도 또렷하게 읽히는 제품명',
+    text:'투명한 병과 물방울의 질감을 살리면서 제품명이 먼저 보이도록 글자색과 크기를 바꿨습니다. 일본어판에서도 제목과 사용법의 순서를 유지했습니다.',
+    choices:[
+      ['제품 연출','serum-glass','serum-june','NMN 세럼과 제품명이 눈에 띄는 상세페이지'],
+      ['수정 전후','serum-may','serum-june','흰 글씨를 검정으로 바꾼 상세페이지 첫 화면'],
+      ['한국어·일본어','serum-use','serum-use-ja','세 단계 사용법의 한국어판과 일본어판']
+    ]
+  }
+];
 ---
-<section id="work" class="section featured" aria-labelledby="features">
-  <div class="feature-head reveal">
-    <h2 id="features">Selected Work<span class="dot">.</span></h2>
-    <a href="#archive" class="case-link">전체 작업 <span aria-hidden="true">↓</span></a>
-  </div>
-  <article class="feature-main reveal">
-    <div class="feature-text">
-      <p class="folio"><b>01</b> Brand &amp; Commerce</p>
-      <h3>MY, BATHROOM</h3>
-      <h4>마빗이 사는 욕실</h4>
-      <p>치약 상자에서 고개를 내미는 토끼가 공식몰의 안내자가 되고, 매장에서는 진열대 위로 귀를 내밉니다. 마이베스룸의 캐릭터 마빗을 그리고, 제품을 만나는 장소마다 다른 표정과 몸짓을 입혔습니다.</p>
-      <a class="pill" href="my-bathroom.html">브랜드 이야기 보기<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+<section id="work" class="section featured commerce" aria-labelledby="features">
+  <div class="profile-strip reveal">
+    <div>
+      <p class="micro">JUNG YOUNG IL &nbsp; / &nbsp; E-COMMERCE DESIGN</p>
+      <h2 id="features">상품을 팔아 본<br/>웹디자이너 정영일입니다<span class="dot">.</span></h2>
     </div>
-    <a class="poster" href="my-bathroom.html" aria-label="마빗과 마이베스룸 브랜드 이야기">
-      <Plate name="mabit-tube" alt="치약 뚜껑을 당기는 마빗" />
-      <Plate name="mabit-stamp" alt="" />
-    </a>
-  </article>
-  <div class="applications reveal">
-    {[
-      ['mabit','mabit-line','마빗 캐릭터','선화부터 입체 시안까지'],
-      ['shop','shop','공식몰','카페24 반응형 웹디자인'],
-      ['vmd','vmd-arch','매장 디스플레이','제품을 가리지 않는 매대 구성']
-    ].map(([id,key,name,desc])=>
-      <a href={'#project/'+id} aria-haspopup="dialog">
-        <span class="application-art"><Plate name={key} alt=""/>{id==='mabit' && <Plate name="mabit-brush" alt=""/>}</span>
-        <strong>{name}<svg aria-hidden="true"><use href="#arrow"/></svg></strong>
-        <span>{desc}</span>
-      </a>
-    )}
-  </div>
-  <div class="tool-label reveal"><span>AI tools</span><h3>디자인하다가 직접 만든 두 가지 도구</h3></div>
-  <div class="feature-pair">
-    <article class="reveal">
-      <a class="story-art editor" href="fx-atelier.html" aria-label="FX ATELIER 제작 이야기">
-        <Plate name="fx-brush-ui" alt="실제 FX ATELIER 이미지 편집 화면"/>
-        <Plate name="fx-brush" alt="흑백으로 연출한 칫솔 피드"/>
-      </a>
-      <div class="feature-text">
-        <p class="folio"><b>02</b> AI &amp; Creative Tool</p>
-        <h3>FX ATELIER</h3>
-        <h4>직접 만든 이미지 특수효과 사이트</h4>
-        <p>같은 포스터에 여러 질감을 입혀 한눈에 비교하고 싶었습니다. Claude와 함께 웹 편집기를 만들어 쁘띠박스 포스터와 마이베스룸 피드 작업에 사용했습니다.</p>
-        <a class="pill" href="fx-atelier.html">제작 과정과 결과물<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <div>
+      <p>6년 3개월간 웹디자이너와 쇼핑몰 MD로 일하며 상품을 고르고 촬영하고 판매했습니다. 그 경험으로 고객이 제품을 고르는 데 필요한 화면을 설계하고, 반복되는 이미지와 영상 편집에는 직접 만든 AI 도구를 씁니다.</p>
+      <div class="jump-links">
+        <a class="save-book" href="assets/Jung-Young-Il-Application.pdf" download="Jung-Young-Il-Application.pdf">지원용 PDF · 12쪽 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="#about" class="link">경력 보기 ↘</a>
       </div>
-    </article>
-    <article class="reveal">
-      <a class="story-art film-grid" href="frame-desk.html" aria-label="Frame Desk 영상 자동화 작업">
-        <Plate name="fd-touch" alt="닥터스터치 쇼츠" />
-        <Plate name="fd-hinoa" alt="히노아 쇼츠 자막 강조" />
-        <Plate name="fd-idea" alt="아이오디아 쇼츠" />
-      </a>
-      <div class="feature-text">
-        <p class="folio"><b>03</b> AI &amp; Video Automation</p>
-        <h3>Frame Desk</h3>
-        <h4>인터뷰를 쇼츠로 편집하는 로컬 웹 도구</h4>
-        <p>AI가 음성을 분석해 자막과 러프컷을 잡으면, 제가 대사와 제품 컷을 맞추고 로고 위치를 조정합니다. 네 브랜드에 적용한 편집 결과를 비교해 보세요.</p>
-        <a class="pill" href="frame-desk.html">편집 과정과 영상 보기<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-    </article>
+    </div>
   </div>
-  <div class="stories-grid">
-    {stories.slice(3).map((s,i)=>(
-      <a class="reveal" href={s.slug+'.html'}>
-        <div class={'story-art shelf '+s.slug}>
-          <Plate name={s.slug==='petite-box'?'pb-pink':s.cover} alt={s.slug==='petite-box'?'쁘띠박스 매장 진열대':s.alt} />
-          {s.companion && <Plate name={s.companion} alt={s.sideAlt}/>}
+  <div class="collection-heading reveal">
+    <h2 lang="en">Commerce<span class="dot">.</span></h2>
+    <a class="case-link" href="#archive">작업 모아보기 ↓</a>
+  </div>
+  {projects.map((item,i)=>
+    <article class="feature-main shop-case reveal">
+      <div class="feature-text">
+        <p class="folio"><b>0{i+1}</b>{item.category}</p>
+        <h3><a href={item.id+'.html'}>{item.name}</a></h3>
+        <h4>{item.title}</h4>
+        <p>{item.text}</p>
+        <a class="pill" href={item.id+'.html'}>{i?'한일 상세페이지 보기':'공식몰 디자인 보기'}<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="showroom">
+        <div class={'story-art previews '+item.id} aria-live="polite">
+          {item.choices.map(([name,first,last,desc],n)=>
+            <a id={item.id+'-shot-'+n} href={item.id+'.html'} hidden={n>0} aria-label={desc+' · 프로젝트 보기'}>
+              <Plate name={first} alt={desc}/>
+              <Plate name={last} alt={i ? (n===2?'일본어 사용법':'상세페이지 개편안') : '모바일 화면'}/>
+            </a>)}
         </div>
-        <p class="folio"><b>{String(i+4).padStart(2,'0')}</b>{s.category}</p>
-        <h3>{s.name}<svg aria-hidden="true"><use href="#arrow"/></svg></h3>
-        <p>{s.title}</p>
-      </a>
-    ))}
-  </div>
+        <div class="still-select view-select" role="group" aria-label={item.name+' 이미지 선택'}>
+          {item.choices.map(([name],n)=><button type="button" aria-pressed={String(!n)} aria-controls={item.id+'-shot-'+n}>{name}</button>)}
+        </div>
+      </div>
+    </article>
+  )}
 </section>

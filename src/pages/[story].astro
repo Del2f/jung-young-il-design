@@ -3,7 +3,7 @@ import CaptionLab from '../components/CaptionLab.astro';
 import Scene from '../components/Scene.astro';
 import Cover from '../components/Cover.astro';
 import Layout from '../components/Layout.astro';
-import { stories } from '../stories.mjs';
+import { stories, scope } from '../stories.mjs';
 export function getStaticPaths() {
   return stories.map((story,i) => ({
     params: { story: story.slug },
@@ -26,10 +26,15 @@ const chapterId = index => story.slug+'-'+(index+1);
       <div>
         <p class="folio"><i></i>{story.category}</p>
         <h1>{story.name}</h1>
+        <p class="role-line"><strong>담당 업무</strong>{scope[story.slug]}</p>
       </div>
       <div>
         <h2>{story.title}</h2>
         <p>{story.intro}</p>
+        {story.slug==='my-bathroom' && <div class="jump-links">
+          <a class="case-link" href="#project/shop" aria-haspopup="dialog">PC와 모바일 화면 비교 ↗</a>
+          <a class="case-link" href="https://pickora.cafe24.com/skin-skin2/" target="_blank" rel="noopener">공식몰 방문 ↗</a>
+        </div>}
       </div>
     </div>
     <Cover story={story} />

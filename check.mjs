@@ -4,7 +4,7 @@ import { strict as assert } from 'node:assert';
 import { runInNewContext } from 'node:vm';
 
 const read = name => readFileSync('dist/' + name, 'utf8');
-import { stories } from './src/stories.mjs';
+import { stories, scope } from './src/stories.mjs';
 import { cuts } from './src/collections.mjs';
 
 for (const {key, spans, frames, from} of cuts) {
@@ -30,6 +30,7 @@ for (const p of all) assert(/^[a-z0-9-]+$/.test(p.id), p.id);
 const pages = new Map([['index.html', html]]);
 for (const {slug, parts} of stories) {
   assert(html.includes('href="'+slug+'.html"'), 'Missing story link: '+slug);
+  assert(scope[slug] && read(slug+'.html').includes(scope[slug]), 'Missing role: '+slug);
   const page = read(slug+'.html');
   assert(page.includes('data-story="'+slug+'"'), slug);
   assert.equal([...page.matchAll(/<section class="chapter"/g)].length,parts.length,slug);
@@ -65,6 +66,12 @@ for (const css of [...refs].filter(p=>p.endsWith('.css'))) {
     refs.add(path);
   }
 }
+for(const key of ['my-bathroom','my-labs','fx-atelier','frame-desk','petite-box']){
+  assert(html.includes('href="'+key+'.html"'),key);
+}
+assert(html.indexOf('href="my-bathroom.html"') < html.indexOf('href="fx-atelier.html"'));
+const pdf = readFileSync('dist/assets/Jung-Young-Il-Application.pdf').toString('latin1');
+assert(pdf.startsWith('%PDF-') && (pdf.match(/\/Type\s*\/Page\b/g)||[]).length===12,'Check application PDF');
 const used = new Set();
 for (const page of pages.values()) {
   for (const [,key] of page.matchAll(/(?:src|poster)="assets\/work\/([\w-]+)\.webp"/g)) asset(key);

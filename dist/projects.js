@@ -46,7 +46,55 @@
     });
     $(concept ? '.concept-work' : '.client-work').append(item);
   }
-  if ($('.client-work')) allWork.forEach(card);
+  function buildIndex() {
+    const grid = $('.client-work');
+    const controls = all('.archive-filters button');
+    const more = $('.more-work');
+    const categories = {shop:'commerce',beautyora:'commerce',charcoal:'commerce',photo:'commerce','fx-atelier':'ai'};
+    const order = ['beautyora','body-wash','charcoal','hakata','beautyora-brand','photo','shop','my-labs','mabit','petite','editorial','vmd','recruitment','fx-atelier','frame-desk'];
+    const tiles = order.map(key=>{
+      const card = grid.querySelector('.archive-'+key) || grid.querySelector('.entry-'+key);
+      card.dataset.area ||= categories[key] || 'brand';
+      grid.append(card);
+      return card;
+    });
+    let filter='all', expanded=false;
+    function update() {
+      const matches=tiles.filter(el=>filter==='all'||el.dataset.area===filter);
+      if (filter==='commerce') {
+        matches.sort((a,b)=>Number(b.matches('.entry-shop,.archive-my-labs'))-Number(a.matches('.entry-shop,.archive-my-labs')));
+      }
+      // The visual order and the tab order must agree after switching categories.
+      grid.append(...matches);
+      const limit=6;
+      for (const el of tiles) {
+        const n=matches.indexOf(el);
+        el.hidden=n===-1 || (!expanded && n>=limit);
+      }
+      more.hidden=matches.length<=limit;
+      more.setAttribute('aria-expanded',String(expanded));
+      more.textContent=expanded?'접기 ↑':'나머지 '+(matches.length-limit)+'개 보기 ↓';
+      $('.archive-count').textContent=matches.length+'개 작업';
+      controls.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.group===filter)));
+      return matches;
+    }
+    controls.forEach(btn=>btn.addEventListener('click',()=>{
+      filter=btn.dataset.group;
+      expanded=false;
+      update();
+    }));
+    more.addEventListener('click',()=>{
+      expanded=!expanded;
+      const matches=update();
+      if (expanded) matches[6].focus({preventScroll:true});
+      else $('.archive-filters').scrollIntoView({block:'start'});
+    });
+    update();
+  }
+  if ($('.client-work')) {
+    allWork.filter(p=>p.id!=='fx-atelier').forEach(card);
+    buildIndex();
+  }
 
   all('.views button').forEach(button => button.addEventListener('click', () => {
     if (button.dataset.view === $('.client-work').dataset.layout) return;

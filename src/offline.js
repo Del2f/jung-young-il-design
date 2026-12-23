@@ -1,6 +1,7 @@
 // Static pages have their own URLs. In the portable copy, switch between the same
 // articles locally and share one copy of every image with the project viewer.
 (() => {
+  for (const link of document.querySelectorAll('a[data-download]')) link.href=offlineMedia.book;
   const home = document.querySelector('main');
   const title = document.title;
   const chapters = [...document.querySelectorAll('[data-story]')];
