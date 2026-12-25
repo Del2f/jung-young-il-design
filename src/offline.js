@@ -1,42 +1,20 @@
-// Static pages have their own URLs. In the portable copy, switch between the same
-// articles locally and share one copy of every image with the project viewer.
+// The portable copy keeps the site's own pages. "?works" opens the page that the
+// website serves as works.html, so links, hashes and history behave the same way.
 (() => {
-  for (const link of document.querySelectorAll('a[data-download]')) link.href=offlineMedia.book;
-  const home = document.querySelector('main');
-  const title = document.title;
-  const chapters = [...document.querySelectorAll('[data-story]')];
-  let current = home;
-  function fill(container) {
-    for (const clip of container.querySelectorAll('video[data-clip]')) {
-      clip.poster = offlineMedia[clip.dataset.poster];
-      clip.src = offlineMedia[clip.dataset.clip+'.mp4'];
-      clip.removeAttribute('data-clip');
-    }
-    for (const image of container.querySelectorAll('img[data-art]')) {
-      image.src = offlineMedia[image.dataset.art];
-      image.removeAttribute('data-art');
-    }
-  }
-  function render() {
-    if (location.hash.startsWith('#project/')) return;
-    const target = document.getElementById(location.hash.slice(1));
-    const next = target?.closest('[data-story]') ||
-      (['top','contact'].includes(target?.id) ? current : home);
-    document.title = next === home ? title : next.querySelector('h1').textContent+' — 정영일';
-    if (next === current) return;
-    current.querySelectorAll('video').forEach(clip => clip.pause());
-    current.hidden = true;
-    next.hidden = false;
-    current = next;
-    fill(next);
-    const point = target || home;
-    point.tabIndex = -1;
-    point.focus({preventScroll:true});
-    if (next === point || !target) window.scrollTo({top:0, behavior:'instant'});
-    else point.scrollIntoView({behavior:'instant'});
-  }
-  fill(home);
-  fill(document.querySelector('footer'));
-  render();
-  addEventListener('hashchange',render);
+  const name = location.search.slice(1).split('&')[0];
+  let page = offlinePages[name] || offlinePages.index;
+  const inline = text => text.replace(/assets\/[\w./-]+\.(?:webp|woff2|svg|pdf|mp4)/g, path => offlineAssets[path] || path);
+  window.offlineMedia = new Proxy({}, { get: (_, key) => typeof key !== 'string' ? undefined :
+    key.endsWith('.mp4') ? offlineAssets['assets/clips/' + key] : offlineAssets['assets/work/' + key + '.webp'] || offlineAssets['assets/' + key + '.webp'] });
+  const deferred = [];
+  page = inline(page)
+    .replace(/<link rel="stylesheet" href="([\w-]+\.css)">/g, (_, file) => '<style>' + inline(offlineCode[file]) + '</style>')
+    .replace(/<script defer src="([\w-]+\.js)"><\/script>/g, (_, file) => { deferred.push(offlineCode[file]); return ''; })
+    .replace(/<script src="([\w-]+\.js)"><\/script>/g, (_, file) => '<script>' + offlineCode[file] + '<\/script>')
+    .replace('</body>', () => deferred.map(code => '<script>' + code + '<\/script>').join('\n') + '\n</body>');
+  addEventListener('load', () => {
+    document.open();
+    document.write(page);
+    document.close();
+  });
 })();

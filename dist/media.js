@@ -157,5 +157,14 @@ const media = {
  "wash-pack": [1000, 1000],
  "wash-side": [1280, 1280],
  "fd-eight": [960, 1706],
- "fd-seven": [960, 1706]
+ "fd-seven": [960, 1706],
+ "expo-booth": [1600, 1200],
+ "expo-table": [1280, 960],
+ "expo-rabbit": [1300, 1661],
+ "expo-foam": [1300, 1661],
+ "expo-text": [1300, 1661],
+ "concept-stride": [1600, 900],
+ "concept-moru": [1600, 900],
+ "concept-sono": [1600, 900],
+ "concept-yeon": [1600, 900]
 };

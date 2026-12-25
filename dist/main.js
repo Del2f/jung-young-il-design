@@ -3,25 +3,6 @@
   const $ = s => document.querySelector(s);
   const all = s => [...document.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const narrow = matchMedia('(max-width:700px)');
-  const menu=$('.menu');
-  function toggleMenu(open){
-    document.body.classList.toggle('menu-open',open);
-    menu.setAttribute('aria-expanded',String(open));
-    menu.setAttribute('aria-label',open?'메뉴 닫기':'메뉴 열기');
-    all('main,footer').forEach(el=>el.inert=open);
-    if(open) $('nav a').focus({preventScroll:true});
-  }
-  menu.onclick=()=>toggleMenu(!document.body.classList.contains('menu-open'));
-  all('.header a').forEach(a=>a.addEventListener('click',()=>toggleMenu(false)));
-  narrow.addEventListener('change',()=>toggleMenu(false));
-  document.addEventListener('keydown',e=>{
-    if(e.key==='Escape' && menu.getAttribute('aria-expanded')==='true') {
-      toggleMenu(false);
-      menu.focus();
-    }
-  });
-
   // Keep the current chapter visible in the local navigation while reading.
   const chapters = all('.chapter');
   if (chapters.length) {
@@ -61,7 +42,7 @@
   }
 
   let feedbackTimer;
-  $('.copy').onclick=async()=>{
+  if ($('.copy')) $('.copy').onclick=async()=>{
     const link=$('.address a');
     let success=false;
     try{await navigator.clipboard.writeText(link.textContent.trim());success=true}

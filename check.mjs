@@ -27,9 +27,9 @@ const all = [...projects,...studies];
 const projectIds = new Set(all.map(p=>p.id));
 assert(projects.length && projectIds.size === all.length, 'Check project IDs');
 for (const p of all) assert(/^[a-z0-9-]+$/.test(p.id), p.id);
-const pages = new Map([['index.html', html]]);
+const pages = new Map(['index.html','works.html','about.html'].map(file => [file, read(file)]));
 for (const {slug, parts} of stories) {
-  assert(html.includes('href="'+slug+'.html"'), 'Missing story link: '+slug);
+  assert(pages.get('works.html').includes('href="'+slug+'.html"'), 'Missing story link: '+slug);
   assert(scope[slug] && read(slug+'.html').includes(scope[slug]), 'Missing role: '+slug);
   const page = read(slug+'.html');
   assert(page.includes('data-story="'+slug+'"'), slug);
@@ -48,6 +48,7 @@ for (const [file,page] of pages) {
   for (const [, path] of page.matchAll(/\b(?:href|src|srcset)="([^"]+)"/g)) {
     if (path.startsWith('#project/')) assert(projectIds.has(path.slice(9)),path);
     else if (path.startsWith('#')) assert(ids.includes(path.slice(1)),path);
+    else if (path.startsWith('works.html#view/')) assert(media[path.slice(16)],path);
     else if (!/^[a-z]+:/i.test(path)) {
       const [target,anchor] = path.split('#');
       if (anchor) assert(pages.get(target)?.includes('id="'+anchor+'"'),path);
@@ -67,14 +68,15 @@ for (const css of [...refs].filter(p=>p.endsWith('.css'))) {
   }
 }
 for(const key of ['my-bathroom','my-labs','fx-atelier','frame-desk','petite-box']){
-  assert(html.includes('href="'+key+'.html"'),key);
+  assert(pages.get('works.html').includes('href="'+key+'.html"'),key);
 }
-assert(html.indexOf('href="my-bathroom.html"') < html.indexOf('href="fx-atelier.html"'));
+for (const target of ['about.html','about.html#career','about.html#gear','works.html','mailto:thanks6@naver.com']) assert(html.includes('href="'+target+'"'),target);
+for (const [,id] of pages.get('works.html').matchAll(/data-zone="([\w-]+)" aria-labelledby/g)) assert(html.includes('href="works.html#zone-'+id+'"'),id);
 const pdf = readFileSync('dist/assets/Jung-Young-Il-Application.pdf').toString('latin1');
 assert(pdf.startsWith('%PDF-') && (pdf.match(/\/Type\s*\/Page\b/g)||[]).length===12,'Check application PDF');
 const used = new Set();
 for (const page of pages.values()) {
-  for (const [,key] of page.matchAll(/(?:src|poster)="assets\/work\/([\w-]+)\.webp"/g)) asset(key);
+  for (const [,key] of page.matchAll(/(?:src|poster|href)="assets\/work\/([\w-]+)\.webp"/g)) asset(key);
   for (const [,key] of page.matchAll(/<video [^>]*src="assets\/clips\/([\w-]+)\.mp4"/g)) {
     assert(media[key] && readFileSync('dist/assets/clips/'+key+'.mp4').toString('ascii',4,8)==='ftyp', key);
   }
@@ -120,7 +122,7 @@ for (const p of projects) {
   }
   for (const [text,url] of p.links||[]) assert(text && new URL(url).protocol==='https:',url);
 }
-for (const [,id] of html.matchAll(/data-sample="([^"]+)"/g)) {
+for (const [,id] of pages.get('about.html').matchAll(/data-sample="([^"]+)"/g)) {
   const sample=processExamples[id];
   assert(sample && sample.text && sample.title,id);
   for (const [key,alt] of sample.images) {
@@ -128,6 +130,11 @@ for (const [,id] of html.matchAll(/data-sample="([^"]+)"/g)) {
     asset(key);
   }
 }
+// The board shows every image once, each with its own thumbnail.
+const pieces = [...pages.get('works.html').matchAll(/<a class="shot" href="assets\/work\/([\w-]+)\.webp" data-key="([\w-]+)"/g)];
+assert.equal(pieces.length,Object.keys(media).length,'Board image count');
+assert.equal(new Set(pieces.map(m=>m[2])).size,pieces.length,'Repeated board image');
+for (const [,file,key] of pieces) assert(file===key && refs.has('assets/thumbs/'+key+'.webp'),key);
 for (const [,key] of read('projects.js').matchAll(/\bphoto\('([^']+)'/g)) asset(key);
 for (const key of Object.keys(media)) assert(used.has(key),'Unused media: '+key);
 for (const name of ['Inter','Signature','Pretendard']) refs.add('assets/'+name+'-OFL.txt');

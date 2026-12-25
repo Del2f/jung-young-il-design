@@ -1,18 +1,20 @@
 ---
-const { title, description, home = false } = Astro.props;
-const root = home ? '' : 'index.html';
+import Bar from './Bar.astro';
+// page: home | works | about | story
+const { title, description, page = 'story' } = Astro.props;
+const canvas = page === 'home' || page === 'works';
 ---
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-page={page}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content={description}>
-  <meta name="theme-color" content={home ? '#105099' : '#f7f7f4'}>
+  <meta name="theme-color" content={page === 'home' ? '#071225' : '#f7f7f4'}>
+  <script is:inline src="theme.js"></script>
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/inter.woff2" as="font" crossorigin>
-  <link rel="preload" href="assets/sign.woff2" as="font" crossorigin>
   <link rel="preload" href="assets/jyi-sans.woff2" as="font" crossorigin>
   <link is:inline rel="stylesheet" href="style.css">
   <link is:inline rel="stylesheet" href="portfolio.css">
@@ -20,16 +22,21 @@ const root = home ? '' : 'index.html';
   <link is:inline rel="stylesheet" href="motion.css">
   <link is:inline rel="stylesheet" href="collections.css">
   <link is:inline rel="stylesheet" href="commerce.css">
+  <link is:inline rel="stylesheet" href="shell.css">
+  {page === 'home' && <link is:inline rel="stylesheet" href="dash.css">}
+  {page === 'works' && <link is:inline rel="stylesheet" href="board.css">}
   <script is:inline defer src="concepts.js"></script>
   <script is:inline defer src="media.js"></script>
   <script is:inline defer src="work.js"></script>
   <script is:inline defer src="projects.js"></script>
   <script is:inline defer src="main.js"></script>
-  <script is:inline defer src="motion.js"></script>
   <script is:inline defer src="collections.js"></script>
+  <script is:inline defer src="shell.js"></script>
+  {page === 'home' && <script is:inline defer src="dash.js"></script>}
+  {page === 'works' && <script is:inline defer src="board.js"></script>}
 </head>
 <body id="top">
-  <a class="skip" href={home ? "#work" : "#article"}>본문 바로 보기</a>
+  <a class="skip" href="#article">본문 바로 보기</a>
   <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <symbol id="monogram" viewBox="0 0 92 44">
@@ -48,23 +55,20 @@ const root = home ? '' : 'index.html';
       <symbol id="arrow" viewBox="0 0 24 24">
         <path d="M3 12h18m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
       </symbol>
+      <symbol id="lens" viewBox="0 0 24 24">
+        <path d="M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM15.6 15.6 21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <path d="M3.5 6.5h17v11h-17zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="sheet" viewBox="0 0 24 24">
+        <path d="M6 3.5h8l4 4v13H6zM14 3.5v4h4M12 11v6m-2.6-2.4L12 17l2.6-2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+      </symbol>
     </defs>
   </svg>
-  <header class="header wrap">
-    <a class="logo" href={root+'#home'} aria-label="정영일 홈"><svg aria-hidden="true"><use href="#monogram"/></svg></a>
-    <nav aria-label="주 메뉴" id="nav">
-      <a href={root+'#work'} class="link">Work</a>
-      <a href={root+'#process'} class="link">AI Lab</a>
-      <a href={root+'#archive'} class="link">Archive</a>
-      <a href={root+'#about'} class="link">About</a>
-    </nav>
-    <div class="utilities">
-      <a class="contact-link" href="#contact">Contact<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      <button class="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
-    </div>
-  </header>
+  <Bar page={page}><slot name="status" /></Bar>
   <slot />
-  <footer id="contact">
+  {!canvas && <footer id="contact">
     <img class="peek" src="assets/work/mabit-hand.webp" width="1440" height="1552" alt="" loading="lazy">
     <div class="invitation reveal">
       <p>채용 및 프로젝트 문의</p>
@@ -81,7 +85,7 @@ const root = home ? '' : 'index.html';
       <small>©2026 Jung Young Il</small>
       <a class="link" href="#top">Back to top</a>
     </div>
-  </footer>
+  </footer>}
 
   <dialog id="project" aria-labelledby="case-name">
     <div class="case-top">

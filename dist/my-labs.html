@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-page="story">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>MY, Labs · 흰 배경에서도 읽히는 세럼 이름 — 정영일</title>
   <meta name="description" content="유리병과 물방울의 투명한 느낌은 유지하면서, 처음 본 사람이 제품 이름을 바로 읽을 수 있게 NMN 세럼 상세페이지를 다시 디자인했습니다. 패키지와 사용법도 같은 흐름에서 다뤘습니다.">
   <meta name="theme-color" content="#f7f7f4">
+  <script src="theme.js"></script>
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/inter.woff2" as="font" crossorigin>
-  <link rel="preload" href="assets/sign.woff2" as="font" crossorigin>
   <link rel="preload" href="assets/jyi-sans.woff2" as="font" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="portfolio.css">
@@ -16,13 +16,18 @@
   <link rel="stylesheet" href="motion.css">
   <link rel="stylesheet" href="collections.css">
   <link rel="stylesheet" href="commerce.css">
+  <link rel="stylesheet" href="shell.css">
+
+
   <script defer src="concepts.js"></script>
   <script defer src="media.js"></script>
   <script defer src="work.js"></script>
   <script defer src="projects.js"></script>
   <script defer src="main.js"></script>
-  <script defer src="motion.js"></script>
   <script defer src="collections.js"></script>
+  <script defer src="shell.js"></script>
+
+
 </head>
 <body id="top">
   <a class="skip" href="#article">본문 바로 보기</a>
@@ -44,25 +49,34 @@
       <symbol id="arrow" viewBox="0 0 24 24">
         <path d="M3 12h18m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
       </symbol>
+      <symbol id="lens" viewBox="0 0 24 24">
+        <path d="M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM15.6 15.6 21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <path d="M3.5 6.5h17v11h-17zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
+      </symbol>
+      <symbol id="sheet" viewBox="0 0 24 24">
+        <path d="M6 3.5h8l4 4v13H6zM14 3.5v4h4M12 11v6m-2.6-2.4L12 17l2.6-2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></path>
+      </symbol>
     </defs>
   </svg>
-  <header class="header wrap">
-    <a class="logo" href="index.html#home" aria-label="정영일 홈"><svg aria-hidden="true"><use href="#monogram"></use></svg></a>
-    <nav aria-label="주 메뉴" id="nav">
-      <a href="index.html#work" class="link">Work</a>
-      <a href="index.html#process" class="link">AI Lab</a>
-      <a href="index.html#archive" class="link">Archive</a>
-      <a href="index.html#about" class="link">About</a>
+  <header class="bar">
+  <div class="bar-side">
+    <a class="me" href="index.html" aria-label="정영일 홈"><svg aria-hidden="true"><use href="#monogram"></use></svg></a>
+
+  </div>
+
+  <div class="bar-side">
+    <nav class="seg" aria-label="주 메뉴">
+      <a href="index.html">홈</a><a href="works.html" aria-current="true">작업물</a><a href="about.html">소개</a>
     </nav>
-    <div class="utilities">
-      <a class="contact-link" href="#contact">Contact<svg aria-hidden="true"><use href="#arrow"></use></svg></a>
-      <button class="menu" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
-    </div>
-  </header>
+    <a class="round" href="works.html#search" aria-label="작업물 검색"><svg aria-hidden="true"><use href="#lens"></use></svg></a>
+  </div>
+</header>
 
   <main class="story wrap" id="article" data-story="my-labs">
     <nav class="trail" aria-label="작업 위치">
-      <a href="index.html#work"><svg aria-hidden="true"><use href="#arrow"></use></svg>대표 작업</a>
+      <a href="works.html#frame-labs"><svg aria-hidden="true"><use href="#arrow"></use></svg>작업물 보드</a>
       <div class="chapters">
         <a href="#my-labs-1">첫 화면</a><a href="#my-labs-2">제형 연출</a><a href="#my-labs-3">패키지</a><a href="#my-labs-4">한일 사용법</a>
       </div>
@@ -180,7 +194,7 @@
 
 
     <div class="continue">
-      <a href="index.html#work" class="case-link">대표 작업 목록</a>
+      <a href="works.html" class="case-link">모든 작업물 보기</a>
       <a href="fx-atelier.html">Next <b>FX ATELIER</b> <svg aria-hidden="true"><use href="#arrow"></use></svg></a>
     </div>
   </main>

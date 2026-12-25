@@ -8,22 +8,11 @@
   if (!hero) return;
 
   const $ = s => hero.querySelector(s);
-  const land = $('.land'), person = $('.person'), title = $('.title'), type = $('h1');
+  const land = $('.land'), person = $('.person'), title = $('.title');
   const tools = $('.hero-tools'), toggle = $('.motion-toggle'), scenes = [...hero.querySelectorAll('.scene')];
   const stamp = document.querySelector('.poster');
   const ease = 'cubic-bezier(.21,.75,.13,1)';
   let index = 0, preview, wipe, drag;
-
-  // Fit the original wordmark on a single line or on two lines in portrait.
-  function fit() {
-    if (!type.offsetWidth) return;
-    type.style.setProperty('--fit', (hero.clientWidth - tools.offsetLeft*1.88) / type.offsetWidth);
-  }
-  fit();
-  document.fonts.ready.then(fit);
-  const observer = new ResizeObserver(fit);
-  observer.observe(type);
-  observer.observe(hero);
 
   function resetLayers() {
     if (wipe) {

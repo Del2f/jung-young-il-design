@@ -20,7 +20,7 @@ body:has(main:not([hidden]) > .hero) #nav .link:after{background:currentColor}
 @media(max-aspect-ratio:6/5){.flock{display:none}}
 
 /* The landscape, lettering and silhouette travel on independent planes. */
-.hero{position:relative;isolation:isolate;background:#2361af;height:100vh;height:100svh;min-height:440px;overflow:hidden;overflow:clip;color:white;touch-action:pan-y pinch-zoom;--base:46%;--subject:42%;--f:clamp(12vw,24svh,17.5vw)}
+.hero{position:relative;isolation:isolate;background:#2361af;height:100vh;height:100svh;min-height:440px;overflow:hidden;overflow:clip;color:white;touch-action:pan-y pinch-zoom;--base:46%;--subject:42%;--f:min(calc((100vw - 2*var(--gutter))/7.18),29svh)}
 .land,.scene,.haze,.shade,.person,.title,.land img,.person img{pointer-events:none;user-select:none}
 .land,.haze,.scene,.shade,.land img{position:absolute;inset:0}
 .land{inset:-2%;transform-origin:center 62%;will-change:transform}
@@ -31,7 +31,7 @@ body:has(main:not([hidden]) > .hero) #nav .link:after{background:currentColor}
 .haze{background:linear-gradient(to bottom,rgba(4,19,50,.38),rgba(8,28,70,.07) 31%,transparent 58%)}
 .title{position:absolute;left:0;right:0;top:var(--base);will-change:transform;z-index:1}
 .signature{position:absolute;bottom:calc(var(--f)*.74 + 2.5svh);width:100%;text-align:center;font:400 clamp(2.5rem,4.6vw,6rem)/1.12 Sign,cursive;letter-spacing:-.05em;transform:rotate(-6deg);text-shadow:0 1px 10px #1521371a;-webkit-text-stroke:.017em}
-.hero h1{position:absolute;top:0;left:50%;width:max-content;transform:translate(-50%,-.86em) scaleX(var(--fit,.85));font-size:var(--f);font-weight:790;line-height:1;letter-spacing:-.071em;word-spacing:.04em;white-space:nowrap;padding-right:.065em}
+.hero h1{position:absolute;top:0;left:50%;width:max-content;transform:translate(-50%,-.86em);font-size:var(--f);font-weight:790;line-height:1;letter-spacing:-.071em;word-spacing:.04em;white-space:nowrap;padding-right:.065em}
 .hero h1 span{display:inline-block;animation:arrive .95s var(--ease) backwards}
 .hero h1 span:nth-child(2){animation-delay:.075s}
 .hero h1 span:nth-child(3){animation-delay:.15s}
@@ -55,15 +55,15 @@ body:has(main:not([hidden]) > .hero) #nav .link:after{background:currentColor}
 .count b{font-weight:550}
 .count span{opacity:.74}
 .count i{display:block;width:clamp(30px,3.5vw,64px);height:1px;background:#ffffffa6}
-@media (min-aspect-ratio:2/1){.hero{--base:49%;--subject:45%;--f:25svh}.signature{font-size:7svh}.land img{object-position:center 48%}}
-@media (max-aspect-ratio:6/5){.hero{--f:18.8vw;--base:44%;--subject:41%}.land img{object-position:50% 54%}.person{height:68%}.signature{font-size:6.2vw}}
+@media (min-aspect-ratio:2/1){.hero{--base:49%;--subject:45%}.signature{font-size:7svh}.land img{object-position:center 48%}}
+@media (max-aspect-ratio:6/5){.hero{--base:44%;--subject:41%}.land img{object-position:50% 54%}.person{height:68%}.signature{font-size:6.2vw}}
 @media (max-aspect-ratio:4/5){
-  .hero{--f:min(25.6vw,12.5svh);--base:46%;--subject:43.3%}
+  .hero{--f:min(calc((100vw - 2*var(--gutter))/4.36),17svh);--base:46%;--subject:43.3%}
   .land img{object-fit:cover}
   .scene:first-child img{left:0;width:100%;height:114%;top:-14%}
   .scene:nth-child(2) img{object-position:32% center}
   .person{height:61.7%}
-  .hero h1{line-height:.812;transform:translate(-50%,-1.58em) scaleX(var(--fit,1));text-align:center}
+  .hero h1{line-height:.812;transform:translate(-50%,-1.58em);text-align:center}
   .hero h1 span:first-child{display:block}
   .signature{font-size:min(10.25vw,5.5svh);bottom:calc(var(--f)*1.535 + 1.75svh)}
 }
@@ -151,7 +151,6 @@ body:has(main:not([hidden]) > .hero) #nav .link:after{background:currentColor}
   .applications a:hover strong{color:#ae3610}
   .applications a:hover .application-art img:nth-child(2){opacity:1;transform:translateY(0)}
   .applications a:hover .application-art:has(img:nth-child(2)) img:first-child{opacity:0;transform:translateY(-7%)}
-  .project:hover .meta-title{color:#ae3610}
 }
 .application-art img+img{position:absolute;inset:0;opacity:0;transform:translateY(7%)}
 .applications .application-art img{transition:opacity .35s var(--ease),transform .55s var(--ease)}

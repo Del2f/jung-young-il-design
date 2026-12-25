@@ -1,116 +1,84 @@
 ---
 import Layout from '../components/Layout.astro';
-import Plate from '../components/Plate.astro';
-import Archive from '../components/Archive.astro';
-import Retail from '../components/Retail.astro';
-import Hero from '../components/Hero.astro';
-import Featured from '../components/Featured.astro';
+import { zones, total } from '../board.mjs';
+import { cuts } from '../collections.mjs';
+import { sizes } from '../sizes.mjs';
+
+// Two rows: who I am, then the four fields of work on the board. "solid" tiles are opaque, the others let the hill through.
+const me = [
+  { name: '소개', href: 'about.html', line: '상품을\u00a0고르고, 찍고, 팔아\u00a0본 웹디자이너', solid: true },
+  { name: '이력', href: 'about.html#career', rows: [['2025 — 2026', '주식회사\u00a0픽오라 디자인\u00a0매니저'], ['2016 — 2022', '퍼스트엔트레이드', ' 6년 3개월']] },
+  { name: '장비 · 프로그램', href: 'about.html#gear', rows: [['촬영 · 로컬 AI', 'Sony\u00a0A7C2 · RTX\u00a03080', '\u00a0PC'], ['프로그램', ['Photoshop', 'Illustrator', 'Figma']], ['클라우드 AI', ['GPT', 'Claude', 'Antigravity']]], solid: true }
+];
+const fields = [
+  { zone: 'commerce', sub: '상세페이지 · 상품 이미지 · 홈페이지', over: 'serum-glass', faces: ['charcoal', 'serum-glass', 'wash-hero'] },
+  { zone: 'brand', sub: '캐릭터 · 팝업', art: ['expo-booth', 'pop-wide'], faces: ['expo-table', 'pop-near'], solid: true },
+  { zone: 'tools', sub: 'FX ATELIER · Frame\u00a0Desk', film: true },
+  { zone: 'concept', sub: '콘셉트 웹 화면', art: ['concept-moru', 'concept-yeon'], faces: ['concept-stride', 'concept-sono'], solid: true }
+].map(f => { const z = zones.find(z => z.id === f.zone); return { ...f, name: z.name, href: 'works.html#zone-' + z.id, count: z.frames.flatMap(x => x.items).length }; });
+const dock = { charcoal: '차콜 치약', 'petite-event': 'Petite Box', 'mabit-volume': '마빗', 'concept-sono': '개인 시안 Sono' };
+const longest = Math.max(...cuts.flatMap(c => c.spans));
+const face = key => ({ src: 'assets/thumbs/' + key + '.webp', width: sizes[key][0], height: sizes[key][1] });
 ---
-<Layout home title="정영일 · 커머스 웹디자인 & AI 도구 제작 — Jung Young Il" description="상품을 직접 판매해 본 커머스 웹디자이너 정영일입니다. 마이베스룸 공식몰과 MY, Labs 한일 상세페이지, 이미지와 영상 편집에 쓰는 FX ATELIER와 Frame Desk를 소개합니다.">
-  <main>
-    <Hero />
-    <Featured />
-    <section id="process" class="section process" aria-labelledby="process-title">
-      <div class="process-heading reveal">
-        <h2 lang="en" id="process-title">AI Creative Lab<span class="dot">.</span></h2>
-        <p>이미지와 영상을 편집하다 직접 만든 도구</p>
-      </div>
-  <div class="feature-pair">
-    <article class="reveal">
-      <a class="story-art editor" href="fx-atelier.html" aria-label="FX ATELIER 제작 이야기">
-        <Plate name="fx-brush-ui" alt="실제 FX ATELIER 이미지 편집 화면"/>
-        <Plate name="fx-brush" alt="흑백으로 연출한 칫솔 피드"/>
-      </a>
-      <div class="feature-text">
-        <p class="folio"><b>03</b> AI &amp; Creative Tool</p>
-        <h3>FX ATELIER</h3>
-        <h4>이미지 효과를 한눈에 비교하는 웹 편집기</h4>
-        <p>프리셋 48개를 한 화면에서 비교하고 필터를 겹쳐 볼 수 있도록 Claude와 함께 구현했습니다. 쁘띠박스 포스터와 마이베스룸 제품 피드에 사용했습니다.</p>
-        <a class="pill" href="fx-atelier.html">제작 과정과 결과물<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-    </article>
-    <article class="reveal">
-      <a class="story-art film-grid" href="frame-desk.html" aria-label="Frame Desk 영상 자동화 작업">
-        <Plate name="fd-touch" alt="닥터스터치 쇼츠" />
-        <Plate name="fd-hinoa" alt="히노아 쇼츠 자막 강조" />
-        <Plate name="fd-idea" alt="아이오디아 쇼츠" />
-      </a>
-      <div class="feature-text">
-        <p class="folio"><b>04</b> AI &amp; Video Automation</p>
-        <h3>Frame Desk</h3>
-        <h4>인터뷰에서 제품 쇼츠까지, 자막과 컷 편집 자동화</h4>
-        <p>매번 대사를 들으며 자막 시간을 찍던 일을 줄이려고 만들었습니다. AI가 무음 구간과 단어별 시간을 찾으면 제가 제품 장면과 자막, 로고 위치를 맞춥니다.</p>
-        <a class="pill" href="frame-desk.html">영상 4편과 자막 편집 체험<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-    </article>
+<Layout page="home" title="정영일 · 커머스 웹디자인 & AI 도구 제작 — Jung Young Il" description="상품을 직접 판매해 본 커머스 웹디자이너 정영일입니다. 상세페이지와 브랜드 콘텐츠, 팝업 인쇄물, 이미지와 영상 편집에 쓰는 FX ATELIER와 Frame Desk를 소개합니다.">
+  <div class="notice" slot="status">
+    <img class="face" {...face('mabit-stamp')} alt="" />
+    <h1>커머스 웹디자이너 <b>정영일</b></h1>
+    <span class="tag">경력 7년 4개월</span>
+    <button class="copy-mail" type="button" data-mail="thanks6@naver.com" aria-label="이메일 주소 복사" title="이메일 주소 복사"><svg aria-hidden="true"><use href="#mail"/></svg></button>
+    <span class="toast" role="status"></span>
   </div>
-      <div class="local-work reveal">
-        <h3><span class="micro">LOCAL AI &nbsp; / &nbsp; RTX 3080</span>ComfyUI로 구성한<br/>이미지와 영상 작업 환경</h3>
-        <div>
-          <p>생성형 AI가 대중에게 알려지기 시작한 때부터 실무에 써 왔습니다. 특히 로컬 모델에 관심이 많아 RTX 3080을 장착한 PC에서 ComfyUI로 작업 흐름을 직접 구성해 이미지와 영상 시안을 만듭니다.</p>
-          <p>Stable Diffusion 1.5(SD 1.5)부터 FLUX와 Qwen을 다뤘고, 작업에 따라 MiniMax, KREA2, MOSS도 활용합니다.</p>
-        </div>
+  <main class="dash" id="article">
+    <div class="sky" aria-hidden="true">
+      <picture class="day"><source media="(max-aspect-ratio:4/5)" srcset="assets/hill-day-m.webp"><img src="assets/hill-day.webp" alt="" /></picture>
+      <picture class="night"><source media="(max-aspect-ratio:4/5)" srcset="assets/hill-night-m.webp"><img src="assets/hill-night.webp" alt="" fetchpriority="high" /></picture>
+      <div class="stars">{Array.from({ length: 18 }, (_, i) => <i style={`left:${(i * 37 + 9) % 97}%;top:${(i * 23 + 4) % 43}%;--d:${-(i * 1.7 % 6).toFixed(1)}s;--s:${1 + i % 3 * .5}px`} />)}<b></b></div>
+      <p class="credit">배경 · Nano Banana 3로 생성</p>
+    </div>
+    <div class="deck">
+      {me.map(t =>
+        <a class:list={['tile', { solid: t.solid }]} href={t.href}>
+          <strong>{t.name}</strong>
+          {t.line ? <span class="line">{t.line}</span> : <span class="rows">{t.rows.map(([label, text, more]) => <span><small>{label}</small> {Array.isArray(text)
+            ? <span class="apps">{text.map(n => <img src={`assets/apps/${n.toLowerCase()}.webp`} width="128" height="128" alt={n} title={n} />)}</span>
+            : <b>{text}{more && <i class="extra">{more}</i>}</b>}</span>)}</span>}
+          <span class="num"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
+        </a>)}
+      <div class="tile">
+        <a class="tile-link" href="mailto:thanks6@naver.com"><strong>연락처</strong></a>
+        <span class="rows"><span><small>채용 · 프로젝트</small> <b>thanks6<wbr>@naver.com</b></span>
+          <a class="book" href="assets/Jung-Young-Il-Application.pdf" download="Jung-Young-Il-Application.pdf">지원용 PDF <i>12쪽</i><svg aria-hidden="true"><use href="#sheet"/></svg></a></span>
+        <span class="num"><svg aria-hidden="true"><use href="#mail"/></svg></span>
       </div>
-      <div class="process-layout reveal">
-        <div class="process-copy">
-          <h3>AI로 만든 제품 시안,<br>원본과 나란히 놓고 봅니다.</h3>
-          <p>사진의 분위기가 좋아도 포장지의 글자가 달라지면 제품을 정확히 전달할 수 없습니다. 튜브의 방향과 라벨, 실제 비율을 확인한 뒤 사용할 컷을 고릅니다.</p>
-          <div class="steps" role="group" aria-label="작업 단계별 예시">
-            <button type="button" aria-pressed="true" aria-controls="sample" data-sample="plan"><span>01</span>상세 기획</button>
-            <button type="button" aria-pressed="false" aria-controls="sample" data-sample="source"><span>02</span>제품 기준 정리</button>
-            <button type="button" aria-pressed="false" aria-controls="sample" data-sample="draft"><span>03</span>시안 검수</button>
-            <button type="button" aria-pressed="false" aria-controls="sample" data-sample="tool"><span>04</span>편집 도구 제작</button>
+      {fields.map(t => t.film ? (
+        <div class="tile film">
+          <video muted playsinline preload="none" aria-label="Frame Desk로 편집한 영상 4편의 제품 장면"></video>
+          <a class="tile-link" href={t.href}><strong>{t.name}</strong><span class="sub">{t.sub}</span></a>
+          <div class="wave" aria-hidden="true" title="영상 4편의 컷 길이">
+            {cuts.map(c => <div data-clip={c.key}><p>{c.spans.map(s => <i style={`height:${Math.round(s / longest * 100)}%`} />)}</p><img class="face" {...face(c.key)} alt="" /></div>)}
           </div>
-          <div class="process-links"><a class="case-link" href="#project/charcoal">상세페이지 개편 <span aria-hidden="true">↗</span></a><a href="#project/fx-atelier" class="case-link">FX ATELIER 작업과 데모 <span aria-hidden="true">↗</span></a></div>
+          <span class="who"><img class="face" {...face('fd-idea')} alt="" /><img class="face" {...face('fd-deep')} alt="" /></span>
+          <button class="play" type="button" aria-label="편집한 영상 재생"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="go" d="M6 3.6v12.8L16.4 10z"/><path class="stop" d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z"/></svg></button>
         </div>
-        <figure id="sample" aria-live="polite" aria-atomic="true"></figure>
+      ) : (
+        <a class:list={['tile', { solid: t.solid }]} href={t.href} data-over={t.over}>
+          {t.art
+            ? <><span class="tags"><strong>{t.name}</strong><span>{t.sub}</span></span><span class="art">{t.art.map(k => <img {...face(k)} alt="" />)}</span></>
+            : <><strong>{t.name}</strong><span class="sub">{t.sub}</span></>}
+          <span class="who">{t.faces.map(k => <img class="face" {...face(k)} alt="" />)}</span>
+          <span class="num"><span class="sr">이미지 </span>{t.count}<span class="sr">장</span></span>
+        </a>
+      ))}
+    </div>
+    <div class="base">
+      <div class="base-side">
+        <a class="round" href="assets/Jung-Young-Il-Application.pdf" download="Jung-Young-Il-Application.pdf" aria-label="지원용 PDF 내려받기, 12쪽" title="지원용 PDF"><svg aria-hidden="true"><use href="#sheet"/></svg></a>
+        <a class="round" href="mailto:thanks6@naver.com" aria-label="이메일 보내기" title="이메일 보내기"><svg aria-hidden="true"><use href="#mail"/></svg></a>
       </div>
-    </section>
-
-    <Retail />
-    <section class="section work" id="archive">
-      <div class="work-head reveal">
-        <div>
-          <h2 lang="en">Archive<span class="dot">.</span></h2>
-          <p class="section-info">상세페이지부터 매장에 놓인 인쇄물까지</p>
-        </div>
-        <div class="views" role="group" aria-label="작업 보기 방식">
-          <button aria-label="그리드로 보기" aria-pressed="true" data-view="grid"><svg viewBox="0 0 20 20"><path d="M1 1h7.5v7.5H1zM11.5 1H19v7.5h-7.5zM1 11.5h7.5V19H1zM11.5 11.5H19V19h-7.5z"/></svg></button>
-          <button aria-label="목록으로 보기" aria-pressed="false" data-view="list"><svg viewBox="0 0 20 20"><path d="M0 2h20v2H0zM0 9h20v2H0zM0 16h20v2H0z"/></svg></button>
-        </div>
-      </div>
-      <Archive />
-      <details class="studies">
-        <summary><span>Concept studies <small>개인 웹디자인 시안 4선</small></span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
-        <div class="projects concept-work" data-layout="grid"></div>
-      </details>
-      <noscript><p>작업 상세 보기에는 자바스크립트가 필요합니다. 공개 사이트는 아래에서 볼 수 있습니다.</p>
-      <a href="https://pickora.cafe24.com/skin-skin2/">마이베스룸 공식몰 ↗</a> · <a href="https://beautyora.kr/">뷰티오라 ↗</a></noscript>
-    </section>
-
-    <section id="about" class="section about">
-      <div class="about-layout">
-        <div class="about-art reveal" aria-hidden="true">
-          <div class="photo">
-            <img src="assets/work/fx-sample.webp" width="820" height="820" class="studio" alt="" loading="lazy">
-          </div>
-          <span class="autograph">Young Il</span>
-        </div>
-        <div class="about-text">
-          <h2 class="reveal" lang="en">About me<span class="dot">.</span></h2>
-          <h3 class="reveal">고객의 질문이 상세페이지의 순서가 됩니다.</h3>
-          <p class="bio reveal">쇼핑몰을 운영하면서 제품을 처음 만난 고객과 이미 잘 아는 고객이 서로 다른 질문을 한다는 걸 배웠습니다. 그래서 제품을 둘러보는 경로와 바로 구매하는 경로를 함께 설계합니다.</p>
-          <div class="experience reveal">
-            <div><span>최근 프로젝트 · 2025 — 2026</span><b>마이베스룸 · 뷰티오라 · 쁘띠박스</b><p>마이베스룸의 캐릭터 마빗과 공식몰을 디자인하고, 입점 페이지와 브랜드 소개서, 매장 그래픽까지 제작했습니다. AI를 활용해 이미지 효과 사이트 FX ATELIER와 영상 편집 자동화 도구 Frame Desk를 만들어 실무에 적용했습니다.</p></div>
-            <div><span>2016.04 — 2022.06</span><b>퍼스트엔트레이드 · 디자인 주임</b><p>6년 3개월간 웹디자인과 쇼핑몰 MD를 겸했습니다. 상품 소싱과 매출 분석, 촬영·편집, 자사몰과 오픈마켓 운영을 맡았습니다.</p></div>
-          </div>
-          <div class="methods reveal">
-            <details><summary>웹디자인과 퍼블리싱<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Figma에서 화면의 우선순위를 정하고 HTML, CSS, JavaScript로 시안을 확인합니다. 카페24에서는 상품 목록과 상세 탭, 로그인 화면을 실제 구매 순서에 맞춰 다듬었습니다.</p></details>
-            <details><summary>촬영과 콘텐츠 제작<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>착용 사진과 제품의 구조를 보여 주는 컷을 직접 촬영했습니다. Lightroom과 Photoshop으로 사진을 보정하고 Premiere Pro로 채널에 맞게 영상을 편집합니다.</p></details>
-            <details><summary>디자인 요청과 운영 개선<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>여러 팝업의 인쇄물 요청이 겹쳐 노션에서 행사명과 제작물 종류, 마감일을 한 건씩 받도록 정리했습니다. 뷰티오라 운영센터에서는 자주 찾는 상품과 자료를 앞에 두고, 가끔 쓰는 기능은 별도 탭으로 분리했습니다.</p></details>
-          </div>
-        </div>
-      </div>
-    </section>
+      <nav class="dock" aria-label="작업물 보드 바로 가기">
+        {Object.entries(dock).map(([k, label]) => <a href={'works.html#view/' + k} aria-label={label + ' 보드에서 보기'}><img class="face" {...face(k)} alt="" /></a>)}
+        <a class="rest" href="works.html" aria-label={`나머지 이미지 ${total - Object.keys(dock).length}장 보기`}>+{total - Object.keys(dock).length}</a>
+      </nav>
+    </div>
   </main>
 </Layout>

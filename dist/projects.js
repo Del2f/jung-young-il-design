@@ -26,87 +26,6 @@
     </span>`;
   }
 
-  function card(p) {
-    const concept = studies.includes(p);
-    const item = document.createElement('a');
-    item.href = hash(p);
-    item.className = 'project reveal entry-' + p.id;
-    item.setAttribute('aria-label', [p.label || p.name, concept ? '콘셉트' : p.role, '상세 보기'].join(' · '));
-    item.setAttribute('aria-haspopup', 'dialog');
-    const art = concept ? mock(p) : `<span class="cover cover-${p.id}" aria-hidden="true">${p.cover.map(key => photo(key)).join('')}</span>`;
-    item.innerHTML = `<span class="preview">${art}<span class="lens" aria-hidden="true">View ↗</span></span>
-      <span class="project-meta"><span class="meta-title">${p.name}</span><span class="meta-sub">${p.category}</span>${plus}</span>
-      ${concept ? '' : '<span class="project-label">' + p.label + '</span>'}`;
-    const preview = item.querySelector('.preview');
-    preview.addEventListener('pointermove', event => {
-      if (event.pointerType !== 'mouse' || !motion()) return;
-      const r = preview.getBoundingClientRect();
-      preview.style.setProperty('--px', (event.clientX - r.left) + 'px');
-      preview.style.setProperty('--py', (event.clientY - r.top) + 'px');
-    });
-    $(concept ? '.concept-work' : '.client-work').append(item);
-  }
-  function buildIndex() {
-    const grid = $('.client-work');
-    const controls = all('.archive-filters button');
-    const more = $('.more-work');
-    const categories = {shop:'commerce',beautyora:'commerce',charcoal:'commerce',photo:'commerce','fx-atelier':'ai'};
-    const order = ['beautyora','body-wash','charcoal','hakata','beautyora-brand','photo','shop','my-labs','mabit','petite','editorial','vmd','recruitment','fx-atelier','frame-desk'];
-    const tiles = order.map(key=>{
-      const card = grid.querySelector('.archive-'+key) || grid.querySelector('.entry-'+key);
-      card.dataset.area ||= categories[key] || 'brand';
-      grid.append(card);
-      return card;
-    });
-    let filter='all', expanded=false;
-    function update() {
-      const matches=tiles.filter(el=>filter==='all'||el.dataset.area===filter);
-      if (filter==='commerce') {
-        matches.sort((a,b)=>Number(b.matches('.entry-shop,.archive-my-labs'))-Number(a.matches('.entry-shop,.archive-my-labs')));
-      }
-      // The visual order and the tab order must agree after switching categories.
-      grid.append(...matches);
-      const limit=6;
-      for (const el of tiles) {
-        const n=matches.indexOf(el);
-        el.hidden=n===-1 || (!expanded && n>=limit);
-      }
-      more.hidden=matches.length<=limit;
-      more.setAttribute('aria-expanded',String(expanded));
-      more.textContent=expanded?'접기 ↑':'나머지 '+(matches.length-limit)+'개 보기 ↓';
-      $('.archive-count').textContent=matches.length+'개 작업';
-      controls.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.group===filter)));
-      return matches;
-    }
-    controls.forEach(btn=>btn.addEventListener('click',()=>{
-      filter=btn.dataset.group;
-      expanded=false;
-      update();
-    }));
-    more.addEventListener('click',()=>{
-      expanded=!expanded;
-      const matches=update();
-      if (expanded) matches[6].focus({preventScroll:true});
-      else $('.archive-filters').scrollIntoView({block:'start'});
-    });
-    update();
-  }
-  if ($('.client-work')) {
-    allWork.filter(p=>p.id!=='fx-atelier').forEach(card);
-    buildIndex();
-  }
-
-  all('.views button').forEach(button => button.addEventListener('click', () => {
-    if (button.dataset.view === $('.client-work').dataset.layout) return;
-    all('.projects').forEach(grid => grid.dataset.layout = button.dataset.view);
-    all('.views button').forEach(el => el.setAttribute('aria-pressed', String(button === el)));
-    all('.project').forEach((el, i) => {
-      el.classList.add('visible');
-      if (motion()) el.animate([{opacity:0, transform:'translateY(14px)'},{opacity:1, transform:'none'}],
-        {duration:360, delay:i*30, fill:'backwards', easing:'ease-out'});
-    });
-  }));
-
   function changeDevice(size) {
     dialog.dataset.device = size;
     sizes.forEach(el => el.setAttribute('aria-pressed', String(el.dataset.size === size)));
@@ -297,9 +216,7 @@
   function exit() {
     if (opener || history.state?.portfolio) history.back();
     else {
-      const back = $('.client-work') ? '#work' : '#article';
-      visit(back, true);
-      $(back).scrollIntoView({behavior:'instant'});
+      visit('#top', true);
     }
   }
   $('.close').addEventListener('click', exit);

@@ -4,6 +4,7 @@ import Scene from '../components/Scene.astro';
 import Cover from '../components/Cover.astro';
 import Layout from '../components/Layout.astro';
 import { stories, scope } from '../stories.mjs';
+import { frameFor } from '../board.mjs';
 export function getStaticPaths() {
   return stories.map((story,i) => ({
     params: { story: story.slug },
@@ -13,10 +14,10 @@ export function getStaticPaths() {
 const {story, next, i} = Astro.props;
 const chapterId = index => story.slug+'-'+(index+1);
 ---
-<Layout title={story.name+' · '+story.title+' — 정영일'} description={story.intro}>
+<Layout page="story" title={story.name+' · '+story.title+' — 정영일'} description={story.intro}>
   <main class="story wrap" id="article" data-story={story.slug}>
     <nav class="trail" aria-label="작업 위치">
-      <a href="index.html#work"><svg aria-hidden="true"><use href="#arrow"/></svg>대표 작업</a>
+      <a href={'works.html#frame-'+frameFor(story.slug)}><svg aria-hidden="true"><use href="#arrow"/></svg>작업물 보드</a>
       <div class="chapters">
         {story.parts.map((part,index) => <a href={'#'+chapterId(index)}>{part.short}</a>)}
       </div>
@@ -53,10 +54,10 @@ const chapterId = index => story.slug+'-'+(index+1);
         {part.type==='timing' && <CaptionLab />}
       </section>
     )}
-    {story.slug==='my-bathroom' && <div class="related"><a href="hakata.html">하카타 팝업의 실제 진열 보기 ↗</a><a href="body-wash.html">바디워시의 모션과 패키지 보기 ↗</a></div>}
+    {story.slug==='my-bathroom' && <div class="related"><a href="hakata.html">하카타 팝업의 실제 진열 보기 ↗</a><a href="#project/expo" aria-haspopup="dialog">뷰티&amp;헬스케어쇼 현장과 인쇄물 보기 ↗</a><a href="body-wash.html">바디워시의 모션과 패키지 보기 ↗</a></div>}
     {story.slug==='frame-desk' && <div class="related"><a href="fx-atelier.html">직접 만든 이미지 효과 도구 FX ATELIER ↗</a></div>}
     <div class="continue">
-      <a href="index.html#work" class="case-link">대표 작업 목록</a>
+      <a href="works.html" class="case-link">모든 작업물 보기</a>
       <a href={next.slug+'.html'}>Next <b>{next.name}</b> <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </main>

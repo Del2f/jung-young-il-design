@@ -4,7 +4,7 @@ import { stories } from '../stories.mjs';
 const groups={
   'my-labs':['commerce','NMN 세럼 상세페이지와 일본어 현지화'],
   'body-wash':['commerce','GIF 용량을 46.6% 줄인 상세페이지'],
-  'beautyora-brand':['brand','소개서 · 브랜드 영상 · 비클린 팝업'],
+  'beautyora-brand':['brand','소개서 · 브랜드 영상 · 비클린 팝업','BEAUTYORA 브랜드 소개'],
   'recruitment':['brand','직무별 채용 상세페이지'],
   'hakata':['brand','하카타 팝업의 일본어 인쇄물과 실제 진열'],
   'fx-atelier':['ai','이미지 특수효과 편집기와 제품 피드'],
@@ -18,7 +18,7 @@ const groups={
   <span class="archive-count" role="status"></span>
 </div>
 <div class="projects client-work" data-layout="grid" id="works-grid">
-  {Object.entries(groups).map(([slug,[group,desc]])=>{
+  {Object.entries(groups).map(([slug,[group,desc,cardName]])=>{
     const s=stories.find(s=>s.slug===slug);
     return <a class={'project reveal archive-'+slug} data-area={group} href={slug+'.html'}>
       <span class="preview">
@@ -29,7 +29,7 @@ const groups={
           </>}
         </span><span class="lens" aria-hidden="true">View ↗</span>
       </span>
-      <span class="project-meta"><span class="meta-title">{s.name}</span><span class="meta-sub">{s.category}</span><svg aria-hidden="true"><use href="#arrow"/></svg></span>
+      <span class="project-meta"><span class="meta-title">{cardName||s.name}</span><span class="meta-sub">{s.category}</span><svg aria-hidden="true"><use href="#arrow"/></svg></span>
       <span class="project-label">{desc}</span>
     </a>
   })}
