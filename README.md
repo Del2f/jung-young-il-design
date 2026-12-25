@@ -4,7 +4,7 @@
 
 [12쪽 지원용 PDF](dist/assets/Jung-Young-Il-Application.pdf) · [화면 미리보기](docs/preview) · [Claude 전달용 프롬프트](CLAUDE_PROMPT.md)
 
-> **개편본은 [`portfolio/web-design-2026`](https://github.com/Del2f/jung-young-il-design/tree/portfolio/web-design-2026) 브랜치에 있습니다.** 기본 브랜치 `main`과 공개 사이트에는 이전 버전이 남아 있습니다. 대시보드와 작업물 보드는 커밋 [`5749100`](https://github.com/Del2f/jung-young-il-design/commit/574910058a1faeb000a9879c4966e908f0d1b107)에서 들어왔고, 산 풍경이 첫 화면이던 디자인은 [`be912dd`](https://github.com/Del2f/jung-young-il-design/commit/be912dd19071055a92d291818dc188fa32f3819e)에 남아 있습니다.
+> **[공개 사이트](https://del2f.github.io/jung-young-il-design/)에서 개편본을 볼 수 있습니다.** 2026년 12월 25일에 기본 브랜치 `main`에 반영했습니다. 개편 작업은 [`portfolio/web-design-2026`](https://github.com/Del2f/jung-young-il-design/tree/portfolio/web-design-2026) 브랜치에서 진행했습니다. 대시보드와 작업물 보드는 커밋 [`5749100`](https://github.com/Del2f/jung-young-il-design/commit/574910058a1faeb000a9879c4966e908f0d1b107)에서 들어왔고, 산 풍경이 첫 화면이던 디자인은 [`be912dd`](https://github.com/Del2f/jung-young-il-design/commit/be912dd19071055a92d291818dc188fa32f3819e)에 남아 있습니다.
 
 | [메인 화면](docs/preview/hero-desktop.png) | [작업물 보드](docs/preview/works-board.png) |
 | --- | --- |
@@ -16,13 +16,13 @@
 
 ## 먼저 볼 작업
 
-웹에서는 `dist/index.html`을 열고 위쪽 메뉴의 **홈 → 작업물 → 소개** 순서로 보면 됩니다.
+[공개 사이트](https://del2f.github.io/jung-young-il-design/)를 열고 위쪽 메뉴의 **홈 → 작업물 → 소개** 순서로 보면 됩니다.
 
 - **홈** — 카드 여덟 장입니다. 윗줄은 소개, 이력, 장비와 프로그램, 연락처이고 아랫줄은 커머스, 브랜드 · 콘텐츠, AI 도구, 개인 시안입니다. 아랫줄 카드를 누르면 작업물 보드의 해당 분야로 이동합니다.
 - **작업물** — 이미지 167장을 보드 한 장에 분야별로 펼쳤습니다. 끌어서 이동하고 스크롤로 확대하며, 이미지를 누르면 설명과 담당 업무가 나옵니다. 검색과 목록 보기도 있습니다.
 - **소개** — 경력, 장비와 프로그램, AI 작업 환경, 직접 만든 도구 두 가지를 설명합니다.
 
-GitHub에서 HTML 링크를 누르면 소스가 표시됩니다. 화면 전환과 영상은 저장소를 내려받은 뒤 브라우저에서 확인하세요.
+GitHub에서 HTML 링크를 누르면 소스가 표시됩니다. 화면 전환과 영상은 공개 사이트에서 확인하세요.
 
 | 프로젝트 | 확인할 디자인 결정 | 웹 상세 파일 | 지원 PDF |
 | --- | --- | --- | --- |
@@ -113,7 +113,7 @@ npm run offline
 
 ## GitHub Pages 자동 배포
 
-[기존 공개 사이트](https://del2f.github.io/jung-young-il-design/) · [배포 기록](https://github.com/Del2f/jung-young-il-design/actions/workflows/pages.yml)
+[공개 사이트](https://del2f.github.io/jung-young-il-design/) · [배포 기록](https://github.com/Del2f/jung-young-il-design/actions/workflows/pages.yml)
 
 `main` 브랜치에서 `dist/`, `check.mjs`, 또는 `.github/workflows/pages.yml`이 바뀌면 GitHub Actions가 검사를 실행하고 성공한 버전의 `dist/`만 게시합니다. 수동 재배포는 Actions → Publish portfolio to GitHub Pages → Run workflow에서 `main`을 선택합니다.
 
