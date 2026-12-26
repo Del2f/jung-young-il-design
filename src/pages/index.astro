@@ -4,21 +4,22 @@ import { zones, total } from '../board.mjs';
 import { cuts } from '../collections.mjs';
 import { sizes } from '../sizes.mjs';
 
-// Two rows: who I am, then the four fields of work on the board. "solid" tiles are opaque, the others let the hill through.
+// Two rows: who I am, then the four fields of work on the board. "solid" tiles are opaque, the others let the hill through; each column keeps one kind.
 const me = [
-  { name: '소개', href: 'about.html', line: '상품을\u00a0고르고, 찍고, 팔아\u00a0본 웹디자이너', solid: true },
-  { name: '이력', href: 'about.html#career', rows: [['2025 — 2026', '주식회사\u00a0픽오라 디자인\u00a0매니저'], ['2016 — 2022', '퍼스트엔트레이드', ' 6년 3개월']] },
-  { name: '장비 · 프로그램', href: 'about.html#gear', rows: [['촬영 · 로컬 AI', 'Sony\u00a0A7C2 · RTX\u00a03080', '\u00a0PC'], ['프로그램', ['Photoshop', 'Illustrator', 'Figma']], ['클라우드 AI', ['GPT', 'Claude', 'Antigravity']]], solid: true }
+  { name: '소개', href: 'about.html', line: '상품을\u00a0고르고, 찍고, 팔아\u00a0본 웹디자이너' },
+  { name: '이력', href: 'about.html#career', rows: [['2025 — 2026', '주식회사\u00a0픽오라 디자인\u00a0매니저'], ['2016 — 2022', '퍼스트엔트레이드', ' 6년 3개월']], solid: true },
+  { name: '장비 · 프로그램', href: 'about.html#gear', rows: [['촬영 · 로컬 AI', 'Sony\u00a0A7C2 · RTX\u00a03080', '\u00a0PC'], ['프로그램', ['Photoshop', 'Illustrator', 'Figma']], ['클라우드 AI', ['GPT', 'Claude', 'Antigravity']]] }
 ];
 const fields = [
-  { zone: 'commerce', sub: '상세페이지 · 상품 이미지 · 홈페이지', over: 'serum-glass', faces: ['charcoal', 'serum-glass', 'wash-hero'] },
-  { zone: 'brand', sub: '캐릭터 · 팝업', art: ['expo-booth', 'pop-wide'], faces: ['expo-table', 'pop-near'], solid: true },
+  { zone: 'commerce', sub: '상세페이지 · 상품\u00a0이미지 · 홈페이지 · ', shot: 'set-pc', lead: true },
+  { zone: 'brand', sub: '캐릭터 · 팝업 · 이미지\u00a0', shot: 'pop-near', solid: true },
   { zone: 'tools', sub: 'FX ATELIER · Frame\u00a0Desk', film: true },
-  { zone: 'concept', sub: '콘셉트 웹 화면', art: ['concept-moru', 'concept-yeon'], faces: ['concept-stride', 'concept-sono'], solid: true }
+  { zone: 'concept', sub: '콘셉트 웹\u00a0화면 · 이미지\u00a0', shot: 'concept-moru', solid: true }
 ].map(f => { const z = zones.find(z => z.id === f.zone); return { ...f, name: z.name, href: 'works.html#zone-' + z.id, count: z.frames.flatMap(x => x.items).length }; });
 const dock = { charcoal: '차콜 치약', 'petite-event': 'Petite Box', 'mabit-volume': '마빗', 'concept-sono': '개인 시안 Sono' };
 const longest = Math.max(...cuts.flatMap(c => c.spans));
-const face = key => ({ src: 'assets/thumbs/' + key + '.webp', width: sizes[key][0], height: sizes[key][1] });
+const image = (key, folder) => ({ src: `assets/${folder}/${key}.webp`, width: sizes[key][0], height: sizes[key][1] });
+const face = key => image(key, 'thumbs');
 ---
 <Layout page="home" title="정영일 · 커머스 웹디자인 & AI 도구 제작 — Jung Young Il" description="상품을 직접 판매해 본 커머스 웹디자이너 정영일입니다. 상세페이지와 브랜드 콘텐츠, 팝업 인쇄물, 이미지와 영상 편집에 쓰는 FX ATELIER와 Frame Desk를 소개합니다.">
   <div class="notice" slot="status">
@@ -44,7 +45,7 @@ const face = key => ({ src: 'assets/thumbs/' + key + '.webp', width: sizes[key][
             : <b>{text}{more && <i class="extra">{more}</i>}</b>}</span>)}</span>}
           <span class="num"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
         </a>)}
-      <div class="tile">
+      <div class="tile solid">
         <a class="tile-link" href="mailto:thanks6@naver.com"><strong>연락처</strong></a>
         <span class="rows"><span><small>채용 · 프로젝트</small> <b>thanks6<wbr>@naver.com</b></span>
           <a class="book" href="assets/Jung-Young-Il-Application.pdf" download="Jung-Young-Il-Application.pdf">지원용 PDF <i>12쪽</i><svg aria-hidden="true"><use href="#sheet"/></svg></a></span>
@@ -55,18 +56,15 @@ const face = key => ({ src: 'assets/thumbs/' + key + '.webp', width: sizes[key][
           <video muted playsinline preload="none" aria-label="Frame Desk로 편집한 영상 4편의 제품 장면"></video>
           <a class="tile-link" href={t.href}><strong>{t.name}</strong><span class="sub">{t.sub}</span></a>
           <div class="wave" aria-hidden="true" title="영상 4편의 컷 길이">
-            {cuts.map(c => <div data-clip={c.key}><p>{c.spans.map(s => <i style={`height:${Math.round(s / longest * 100)}%`} />)}</p><img class="face" {...face(c.key)} alt="" /></div>)}
+            {cuts.map(c => <div data-clip={c.key}><p>{c.spans.map(s => <i style={`height:${Math.round(s / longest * 100)}%`} />)}</p></div>)}
           </div>
-          <span class="who"><img class="face" {...face('fd-idea')} alt="" /><img class="face" {...face('fd-deep')} alt="" /></span>
           <button class="play" type="button" aria-label="편집한 영상 재생"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="go" d="M6 3.6v12.8L16.4 10z"/><path class="stop" d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z"/></svg></button>
         </div>
       ) : (
-        <a class:list={['tile', { solid: t.solid }]} href={t.href} data-over={t.over}>
-          {t.art
-            ? <><span class="tags"><strong>{t.name}</strong><span>{t.sub}</span></span><span class="art">{t.art.map(k => <img {...face(k)} alt="" />)}</span></>
-            : <><strong>{t.name}</strong><span class="sub">{t.sub}</span></>}
-          <span class="who">{t.faces.map(k => <img class="face" {...face(k)} alt="" />)}</span>
-          <span class="num"><span class="sr">이미지 </span>{t.count}<span class="sr">장</span></span>
+        <a class:list={['tile', { solid: t.solid, lead: t.lead }]} href={t.href}>
+          <strong>{t.name}</strong><span class="sub">{t.sub}{t.count}장</span>
+          <img class:list={['shot', t.shot]} {...image(t.shot, 'work')} alt="" />
+          <span class="num"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg></span>
         </a>
       ))}
     </div>

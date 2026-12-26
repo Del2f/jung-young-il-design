@@ -65,7 +65,7 @@ export const zones = [
     { id: 'editorial', name: '브랜드 소개서', sub: '기획과 편집', ...dialog('editorial'), rows: [
       'editorial-my editorial-design', 'editorial-series editorial-overview editorial-story', 'editorial editorial-store'] },
     { id: 'hakata', name: '하카타 팝업', sub: '일본어 인쇄물과 현장', ...story('hakata'), rows: [
-      'pop-wide pop-near', 'pop-plan pop-rabbit pop-paste pop-products'] },
+      'pop-wide pop-near', 'pop-paste pop-rabbit pop-ritual pop-bath', 'pop-daily pop-products pop-plan', 'pop-card-paste pop-card-serum'] },
     { id: 'expo', name: '뷰티&헬스케어쇼', sub: '박람회 현장과 인쇄물 3종', ...dialog('expo'), rows: ['expo-booth expo-table', 'expo-rabbit expo-foam expo-text'] },
     { id: 'recruitment', name: '채용 페이지', sub: '직무별 상세페이지', ...story('recruitment'), rows: [
       'hire-brand hire-pink hire-large', 'hire-sales hire-small tasks-brand tasks-pink tasks-sales'] },

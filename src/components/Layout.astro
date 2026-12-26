@@ -24,6 +24,7 @@ const canvas = page === 'home' || page === 'works';
   <link is:inline rel="stylesheet" href="commerce.css">
   <link is:inline rel="stylesheet" href="shell.css">
   {page === 'home' && <link is:inline rel="stylesheet" href="dash.css">}
+  {page === 'home' && <link is:inline rel="stylesheet" href="prelude.css">}
   {page === 'works' && <link is:inline rel="stylesheet" href="board.css">}
   <script is:inline defer src="concepts.js"></script>
   <script is:inline defer src="media.js"></script>
@@ -33,6 +34,7 @@ const canvas = page === 'home' || page === 'works';
   <script is:inline defer src="collections.js"></script>
   <script is:inline defer src="shell.js"></script>
   {page === 'home' && <script is:inline defer src="dash.js"></script>}
+  {page === 'home' && <script is:inline defer src="prelude.js"></script>}
   {page === 'works' && <script is:inline defer src="board.js"></script>}
 </head>
 <body id="top">

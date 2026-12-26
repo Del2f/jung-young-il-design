@@ -52,7 +52,8 @@
 .mabit-films video{aspect-ratio:4/5}
 .mabit-films figure:first-child{grid-column:1/-1}
 .mabit-films figure:first-child video{aspect-ratio:16/9}
-.mabit-films,.cards-six,.icon-strip,.triptych,.campaign,.exhibit{align-items:start}
+.mabit-films,.cards-six,.icon-strip,.triptych,.backdrop,.campaign,.exhibit{align-items:start}
+.backdrop{grid-template-columns:repeat(4,minmax(0,1fr))}
 .mabit-films,.cards-six,.triptych,.campaign,.book-grid{row-gap:clamp(26px,2.7vw,52px)}
 .single-film{display:block;max-width:600px;margin:auto}
 .single-film video{aspect-ratio:3/4}
@@ -137,7 +138,7 @@
   .story .trail>a{width:fit-content}
   .story .trail .chapters{gap:1.25em;justify-content:flex-start;padding:.32rem 0}
   .story .chapter{scroll-margin-top:66px}
-  .triptych,.cards-six,.mabit-films,.banners,.campaign{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .triptych,.backdrop,.cards-six,.mabit-films,.banners,.campaign{grid-template-columns:repeat(2,minmax(0,1fr))}
   .triptych figure:first-child,.mabit-films figure:last-child,.banners figure:nth-child(n+3){grid-column:1/-1;max-width:83%;margin:auto}
   .banners figure:nth-child(n+3){max-width:100%;width:100%}
   .triptych figure:first-child{width:80%}

@@ -3,7 +3,7 @@
   'use strict';
   const dash = document.querySelector('.dash');
   if (!dash) return;
-  const deck = dash.querySelector('.deck'), sky = dash.querySelector('.sky');
+  const sky = dash.querySelector('.sky');
 
   // Older links point at sections that now have their own page.
   const moved = { '#work': 'works.html', '#archive': 'works.html', '#brand': 'works.html', '#process': 'about.html#process', '#about': 'about.html', '#contact': 'about.html#contact' };
@@ -54,17 +54,6 @@
   video.addEventListener('ended', () => {
     if (reel + 1 < reels.length) { load(reel + 1); video.play().catch(() => {}); return; }
     video.removeAttribute('src'); video.load(); reel = 0; state();
-  });
-
-  // Hovering a tile lets the work itself fill it.
-  deck.addEventListener('pointerover', event => {
-    const tile = event.target.closest('[data-over]');
-    if (!tile || event.pointerType !== 'mouse') return;
-    const key = tile.dataset.over, shot = new Image();
-    tile.removeAttribute('data-over');
-    shot.className = 'fill'; shot.alt = '';
-    shot.src = window.offlineMedia ? offlineMedia[key] : 'assets/work/' + key + '.webp';
-    shot.decode().then(() => { tile.prepend(shot); shot.offsetWidth; tile.classList.add('filled'); }, () => {});
   });
 
   const copy = document.querySelector('.copy-mail'), toast = document.querySelector('.toast');
