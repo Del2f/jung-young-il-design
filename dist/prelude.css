@@ -1,11 +1,18 @@
-/* The opening: drawn in code over the real page, once per visit. theme.js switches it on. */
+/* The opening: a sunrise drawn in code behind the real page, once per visit. theme.js switches it on. */
 .prelude,.prelude body{overflow:hidden}
-.prelude .tile{animation:none!important;transition:none;opacity:var(--on,0)}
-.prelude :is(.bar,.base,.credit){opacity:var(--ui,0)}
+.prelude,.prelude body,.prelude .dash{background:#03050a!important}
+.prelude .sky{opacity:var(--sky,0)}
+.prelude .sky .night{transition-duration:.75s}
+.prelude .tile{animation:none!important;transition:background .45s,color .45s;opacity:var(--on,0);will-change:transform,opacity}
+.prelude .tile :is(.sub,small,.num){transition:color .45s,background .45s}
+.prelude .tile>:not(video){opacity:var(--ink,0);will-change:opacity}
+.prelude :is(.shot,.dock .face){opacity:var(--pic,0)!important}
+.prelude :is(.bar,.base,.credit){opacity:var(--ui,0);will-change:opacity}
+.prelude .theme i{opacity:var(--knob,0)}
 .prelude-done:not(.motion-off) .tile{animation:none}
-#prelude{position:fixed;inset:0;z-index:100;cursor:pointer;--veil-on:1}
-#prelude .dark-sky{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 46%,#0b1730,#050a16 62%,#03060e);opacity:var(--veil-on)}
-#prelude canvas{position:absolute;inset:0;width:100%;height:100%}
+.sky .dawn{position:absolute;inset:0;width:100%;height:100%}
+#prelude{position:fixed;inset:0;z-index:100;cursor:pointer}
+#prelude i{position:absolute;left:0;top:0;border-radius:50%;background:#fff;opacity:0;will-change:transform}
 #prelude button{position:absolute;left:50%;translate:-50% 0;bottom:max(28px,env(safe-area-inset-bottom));opacity:var(--skip,1);min-height:44px;padding:0 1.25em;border-radius:99px;background:#ffffff1f;color:#fff;font-size:14px;font-weight:500;letter-spacing:-.02em;transition:background .3s}
 #prelude button:hover{background:#ffffff38}
 #prelude button:focus-visible{outline:2.5px solid #fff;outline-offset:3px}

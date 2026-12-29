@@ -1,21 +1,29 @@
-// The opening of the home screen: star dust turns into every object on the page, in three seconds.
-// The shapes are read from the page itself, so the dust always lands where the real thing appears.
+// The opening of the home screen: one day in three seconds. The sun rises behind the hill, its light
+// brings out the cards, and it lands in the day and night switch. At night the switch then flips.
+// The sky, the sun and its light are drawn in code over the page's own background.
 (() => {
   'use strict';
   const root = document.documentElement;
   if (!root.classList.contains('prelude')) return;
-  const LENGTH = 3;
+  const LENGTH = 3, LAND = 1.98;
   const W = innerWidth, H = innerHeight, night = root.dataset.theme === 'night';
-  const tiles = [...document.querySelectorAll('.tile')];
-  const clamp = x => Math.max(0, Math.min(1, x)), soft = x => x * x * (3 - 2 * x);
-  const ramp = (t, a, b) => soft(clamp((t - a) / (b - a)));
+  const unit = Math.max(.62, Math.min(1.6, Math.min(W / 1440, H / 900) * (W < 800 ? 2 : 1)));
+  const tiles = [...document.querySelectorAll('.tile')], toggle = document.querySelector('.theme'), knob = toggle.querySelector('i');
+  const sky = document.querySelector('.sky'), hill = sky.querySelector('.day img');
+  const clamp = x => Math.max(0, Math.min(1, x)), mix = (a, b, k) => a + (b - a) * k;
+  const ramp = (t, a, b) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x); };
+  const settle = (t, a, b) => 1 - (1 - clamp((t - a) / (b - a))) ** 4;
 
   const stage = document.createElement('div');
   stage.id = 'prelude';
-  stage.innerHTML = '<div class="dark-sky"></div><canvas aria-hidden="true"></canvas><button type="button">건너뛰기</button>';
-  const canvas = stage.querySelector('canvas');
+  stage.innerHTML = '<i></i><button type="button">건너뛰기</button>';
+  const sun = stage.querySelector('i'), canvas = document.createElement('canvas');
+  canvas.className = 'dawn';
+  canvas.setAttribute('aria-hidden', 'true');
   document.body.append(stage);
+  sky.append(canvas);
   scrollTo(0, 0);
+  const show = to => { root.dataset.theme = to; toggle.setAttribute('aria-checked', String(to === 'night')); };
 
   let raf = 0, over = false, limit = 0;
   const leave = ['keydown', 'wheel', 'touchmove'], turned = () => { if (innerWidth !== W) finish(); };
@@ -24,173 +32,147 @@
     over = true;
     clearTimeout(limit);
     cancelAnimationFrame(raf);
+    show(night ? 'night' : 'day');
     root.classList.add('prelude-done');
     root.classList.remove('prelude');
-    root.style.removeProperty('--ui');
-    for (const el of tiles) el.style.removeProperty('--on');
-    stage.remove();
+    for (const name of ['--ui', '--sky', '--pic', '--knob']) root.style.removeProperty(name);
+    for (const el of tiles) for (const name of ['--on', '--ink', 'transform', 'box-shadow']) el.style.removeProperty(name);
+    toggle.style.removeProperty('scale');
+    stage.remove(); canvas.remove();
     canvas.getContext('webgl2')?.getExtension('WEBGL_lose_context')?.loseContext();
     for (const type of leave) removeEventListener(type, finish);
     removeEventListener('resize', turned);
   }
 
-  let seed = 7;
-  const random = () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-
-  // ---- Reading the page ----
-  const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-  const rgb = color => { probe.canvas.width = probe.canvas.height = 1; probe.fillStyle = color; probe.fillRect(0, 0, 1, 1); return [...probe.getImageData(0, 0, 1, 1).data]; };
-  // Dark ink cannot glow, so it becomes starlight. Colours keep their hue.
-  const glow = ([r, g, b]) => { const c = [r / 255, g / 255, b / 255]; return Math.max(...c) < .5 ? [.8, .88, 1] : c.map(v => v * .86 + .14); };
-
-  // Three kinds of target: outlines of boxes, light fills, and ink (letters and icons).
-  function read() {
-    const lines = [], fills = [], dots = [], fine = Math.min(2, Math.sqrt(8e6 / (W * H)));
-    const page = document.createElement('canvas'); page.width = Math.round(W * fine); page.height = Math.round(H * fine);
-    const c = page.getContext('2d', { willReadFrequently: true });
-    const place = (...m) => { c.setTransform(fine, 0, 0, fine, 0, 0); if (m.length) c.transform(...m); };
-    const cut = (r, by) => { const x = Math.max(r.left, by.left), y = Math.max(r.top, by.top); return { left: x, top: y, width: Math.min(r.right, by.right) - x, height: Math.min(r.bottom, by.bottom) - y }; };
-
-    function letters(node, style) {
-      const range = document.createRange();
-      place(); c.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`; c.fillStyle = style.color; c.textBaseline = 'alphabetic';
-      if ('letterSpacing' in c) c.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing;
-      for (const word of node.data.matchAll(/[^\s\u00a0]+/g)) {
-        range.setStart(node, word.index); range.setEnd(node, word.index + word[0].length);
-        const r = range.getBoundingClientRect(), m = c.measureText(word[0]);
-        if (!r.width || !m.width) continue;
-        place(r.width / m.width, 0, 0, 1, r.left, r.top + (r.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent);
-        c.fillText(word[0], 0, 0);
-      }
+  // ---- The hill ----
+  // Where the sky ends, column by column, as a share of the picture's height.
+  const COLUMNS = 640;
+  function skyline() {
+    const c = document.createElement('canvas'), rows = 720;
+    c.width = COLUMNS; c.height = rows;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.drawImage(hill, 0, 0, COLUMNS, rows);
+    const d = x.getImageData(0, 0, COLUMNS, rows).data, line = new Float32Array(COLUMNS);
+    for (let i = 0; i < COLUMNS; i++) {
+      let y = Math.round(rows * .2);
+      for (; y < rows - 1; y++) { const p = (y * COLUMNS + i) * 4; if (d[p + 2] < d[p + 1] * 1.01 || d[p + 2] < 150) break; }
+      line[i] = y / rows;
     }
-    function icon(svg, style) {
-      const link = svg.querySelector('use')?.getAttribute('href'), from = link ? document.querySelector(link) : svg, view = from.viewBox.baseVal;
-      const r = svg.getBoundingClientRect(), w = parseFloat(style.width), h = parseFloat(style.height);
-      const box = view && view.width ? view : { x: 0, y: 0, width: w, height: h }, k = Math.min(w / box.width, h / box.height), a = (parseFloat(style.rotate) || 0) * Math.PI / 180;
-      for (const shape of from.querySelectorAll('path,circle')) {
-        const own = getComputedStyle(shape);
-        if (!link && (own.opacity === '0' || own.display === 'none' || own.visibility === 'hidden')) continue;
-        place(Math.cos(a), Math.sin(a), -Math.sin(a), Math.cos(a), r.left + r.width / 2, r.top + r.height / 2);
-        c.transform(k, 0, 0, k, -k * (box.x + box.width / 2), -k * (box.y + box.height / 2));
-        const chain = []; for (let e = shape; e !== from; e = e.parentNode) chain.unshift(e);
-        for (const e of chain) { const m = e.transform.baseVal.consolidate()?.matrix; if (m) c.transform(m.a, m.b, m.c, m.d, m.e, m.f); }
-        const path = shape.tagName === 'path' ? new Path2D(shape.getAttribute('d')) : new Path2D();
-        if (shape.tagName === 'circle') path.arc(shape.cx.baseVal.value, shape.cy.baseVal.value, shape.r.baseVal.value, 0, 7);
-        const attr = name => shape.getAttribute(name) ?? shape.parentNode.getAttribute?.(name), stroke = attr('stroke') || (style.stroke !== 'none' && style.stroke);
-        if (stroke) { c.strokeStyle = style.color; c.lineWidth = parseFloat(attr('stroke-width') || style.strokeWidth) || 1.6; c.lineCap = c.lineJoin = 'round'; c.stroke(path); }
-        else { c.fillStyle = style.color; c.fill(path); }
-      }
-    }
-    function visit(el, style, clip) {
-      if (el.tagName === 'svg') return icon(el, style);
-      let r = el.getBoundingClientRect();
-      if (r.width < 1.2 || r.height < 1.2 || r.top > H) return;
-      const tile = el.classList.contains('tile'), picture = el.tagName === 'IMG', app = picture && el.closest('.apps'), color = rgb(style.backgroundColor);
-      const shown = clip ? cut(r, clip) : r, radius = Math.min(style.borderTopLeftRadius.includes('%') ? parseFloat(style.borderTopLeftRadius) / 100 * r.width : parseFloat(style.borderTopLeftRadius) || 0, shown.width / 2, shown.height / 2);
-      const box = { x: shown.left, y: shown.top, w: shown.width, h: shown.height, r: radius };
-      if (box.w < 1 || box.h < 1) return;
-      if (tile) { lines.push({ ...box, color: [.86, .92, 1], much: 1.9, late: 0 }); fills.push({ ...box, color: [.5, .66, 1], much: .014, late: .1 }); }
-      else if (app) {
-        // Program icons are the only images drawn as they are. Photographs of work stay empty frames.
-        try {
-          probe.canvas.width = probe.canvas.height = 48; probe.drawImage(el, 0, 0, 48, 48);
-          const d = probe.getImageData(0, 0, 48, 48).data, k = box.w / 48;
-          for (let i = 0; i < 2304; i++) { const q = [d[i * 4] / 255, d[i * 4 + 1] / 255, d[i * 4 + 2] / 255]; const x = box.x + (i % 48 + .5) * k, y = box.y + (Math.floor(i / 48) + .5) * k; if (d[i * 4 + 3] > 200 && Math.max(...q) > .42 && inside(box, x, y)) dots.push([x, y, .8, q.map(v => v * v * .72)]); }
-        } catch { /* a file opened from disk: the frame alone is drawn */ }
-        lines.push({ ...box, color: [.86, .92, 1], much: .9, late: .7 });
-      } else if (picture) { lines.push({ ...box, color: [.9, .94, 1], much: 1, late: .45 }); fills.push({ ...box, color: [.6, .74, 1], much: box.w > 60 ? .13 : .4, late: .55 }); }
-      else if (color[3] > 20) box.w < 9 ? fills.push({ ...box, color: [.7, .82, 1], much: .55, late: .6 }) : lines.push({ ...box, color: glow(color), much: 1, late: .4 });
-      for (const node of el.childNodes) {
-        if (node.nodeType === 3) { if (node.data.trim()) letters(node, style); }
-        else if (node.nodeType === 1) {
-          const inner = getComputedStyle(node);
-          if (inner.display === 'none' || inner.visibility === 'hidden' || inner.opacity === '0' || node.matches('.sr,.toast,video')) continue;
-          visit(node, inner, tile ? r : clip);
-        }
-      }
-    }
-    for (const el of document.querySelectorAll('.bar,.tile,.base,.credit')) { const style = getComputedStyle(el); if (style.display !== 'none') visit(el, style, null); }
-    return { lines, fills, dots, ink: c.getImageData(0, 0, page.width, page.height), fine };
+    // One odd column must not leave a notch.
+    const calm = line.map((_, i) => { const near = [...line.slice(Math.max(0, i - 2), i + 3)].sort((a, b) => a - b); return near[near.length >> 1]; });
+    // Rows are whole numbers, so the steps between them are averaged into a slope.
+    return calm.map((_, i) => { const near = calm.slice(Math.max(0, i - 5), i + 6); return near.reduce((a, b) => a + b) / near.length; });
   }
 
-  // A point at distance s along a rounded box.
-  function edge(b, s) {
-    const w = b.w - 2 * b.r, h = b.h - 2 * b.r, q = Math.PI * b.r / 2;
-    const sides = [[w, v => [b.r + v, 0]], [q, v => [b.r + w + Math.sin(v / b.r) * b.r, b.r - Math.cos(v / b.r) * b.r]], [h, v => [b.w, b.r + v]], [q, v => [b.r + w + Math.cos(v / b.r) * b.r, b.r + h + Math.sin(v / b.r) * b.r]],
-      [w, v => [b.r + w - v, b.h]], [q, v => [b.r - Math.sin(v / b.r) * b.r, b.r + h + Math.cos(v / b.r) * b.r]], [h, v => [0, b.r + h - v]], [q, v => [b.r - Math.cos(v / b.r) * b.r, b.r - Math.sin(v / b.r) * b.r]]];
-    for (const [len, at] of sides) { if (s <= len && len) { const p = at(s); return [b.x + p[0], b.y + p[1]]; } s -= len; }
-    return [b.x + b.r, b.y];
-  }
+  const frag = `#version 300 es
+    precision highp float;
+    uniform sampler2D photo, ridge; uniform vec2 size, from, span, sun; uniform float t, unit, ratio, day, glow, radius;
+    out vec4 o;
+    float edge(float x){float i=clamp((x-from.x)/span.x,0.,.9999)*${COLUMNS}.-.5;float a=floor(i);
+      return from.y+span.y*mix(texelFetch(ridge,ivec2(max(a,0.),0),0).r,texelFetch(ridge,ivec2(min(a+1.,${COLUMNS - 1}.),0),0).r,i-a);}
+    float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+    float noise(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(hash(vec2(i,3.)),hash(vec2(i+1.,3.)),f);}
+    void main(){
+      vec2 p=vec2(gl_FragCoord.x,size.y*ratio-gl_FragCoord.y)/ratio;
+      vec3 photo_=texture(photo,(p-from)/span).rgb;
+      float line=edge(p.x), land=smoothstep(-1.,1.2,p.y-line);
+      // Slivers of bright sky just under the measured line still belong to the sky.
+      land*=1.-smoothstep(.38,.5,photo_.b)*smoothstep(.02,.08,photo_.b-photo_.r)*smoothstep(12.,6.,p.y-line);
+      vec2 d=p-sun; float far=length(d), wide=size.y, angle=atan(d.y,d.x);
+      // Dawn: warm at the horizon near the sun, violet above it, deep blue at the top.
+      float up=clamp((line-p.y)/wide,0.,1.), side=exp(-pow(d.x/(size.x*.5+wide*.12),2.));
+      vec3 dawn=mix(vec3(1.,.47,.17),vec3(.93,.38,.36),smoothstep(0.,.13,up));
+      dawn=mix(dawn,vec3(.38,.27,.55),smoothstep(.06,.3,up)); dawn=mix(dawn,vec3(.07,.11,.28),smoothstep(.2,.62,up));
+      dawn*=mix(.22,1.,side)*mix(1.,.72,smoothstep(0.,.5,up));
+      float wake=smoothstep(-.12,.85,t);
+      vec3 above=mix(dawn*wake*wake,photo_,day);
+      // The hill starts as a silhouette; low light picks out its folds before the whole slope is lit.
+      float lum=dot(photo_,vec3(.3,.59,.11)), depth=max(p.y-line,0.);
+      vec3 low=photo_*vec3(1.5,.9,.52)*pow(lum*1.5,1.3)*exp(-far/(wide*.62))*2.3*glow+photo_*vec3(.10,.12,.22)*wake;
+      vec3 below=mix(low,photo_,smoothstep(.1,1.,day));
+      vec3 c=mix(above,below,land);
+      // Light spilling over the ridge: how much open sky lies between this point and the sun.
+      float open=0., shake=hash(gl_FragCoord.xy);
+      for(int i=0;i<22;i++){vec2 q=mix(p,sun,(float(i)+shake)/22.);open+=smoothstep(4.,-4.,q.y-edge(q.x));}
+      open/=22.;
+      float rays=.62+.38*noise(angle*13.+t*.5)*noise(angle*29.-t*.7)*2.;
+      float seen=smoothstep(radius*.9,-radius*.9,sun.y-edge(sun.x));
+      vec3 warm=mix(vec3(1.,.5,.2),vec3(1.,.93,.82),smoothstep(.15,.9,day));
+      float halo=exp(-far/(wide*.055))*.95+exp(-far/(wide*.17))*.5+exp(-far/(wide*.42))*.24;
+      vec3 light=warm*halo*glow*mix(1.,open*mix(rays,.8,land*smoothstep(radius*3.,radius*1.2,far))*1.25,mix(.35,1.,land))*mix(.45,1.,seen);
+      // The rim of the hill catches the sun first.
+      light+=vec3(1.,.62,.3)*exp(-depth/(unit*5.))*land*(.25+lum*1.6)*exp(-abs(d.x)/(size.x*.15))*glow*.85*(1.-day);
+      // A short sparkle while the sun clears the edge.
+      float peek=seen*(1.-smoothstep(.55,1.,seen)*.72)*(1.-smoothstep(.0,.55,day));
+      float star=pow(abs(cos(angle*3.+.5)),90.)*exp(-far/(wide*.13))+pow(abs(cos(angle*3.+1.55)),160.)*exp(-far/(wide*.08))*.6;
+      light+=vec3(1.,.82,.6)*star*peek*glow*(1.-land);
+      light+=vec3(5.,4.6,4.)*(smoothstep(radius*1.1,radius*.9,far)+.16*exp(-max(far-radius,0.)/(radius*.32)))*(1.-land);
+      c=1.-(1.-clamp(c,0.,1.))*exp(-light*1.35);
+      c*=smoothstep(0.,.3,t);
+      o=vec4(c+(shake-.5)/255.,1.);
+    }`;
 
-  // Is a point inside the box, corners included?
-  const inside = (b, x, y) => { const dx = Math.max(b.x + b.r - x, x - b.x - b.w + b.r, 0), dy = Math.max(b.y + b.r - y, y - b.y - b.h + b.r, 0); return dx * dx + dy * dy <= b.r * b.r + .01; };
-
-  function targets() {
-    const { lines, fills, dots, ink, fine } = read(), found = dots, pixels = [], data = ink.data;
-    for (let i = 3; i < data.length; i += 4) if (data[i] > 110) pixels.push(i - 3);
-    const around = b => 2 * (b.w + b.h - 4 * b.r) + 2 * Math.PI * b.r;
-    const wanted = lines.reduce((n, b) => n + around(b) * b.much, 0) + fills.reduce((n, b) => n + b.w * b.h * b.much, 0) + pixels.length / fine ** 2 * 2.1;
-    const share = Math.min(1, 84000 / wanted);
-    for (const b of lines) { const len = around(b), n = Math.round(len * b.much * share); for (let i = 0; i < n; i++) { const [x, y] = edge(b, (i + random()) / n * len), loose = b.late ? .5 : 1.3; found.push([x + (random() + random() - 1) * loose, y + (random() + random() - 1) * loose, b.late, b.color]); } }
-    for (const b of fills) { const n = Math.round(b.w * b.h * b.much * share); for (let i = 0; i < n; i++) { const x = b.x + random() * b.w, y = b.y + random() * b.h; if (inside(b, x, y)) found.push([x, y, b.late, b.color]); } }
-    const n = Math.round(pixels.length / fine ** 2 * 2.1 * share), wide = ink.width;
-    for (let i = 0; i < n; i++) { const p = pixels[Math.floor((i + random()) / n * pixels.length)], at = p / 4; found.push([(at % wide + random()) / fine, (Math.floor(at / wide) + random()) / fine, 1, glow([data[p], data[p + 1], data[p + 2]])]); }
-    for (let i = 0, m = Math.round(found.length * .07); i < m; i++) found.push([random() * W, random() ** 1.5 * H * .56, -1, random() > .9 ? [1, .85, .68] : [.82, .9, 1]]);
-    return found;
-  }
-
-  // ---- Drawing ----
-  function dust() {
-    const ratio = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(W * ratio); canvas.height = Math.round(H * ratio);
-    const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' });
+  function dawn() {
+    const box = sky.getBoundingClientRect(), ratio = Math.min(devicePixelRatio || 1, 1.75, Math.sqrt(3.2e6 / (box.width * box.height)));
+    canvas.width = Math.round(box.width * ratio); canvas.height = Math.round(box.height * ratio);
+    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, powerPreference: 'high-performance' });
     if (!gl) return null;
-    const found = targets(), reach = Math.hypot(W, H) / 2, data = new Float32Array(found.length * 12);
-    found.forEach(([x, y, late, color], i) => data.set([random(), random(), random(), random(), x, y, late, Math.hypot(x - W / 2, y - H / 2) / reach, ...color, 0], i * 12));
+    const k = Math.max(box.width / hill.naturalWidth, box.height / hill.naturalHeight), span = [hill.naturalWidth * k, hill.naturalHeight * k], from = [box.width - span[0], box.height - span[1]];
+    const line = skyline(), ridge = x => from[1] + span[1] * line[Math.max(0, Math.min(COLUMNS - 1, Math.round((x - from[0]) / span[0] * COLUMNS)))];
     const program = gl.createProgram();
-    for (const [type, code] of [[gl.VERTEX_SHADER, `
-      layout(location=0) in vec4 a; layout(location=1) in vec4 b; layout(location=2) in vec4 c;
-      uniform vec2 size; uniform float t, ratio, unit; out vec4 tone;
-      float ease(float x){x=clamp(x,0.,1.);return x*x*x*(x*(x*6.-15.)+10.);}
-      mat2 rot(float r){float c=cos(r),s=sin(r);return mat2(c,s,-s,c);}
-      void main(){
-        bool star=b.z<0.;
-        float near=pow(a.z,6.), late=star?.3:b.z;
-        // A slow galaxy with two arms, seen at a slant.
-        vec2 mid=size*.5, loose=(a.xy-.5)*size*(1.15+.5*a.z);
-        if(a.w<.78){float far=pow(a.x,.72), turn=floor(a.y*2.)*3.14159+far*4.4+(fract(a.y*2.)-.5)*(.5+1.5*fract(a.y*37.))*1.5;
-          loose=rot(-.32)*(vec2(cos(turn),sin(turn)*.52)*far*length(size)*.48+(vec2(fract(a.y*91.),fract(a.x*77.))-.5)*unit*70.);}
-        loose+=vec2(sin(t*.9+a.w*40.),cos(t*.8+a.x*50.))*unit*(6.+22.*near);
-        // Cards first, then their buttons and frames, then the letters. The middle of the page leads.
-        float from=.34+late*.5+b.w*.2+fract(a.w*13.)*.16, g=ease((t-from)/.8), back=1.-g, fly=smoothstep(0.,.35,back);
-        vec2 q=rot(-1.5*back*back-(1.-t)*.35*back)*mix(loose,b.xy-mid,g);
-        q+=normalize(loose+.01)*sin(3.1416*g)*unit*40.*(a.y-.5);
-        gl_PointSize=min(max(unit*(1.02+a.x*.5*fly+fly*near*15.),1.02)*2.3*ratio,90.);
-        float light=smoothstep(-.12,.22,t-a.w*.12)*mix(.74,late>.9?.8:.62,g)/(1.+near*fly*22.);
-        light*=1.+1.3*smoothstep(.97,1.,g)*(1.-smoothstep(from+.72,from+1.05,t));
-        light*=star?(1.-smoothstep(2.45,2.95,t))*(.6+.4*sin(t*7.+a.x*60.)):1.-smoothstep(2.18,2.62,t+a.w*.08);
-        tone=vec4(mix(mix(vec3(.62,.76,1.),vec3(1.),a.y),c.rgb,g)*light,near*fly);
-        q=(q+mid)/size*2.-1.; gl_Position=vec4(q.x,-q.y,0,1);
-      }`], [gl.FRAGMENT_SHADER, `
-      in vec4 tone; out vec4 o;
-      void main(){float r=length(gl_PointCoord-.5)*2.;float spot=exp(-r*r*4.5)-.011, disc=smoothstep(1.,.82,r)*.62;o=vec4(tone.rgb*max(0.,mix(spot,disc,tone.a)),0.);}`]]) {
+    for (const [type, code] of [[gl.VERTEX_SHADER, '#version 300 es\nvoid main(){gl_Position=vec4(vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.),0,1);}'], [gl.FRAGMENT_SHADER, frag]]) {
       const s = gl.createShader(type);
-      gl.shaderSource(s, '#version 300 es\nprecision highp float;' + code); gl.compileShader(s); gl.attachShader(program, s);
+      gl.shaderSource(s, code); gl.compileShader(s); gl.attachShader(program, s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.warn(gl.getShaderInfoLog(s));
     }
     gl.linkProgram(program);
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
     gl.useProgram(program);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-    for (const i of [0, 1, 2]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 48, i * 16); }
-    const u = name => gl.getUniformLocation(program, name), now = u('t');
-    gl.uniform2f(u('size'), W, H); gl.uniform1f(u('ratio'), ratio); gl.uniform1f(u('unit'), Math.max(.72, Math.min(W / 1440, H / 900) || 1));
-    gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+    const u = name => gl.getUniformLocation(program, name), at = Object.fromEntries(['t', 'sun', 'day', 'glow', 'radius'].map(n => [n, u(n)]));
+    const texture = (slot, filter, put) => { gl.activeTexture(gl.TEXTURE0 + slot); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); put(); for (const [name, v] of [['MIN_FILTER', filter], ['MAG_FILTER', filter], ['WRAP_S', gl.CLAMP_TO_EDGE], ['WRAP_T', gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, gl['TEXTURE_' + name], v); };
+    texture(0, gl.LINEAR, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, hill));
+    texture(1, gl.NEAREST, () => gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, COLUMNS, 1, 0, gl.RED, gl.FLOAT, line));
+    gl.uniform1i(u('photo'), 0); gl.uniform1i(u('ridge'), 1);
+    gl.uniform2f(u('size'), box.width, box.height); gl.uniform2f(u('from'), ...from); gl.uniform2f(u('span'), ...span);
+    gl.uniform1f(u('unit'), unit); gl.uniform1f(u('ratio'), ratio);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+
+    // The sun climbs from behind the ridge, bends over the page and comes down on the switch.
+    const nest = knob.getBoundingClientRect(), small = nest.width / 2, big = unit * 54;
+    const rise = W * .6, foot = ridge(rise - box.left) + box.top + big * 1.15;
+    const path = [[rise, foot], [rise + W * .02, mix(foot, 0, .72)], [W * .43, -H * .012], [nest.left + small, nest.top + small]];
+    const along = v => [0, 1].map(i => (1 - v) ** 3 * path[0][i] + 3 * (1 - v) ** 2 * v * path[1][i] + 3 * (1 - v) * v * v * path[2][i] + v ** 3 * path[3][i]);
+    const pace = t => { const x = clamp((t - .12) / (LAND - .12)); return .24 * x + .76 * x ** 3 * (x * (x * 6 - 15) + 10); };
+    const spots = tiles.map(el => { const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; return { x, y, from: 1.16 + Math.hypot(x - rise, (y - H * .5) * 1.1) / Math.hypot(W, H) * .62 }; });
+    let flipped = false, frame = 0;
+    gl.uniform1f(at.t, 0); gl.uniform2f(at.sun, rise, foot); gl.uniform1f(at.radius, big); gl.drawArrays(gl.TRIANGLES, 0, 3);
+
     return t => {
-      gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform1f(now, t); gl.drawArrays(gl.POINTS, 0, found.length);
-      // By day the sky stays dark until the dust has landed; white dust would vanish on blue.
-      stage.style.setProperty('--veil-on', 1 - (night ? ramp(t, .95, 2.1) : ramp(t, 1.7, 2.55)));
-      tiles.forEach((el, i) => el.style.setProperty('--on', ramp(t, 2.02 + i * .02, 2.48 + i * .02)));
-      root.style.setProperty('--ui', ramp(t, 2.1, 2.6)); stage.style.setProperty('--skip', 1 - ramp(t, 1.35, 1.6));
+      const [x, y] = along(pace(t)), size = mix(big, small, ramp(t, 1, LAND - .06)), day = ramp(t, .72, 1.72);
+      gl.uniform1f(at.t, t); gl.uniform2f(at.sun, x - box.left, y - box.top); gl.uniform1f(at.day, day);
+      gl.uniform1f(at.glow, ramp(t, .08, .7) * mix(1, .42, ramp(t, 1.05, 1.7)) * (1 - ramp(t, 1.72, 2.06)));
+      gl.uniform1f(at.radius, size);
+      if (t < 2.12) gl.drawArrays(gl.TRIANGLES, 0, 3);
+      canvas.style.opacity = 1 - ramp(t, 2, 2.1);
+      root.style.setProperty('--sky', 1);
+      // Once clear of the hill the sun passes in front of the page.
+      const landed = t >= LAND;
+      sun.style.cssText = `width:${size * 2}px;height:${size * 2}px;transform:translate(${x - size}px,${y - size}px);opacity:${landed ? 0 : ramp(t, .98, 1.12)};box-shadow:0 0 ${size * 1.1}px ${size * .3}px rgba(255,238,208,${.6 * (1 - ramp(t, 1.7, LAND))})`;
+      root.style.setProperty('--knob', landed ? 1 : 0);
+      toggle.style.scale = 1 + .07 * Math.sin(Math.PI * clamp((t - LAND) / .3));
+      if (night && !flipped && t >= LAND + .14) { flipped = true; show('night'); }
+      frame++;
+      tiles.forEach((el, i) => {
+        const s = spots[i], g = settle(t, s.from, s.from + .8), away = Math.hypot(x - s.x, y - s.y) || 1, dx = (x - s.x) / away, dy = (y - s.y) / away;
+        const lit = ramp(t, s.from, s.from + .25) * (1 - ramp(t, 1.85, 2.5));
+        el.style.setProperty('--on', ramp(t, s.from, s.from + .3)); el.style.setProperty('--ink', ramp(t, s.from + .2, s.from + .55));
+        el.style.transform = g < 1 ? `translateY(${(1 - g) * unit * 46}px) scale(${mix(.955, 1, g)})` : 'none';
+        // Shadows are the costly part, so each card's is redrawn every third frame.
+        if (lit && (frame + i) % 3) return;
+        el.style.boxShadow = lit ? `inset ${-dx * 2}px ${-dy * 2}px ${unit * 1.5}px rgba(255,244,226,${.95 * lit}),inset ${-dx * 16 * unit}px ${-dy * 16 * unit}px ${unit * 34}px rgba(255,226,180,${.34 * lit}),${-dx * 26 * unit}px ${-dy * 30 * unit}px ${unit * 54}px rgba(10,18,30,${.36 * lit})` : 'none';
+      });
+      root.style.setProperty('--ui', ramp(t, 1.5, 1.92)); root.style.setProperty('--pic', ramp(t, 2.1, 2.55));
+      stage.style.setProperty('--skip', 1 - ramp(t, 1.2, 1.45));
     };
   }
 
@@ -199,18 +181,21 @@
     canvas.addEventListener('webglcontextlost', finish);
     for (const type of leave) addEventListener(type, finish, { passive: true });
     addEventListener('resize', turned);
-    // Letters can only be traced once their font and icons are here.
-    const ready = [document.fonts.ready, ...[...document.querySelectorAll('.apps img')].map(i => i.decode().catch(() => {}))];
-    await Promise.race([Promise.all(ready), new Promise(r => setTimeout(r, 1500))]);
+    show('day');
+    await Promise.race([Promise.all([document.fonts.ready, hill.decode()]).catch(() => {}), new Promise(r => setTimeout(r, 1500))]);
     if (over) return;
     let draw;
-    try { draw = dust(); } catch (e) { console.warn(e); }
+    try { if (hill.complete && hill.naturalWidth) draw = dawn(); } catch (e) { console.warn(e); }
     if (!draw) return finish();
     limit = setTimeout(finish, 7000);
-    let t = 0, last = 0, slow = 0;
+    // While the screen is still black, everything is painted once, almost invisibly, so nothing stutters later.
+    for (const name of ['--ui', '--pic']) root.style.setProperty(name, .004);
+    for (const el of tiles) for (const name of ['--on', '--ink']) el.style.setProperty(name, .004);
+    let t = 0, last = 0, slow = 0, warm = 6;
     raf = requestAnimationFrame(function step(now) {
       if (over) return;
       const gap = last ? now - last : 0; last = now;
+      if (warm) { warm--; raf = requestAnimationFrame(step); return; }
       t += Math.min(gap, 50) / 1000;
       // A device that cannot keep up goes straight to the page.
       slow = gap > 70 ? slow + 1 : Math.max(0, slow - .25);

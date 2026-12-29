@@ -1,0 +1,24 @@
+.box-close{display:none}
+.boxed .box-close{position:fixed;z-index:30;left:max(16px,calc(var(--u)*40));top:max(14px,calc(var(--u)*34));display:flex;align-items:center;gap:.55em;height:46px;padding:0 1.25em 0 1em;border-radius:99px;background:#0c0d0f;color:#fff;font-size:15.5px;font-weight:600;letter-spacing:-.03em;transition:background .3s,opacity .35s}
+.boxed .box-close:hover{background:#2f6df6}.boxed .box-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.boxed .bar :is(.me,.theme,.motion-toggle,.seg),.boxed .skip{display:none!important}
+.boxed[data-page=about] .bar{visibility:hidden}
+.boxed[data-page=works] .bar{transition:opacity .35s}
+.at-rest :is(.box-close,.bar,.board-base){opacity:0!important;pointer-events:none!important}
+.at-rest .board .zone h2{font-size:calc(var(--z,1)*26px)!important}
+@media(max-width:760px){.boxed .box-close{height:42px;font-size:14.5px}}
+
+.box-close{box-shadow:0 0 0 1px #ffffff52,0 6px 20px #00000026}
+
+/* The home screen is black, so what opens inside it is dark too. */
+.boxed .box-close{background:#fff;color:#0c0d0f;box-shadow:0 6px 24px #0008}.boxed .box-close:hover{background:#8db8ff}
+.boxed[data-page=about]{--ink:#f2f3f6;--paper:#0b0c10;--sub:#a4a9b6;--rule:#ffffff29;color-scheme:dark}
+.boxed[data-page=about] :is(.about,.end,details){border-color:#ffffff29!important}
+.boxed[data-page=about] :is(.contact-link,.pill,.circle){border-color:#ffffff66}
+.boxed[data-page=about] .process{background:#14161d;box-shadow:0 0 0 100vmax #14161d;color:#f2f3f6}
+.boxed[data-page=about] footer{background:#0f1116}
+.boxed dialog,[data-theme=night] dialog{--ink:#f2f3f6;--paper:#0f1115;--sub:#a4a9b6;--rule:#ffffff29;background:var(--paper);color:var(--ink);color-scheme:dark}
+[data-theme=night] dialog :is(.case-top,.case-end){border-color:#ffffff29}[data-theme=night] dialog .circle{border-color:#ffffff66}
+[data-theme=night] dialog .plates figcaption{color:#50535b}
+[data-theme=night] dialog .block-text h3 span{color:#ff8459}
+.boxed .peek{filter:invert(1);mix-blend-mode:screen;opacity:.8}

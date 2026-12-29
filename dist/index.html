@@ -1,169 +1,58 @@
 <!DOCTYPE html>
-<html lang="ko" data-page="home">
+<html lang="ko">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>정영일 · 커머스 웹디자인 &amp; AI 도구 제작 — Jung Young Il</title>
-  <meta name="description" content="상품을 직접 판매해 본 커머스 웹디자이너 정영일입니다. 상세페이지와 브랜드 콘텐츠, 팝업 인쇄물, 이미지와 영상 편집에 쓰는 FX ATELIER와 Frame Desk를 소개합니다.">
-  <meta name="theme-color" content="#071225">
-  <script src="theme.js"></script>
-  <link rel="icon" href="assets/mark.svg">
-  <link rel="preload" href="assets/inter.woff2" as="font" crossorigin>
-  <link rel="preload" href="assets/jyi-sans.woff2" as="font" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="portfolio.css">
-  <link rel="stylesheet" href="features.css">
-  <link rel="stylesheet" href="motion.css">
-  <link rel="stylesheet" href="collections.css">
-  <link rel="stylesheet" href="commerce.css">
-  <link rel="stylesheet" href="shell.css">
-  <link rel="stylesheet" href="dash.css">
-  <link rel="stylesheet" href="prelude.css">
-
-  <script defer src="concepts.js"></script>
-  <script defer src="media.js"></script>
-  <script defer src="work.js"></script>
-  <script defer src="projects.js"></script>
-  <script defer src="main.js"></script>
-  <script defer src="collections.js"></script>
-  <script defer src="shell.js"></script>
-  <script defer src="dash.js"></script>
-  <script defer src="prelude.js"></script>
-
+  <meta name="description" content="상품을 직접 판매해 본 커머스 웹디자이너 정영일입니다. 소개와 이력, 작업 환경을 한 화면에서 볼 수 있습니다.">
+  <meta name="theme-color" content="#000000"><link rel="icon" href="assets/mark.svg">
+  <link rel="preload" as="font" crossorigin href="assets/home-sans.woff2"><link rel="preload" as="font" crossorigin href="assets/home-sans-b.woff2"><link rel="preload" as="image" href="assets/title.webp">
+  <link rel="stylesheet" href="home.css"><noscript><style>.rise{opacity:1!important}.go,.again,.sheet{display:none}.name{display:none}@media(max-width:900px){.side{display:none}}</style></noscript>
+  <script defer src="galaxy.js"></script>
+  <script defer src="home.js"></script>
 </head>
-<body id="top">
-  <a class="skip" href="#article">본문 바로 보기</a>
-  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <symbol id="monogram" viewBox="0 0 92 44">
-        <g transform="translate(10 2) skewX(-13)" fill="currentColor">
-          <path d="M18 0H30V25C30 35 24 40 14 40S-2 35-2 25V22H9V25Q9 30.5 13.6 30.5T18 25Z"></path>
-          <path d="M30 0H43L50 15L57.5 0H70L55 25V39.5H43.5V25Z"></path>
-          <path d="M71.4 0H83V39.5H71.4Z"></path>
-        </g>
-      </symbol>
-      <symbol id="spark" viewBox="0 0 40 40">
-        <path d="M20 0V40M0 20H40M5.86 5.86L34.14 34.14M5.86 34.14L34.14 5.86" stroke="currentColor" stroke-width="5.2"></path>
-      </symbol>
-      <symbol id="plus" viewBox="0 0 24 24">
-        <path d="M3 12H21M12 3V21" stroke="currentColor" stroke-width="1.6"></path>
-      </symbol>
-      <symbol id="arrow" viewBox="0 0 24 24">
-        <path d="M3 12h18m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
-      </symbol>
-      <symbol id="lens" viewBox="0 0 24 24">
-        <path d="M10.5 17.5a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM15.6 15.6 21 21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
-      </symbol>
-      <symbol id="mail" viewBox="0 0 24 24">
-        <path d="M3.5 6.5h17v11h-17zM4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"></path>
-      </symbol>
-      <symbol id="sheet" viewBox="0 0 24 24">
-        <path d="M6 3.5h8l4 4v13H6zM14 3.5v4h4M12 11v6m-2.6-2.4L12 17l2.6-2.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"></path>
-      </symbol>
-    </defs>
-  </svg>
-  <header class="bar">
-  <div class="bar-side">
-    <a class="me" href="index.html" aria-label="정영일 홈"><svg aria-hidden="true"><use href="#monogram"></use></svg></a>
-    <button class="theme" type="button" role="switch" aria-checked="false" aria-label="밤 화면">
-      <i></i>
-      <svg class="sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4"></circle><path d="M10 2.4v1.8M10 15.8v1.8M2.4 10h1.8M15.8 10h1.8M4.6 4.6l1.3 1.3M14.1 14.1l1.3 1.3M4.6 15.4l1.3-1.3M14.1 5.9l1.3-1.3"></path></svg>
-      <svg class="moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.8 12.2A6.6 6.6 0 0 1 7.8 4.2a6.6 6.6 0 1 0 8 8Z"></path></svg>
-    </button>
-    <button class="chip motion-toggle" type="button" aria-pressed="false">모션 끄기</button>
-  </div>
-  <div class="notice">
-    <img class="face" src="assets/thumbs/mabit-stamp.webp" width="850" height="852" alt="">
-    <h1>커머스 웹디자이너 <b>정영일</b></h1>
-    <span class="tag">경력 7년 4개월</span>
-    <button class="copy-mail" type="button" data-mail="thanks6@naver.com" aria-label="이메일 주소 복사" title="이메일 주소 복사"><svg aria-hidden="true"><use href="#mail"></use></svg></button>
-    <span class="toast" role="status"></span>
-  </div>
-  <div class="bar-side">
-    <nav class="seg" aria-label="주 메뉴">
-      <a href="index.html" aria-current="page">홈</a><a href="works.html">작업물</a><a href="about.html">소개</a>
-    </nav>
-    <a class="round" href="works.html#search" aria-label="작업물 검색"><svg aria-hidden="true"><use href="#lens"></use></svg></a>
-  </div>
-</header>
+<body>
+  <h1 class="sr">커머스 웹디자이너 정영일 포트폴리오</h1>
+  <canvas class="dust" aria-hidden="true"></canvas>
+  <img class="name" src="assets/title.webp" width="1400" height="480" alt="">
+  <div class="side">
+    <svg class="mark" viewBox="0 0 92 44" aria-hidden="true"><g transform="translate(10 2) skewX(-13)" fill="currentColor"><path d="M18 0H30V25C30 35 24 40 14 40S-2 35-2 25V22H9V25Q9 30.5 13.6 30.5T18 25Z"></path><path d="M30 0H43L50 15L57.5 0H70L55 25V39.5H43.5V25Z"></path><path d="M71.4 0H83V39.5H71.4Z"></path></g></svg>
+    <pre class="by up" aria-hidden="true">Commerce Web Designer
+7 years 4 months</pre>
+    <pre class="r up" aria-hidden="true">Portfolio
+©2026</pre>
 
+    <pre class="r wide" style="top:43.5%" aria-hidden="true">Detail page
+Product image
+Pop-up
+Film cut</pre>
+    <pre class="l low" aria-hidden="true">Photoshop
+Illustrator
+Figma
+Sony A7C2
+RTX 3080</pre>
 
-  <main class="dash" id="article">
-    <div class="sky" aria-hidden="true">
-      <picture class="day"><source media="(max-aspect-ratio:4/5)" srcset="assets/hill-day-m.webp"><img src="assets/hill-day.webp" alt=""></picture>
-      <picture class="night"><source media="(max-aspect-ratio:4/5)" srcset="assets/hill-night-m.webp"><img src="assets/hill-night.webp" alt="" fetchpriority="high"></picture>
-      <div class="stars"><i style="left:9%;top:4%;--d:0s;--s:1px"></i><i style="left:46%;top:27%;--d:-1.7s;--s:1.5px"></i><i style="left:83%;top:7%;--d:-3.4s;--s:2px"></i><i style="left:23%;top:30%;--d:-5.1s;--s:1px"></i><i style="left:60%;top:10%;--d:-0.8s;--s:1.5px"></i><i style="left:0%;top:33%;--d:-2.5s;--s:2px"></i><i style="left:37%;top:13%;--d:-4.2s;--s:1px"></i><i style="left:74%;top:36%;--d:-5.9s;--s:1.5px"></i><i style="left:14%;top:16%;--d:-1.6s;--s:2px"></i><i style="left:51%;top:39%;--d:-3.3s;--s:1px"></i><i style="left:88%;top:19%;--d:-5s;--s:1.5px"></i><i style="left:28%;top:42%;--d:-0.7s;--s:2px"></i><i style="left:65%;top:22%;--d:-2.4s;--s:1px"></i><i style="left:5%;top:2%;--d:-4.1s;--s:1.5px"></i><i style="left:42%;top:25%;--d:-5.8s;--s:2px"></i><i style="left:79%;top:5%;--d:-1.5s;--s:1px"></i><i style="left:19%;top:28%;--d:-3.2s;--s:1.5px"></i><i style="left:56%;top:8%;--d:-4.9s;--s:2px"></i><b></b></div>
-      <p class="credit">배경 · Nano Banana 3로 생성</p>
-    </div>
+    <i class="x" style="left:25%;top:5.2%"></i><i class="x" style="left:75%;top:5.2%"></i><i class="x" style="left:25%;top:97.6%"></i><i class="x" style="left:75%;top:97.6%"></i>
+  </div>
+  <main class="stage">
+    <div class="hello glass bent rise"><button class="round again" type="button" aria-label="첫 화면으로" title="첫 화면으로"><img src="assets/stamp.webp" alt=""></button><span>커머스 웹디자이너 <b>정영일</b></span><span class="tag">경력 7년 4개월</span><button class="round mail" type="button" data-mail="thanks6@naver.com" aria-label="이메일 주소 복사" title="이메일 주소 복사"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.2h15v10h-15zM3 5.8l7 5.4 7-5.4"></path></svg></button></div>
     <div class="deck">
-      <a class="tile" href="about.html">
-          <strong>소개</strong>
-          <span class="line">상품을 고르고, 찍고, 팔아 본 웹디자이너</span>
-          <span class="num"><svg class="arrow" aria-hidden="true"><use href="#arrow"></use></svg></span>
-        </a><a class="tile solid" href="about.html#career">
-          <strong>이력</strong>
-          <span class="rows"><span><small>2025 — 2026</small> <b>주식회사 픽오라 디자인 매니저</b></span><span><small>2016 — 2022</small> <b>퍼스트엔트레이드<i class="extra"> 6년 3개월</i></b></span></span>
-          <span class="num"><svg class="arrow" aria-hidden="true"><use href="#arrow"></use></svg></span>
-        </a><a class="tile" href="about.html#gear">
-          <strong>장비 · 프로그램</strong>
-          <span class="rows"><span><small>촬영 · 로컬 AI</small> <b>Sony A7C2 · RTX 3080<i class="extra"> PC</i></b></span><span><small>프로그램</small> <span class="apps"><img src="assets/apps/photoshop.webp" width="128" height="128" alt="Photoshop" title="Photoshop"><img src="assets/apps/illustrator.webp" width="128" height="128" alt="Illustrator" title="Illustrator"><img src="assets/apps/figma.webp" width="128" height="128" alt="Figma" title="Figma"></span></span><span><small>클라우드 AI</small> <span class="apps"><img src="assets/apps/gpt.webp" width="128" height="128" alt="GPT" title="GPT"><img src="assets/apps/claude.webp" width="128" height="128" alt="Claude" title="Claude"><img src="assets/apps/antigravity.webp" width="128" height="128" alt="Antigravity" title="Antigravity"></span></span></span>
-          <span class="num"><svg class="arrow" aria-hidden="true"><use href="#arrow"></use></svg></span>
-        </a>
-      <div class="tile solid">
-        <a class="tile-link" href="mailto:thanks6@naver.com"><strong>연락처</strong></a>
-        <span class="rows"><span><small>채용 · 프로젝트</small> <b>thanks6<wbr>@naver.com</b></span>
-          <a class="book" href="assets/Jung-Young-Il-Application.pdf" download="Jung-Young-Il-Application.pdf">지원용 PDF <i>12쪽</i><svg aria-hidden="true"><use href="#sheet"></use></svg></a></span>
-        <span class="num"><svg aria-hidden="true"><use href="#mail"></use></svg></span>
-      </div>
-      <a class="tile lead" href="works.html#zone-commerce">
-          <strong>커머스</strong><span class="sub">상세페이지 · 상품 이미지 · 홈페이지 · 71장</span>
-          <img class="shot set-pc" src="assets/work/set-pc.webp" width="1600" height="900" alt="">
-          <span class="num"><svg class="arrow" aria-hidden="true"><use href="#arrow"></use></svg></span>
-        </a><a class="tile solid" href="works.html#zone-brand">
-          <strong>브랜드 · 콘텐츠</strong><span class="sub">캐릭터 · 팝업 · 이미지 86장</span>
-          <img class="shot pop-near" src="assets/work/pop-near.webp" width="1280" height="960" alt="">
-          <span class="num"><svg class="arrow" aria-hidden="true"><use href="#arrow"></use></svg></span>
-        </a><div class="tile film">
-          <video muted playsinline preload="none" aria-label="Frame Desk로 편집한 영상 4편의 제품 장면"></video>
-          <a class="tile-link" href="works.html#zone-tools"><strong>AI 도구</strong><span class="sub">FX ATELIER · Frame Desk</span></a>
-          <div class="wave" aria-hidden="true" title="영상 4편의 컷 길이">
-            <div data-clip="fd-hinoa"><p><i style="height:89%"></i><i style="height:32%"></i><i style="height:77%"></i><i style="height:92%"></i><i style="height:85%"></i><i style="height:80%"></i><i style="height:82%"></i><i style="height:94%"></i><i style="height:73%"></i><i style="height:86%"></i><i style="height:73%"></i><i style="height:85%"></i><i style="height:74%"></i></p></div><div data-clip="fd-touch"><p><i style="height:39%"></i><i style="height:73%"></i><i style="height:50%"></i><i style="height:52%"></i><i style="height:70%"></i><i style="height:49%"></i><i style="height:20%"></i><i style="height:42%"></i><i style="height:52%"></i><i style="height:54%"></i><i style="height:38%"></i><i style="height:77%"></i><i style="height:50%"></i><i style="height:43%"></i><i style="height:46%"></i><i style="height:48%"></i><i style="height:74%"></i></p></div><div data-clip="fd-deep"><p><i style="height:42%"></i><i style="height:57%"></i><i style="height:76%"></i><i style="height:82%"></i><i style="height:67%"></i><i style="height:51%"></i><i style="height:52%"></i><i style="height:88%"></i><i style="height:77%"></i><i style="height:74%"></i></p></div><div data-clip="fd-idea"><p><i style="height:75%"></i><i style="height:42%"></i><i style="height:48%"></i><i style="height:58%"></i><i style="height:54%"></i><i style="height:93%"></i><i style="height:83%"></i><i style="height:81%"></i><i style="height:62%"></i><i style="height:99%"></i><i style="height:79%"></i><i style="height:54%"></i><i style="height:75%"></i><i style="height:79%"></i><i style="height:100%"></i><i style="height:96%"></i><i style="height:63%"></i><i style="height:75%"></i><i style="height:74%"></i></p></div>
-          </div>
-          <button class="play" type="button" aria-label="편집한 영상 재생"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="go" d="M6 3.6v12.8L16.4 10z"></path><path class="stop" d="M5.5 4h3v12h-3zM11.5 4h3v12h-3z"></path></svg></button>
-        </div><a class="tile solid" href="works.html#zone-concept">
-          <strong>개인 시안</strong><span class="sub">콘셉트 웹 화면 · 이미지 4장</span>
-          <img class="shot concept-moru" src="assets/work/concept-moru.webp" width="1600" height="900" alt="">
-          <span class="num"><svg class="arrow" aria-hidden="true"><use href="#arrow"></use></svg></span>
-        </a>
+      <a class="w large glass bent rise" href="about.html" data-open="about"><img class="photo" src="assets/home-photo.webp" alt="" draggable="false"><div><p class="big">상품을 고르고, 찍고,<br>팔아 본 웹디자이너<svg class="i" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"></path></svg></p><small>쇼핑몰 MD 겸업 6년 3개월</small></div></a>
+      <a class="w medium glass bent rise" href="about.html#career" data-open="career"><h2>이력<svg class="i" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"></path></svg></h2><div class="log"><div><small>2025 — 2026</small><b>픽오라</b><small>디자인 매니저</small></div><div><small>2016 — 2022</small><b>퍼스트엔트레이드</b><small>디자인 주임</small></div></div></a>
+      <a class="w glass bent rise" href="about.html" data-open="methods"><h2>하는 일<svg class="i" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"></path></svg></h2><div class="list"><div>웹디자인 · 퍼블리싱</div><div>제품 촬영 · 영상 편집</div><div>매장 그래픽 · 팝업</div></div></a>
+      <a class="w glass bent rise" href="about.html#gear" data-open="gear"><h2>촬영 장비<svg class="i" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"></path></svg></h2><p class="thin">A7C2</p><div><svg class="cam" viewBox="0 0 30 24" aria-hidden="true"><path fill-rule="evenodd" d="M10.6 1.5h8.8c.8 0 1.5.4 1.9 1l1.4 2.2h3A3.3 3.3 0 0 1 29 8v11.200a3.300 3.300 0 0 1-3.300 3.300H4.300A3.300 3.300 0 0 1 1 19.200V8a3.300 3.300 0 0 1 3.300-3.300h3L8.700 2.500c.4-.6 1.100-1 1.900-1zM15 7.300a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0 2.300a3.700 3.700 0 1 1 0 7.400 3.700 3.700 0 0 1 0-7.400z"></path></svg><b>Sony 미러리스</b><small>제품 촬영용</small></div></a>
+      <a class="w glass bent rise" href="about.html#process" data-open="local-work"><h2>로컬 AI<svg class="i" viewBox="0 0 10 16" aria-hidden="true"><path d="M2 2l6 6-6 6"></path></svg></h2><p class="thin">3080</p><div><svg class="cam i" viewBox="0 0 26 26" aria-hidden="true"><rect x="5.500" y="5.500" width="15" height="15" rx="3"></rect><rect x="10" y="10" width="6" height="6" rx="1.200" fill="currentColor"></rect><path d="M9.500 2v3M13 2v3M16.500 2v3M9.500 21v3M13 21v3M16.500 21v3M2 9.500h3M2 13h3M2 16.500h3M21 9.500h3M21 13h3M21 16.500h3"></path></svg><b>RTX 3080 PC</b><small>ComfyUI 작업용</small></div></a>
+      <section class="w glass bent rise"><h2>연락처</h2><div><b><a href="mailto:thanks6@naver.com">thanks6@naver.com</a></b><small class="said" role="status">채용 · 프로젝트 문의</small></div><div class="key"><button class="mail" type="button" data-mail="thanks6@naver.com"><i><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.2h15v10h-15zM3 5.8l7 5.4 7-5.4"></path></svg></i>메일 복사</button><a href="assets/Jung-Young-Il-Application.pdf" download><i><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10M5.8 9.2 10 13.4l4.2-4.2M4 17h12"></path></svg></i>지원용 PDF</a></div></section>
+      <nav class="home six" aria-label="프로그램, AI"><a class="app rise" href="about.html#gear" data-open="gear"><img src="assets/apps/photoshop.webp" alt="" draggable="false">Photoshop</a><a class="app rise" href="about.html#gear" data-open="gear"><img src="assets/apps/illustrator.webp" alt="" draggable="false">Illustrator</a><a class="app rise" href="about.html#gear" data-open="gear"><img src="assets/apps/figma.webp" alt="" draggable="false">Figma</a><a class="app rise" href="about.html#gear" data-open="gear"><img src="assets/apps/gpt.webp" alt="" draggable="false">GPT</a><a class="app rise" href="about.html#gear" data-open="gear"><img src="assets/apps/claude.webp" alt="" draggable="false">Claude</a><a class="app rise" href="about.html#gear" data-open="gear"><img src="assets/apps/antigravity.webp" alt="" draggable="false">Antigravity</a></nav>
     </div>
-    <div class="base">
-      <div class="base-side">
-        <a class="round" href="assets/Jung-Young-Il-Application.pdf" download="Jung-Young-Il-Application.pdf" aria-label="지원용 PDF 내려받기, 12쪽" title="지원용 PDF"><svg aria-hidden="true"><use href="#sheet"></use></svg></a>
-        <a class="round" href="mailto:thanks6@naver.com" aria-label="이메일 보내기" title="이메일 보내기"><svg aria-hidden="true"><use href="#mail"></use></svg></a>
-      </div>
-      <nav class="dock" aria-label="작업물 보드 바로 가기">
-        <a href="works.html#view/charcoal" aria-label="차콜 치약 보드에서 보기"><img class="face" src="assets/thumbs/charcoal.webp" width="900" height="1200" alt=""></a><a href="works.html#view/petite-event" aria-label="Petite Box 보드에서 보기"><img class="face" src="assets/thumbs/petite-event.webp" width="780" height="1270" alt=""></a><a href="works.html#view/mabit-volume" aria-label="마빗 보드에서 보기"><img class="face" src="assets/thumbs/mabit-volume.webp" width="1440" height="1857" alt=""></a><a href="works.html#view/concept-sono" aria-label="개인 시안 Sono 보드에서 보기"><img class="face" src="assets/thumbs/concept-sono.webp" width="1600" height="900" alt=""></a>
-        <a class="rest" href="works.html" aria-label="나머지 이미지 168장 보기">+168</a>
-      </nav>
+    <div class="foot">
+      <button class="solo glass bent rise motion" type="button" aria-pressed="false" aria-label="모션 끄기" title="모션 끄기"><svg class="i off" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11M13 4.5v11"></path></svg><svg class="i on" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 4.2v11.6L15.6 10z"></path></svg></button>
+
+
     </div>
   </main>
 
+  <svg class="sr" aria-hidden="true" id="lenses"></svg>
 
-
-  <dialog id="project" aria-labelledby="case-name">
-    <div class="case-top">
-      <span class="case-index" aria-live="polite"></span>
-      <div class="sizes" role="group" aria-label="화면 크기 전환">
-        <button type="button" data-size="desktop" aria-pressed="true" aria-label="PC 화면 보기" title="PC 화면"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M12 17v4M7.5 21h9"></path></svg></button>
-        <button type="button" data-size="mobile" aria-pressed="false" aria-label="모바일 화면 보기" title="모바일 화면"><svg viewBox="0 0 24 24"><rect x="6" y="1.5" width="12" height="21" rx="2"></rect><path d="M11 19.5h2"></path></svg></button>
-      </div>
-      <button class="close circle" aria-label="상세 닫기" autofocus><svg><use href="#plus"></use></svg></button>
-    </div>
-    <div class="case-body"></div>
-    <div class="case-end"><button class="next-project" type="button">다음 프로젝트 <b></b></button></div>
-  </dialog>
-  <dialog id="zoom" aria-label="작업 이미지 크게 보기">
-    <button class="circle zoom-close" type="button" aria-label="확대 닫기" autofocus><svg aria-hidden="true"><use href="#plus"></use></svg></button>
-    <div class="zoom-canvas"></div>
-  </dialog>
+  <div class="sheet" id="about"><iframe data-src="about.html?box" title="소개" aria-hidden="true" inert></iframe></div>
+  <button class="go" type="button"><span><i></i>클릭하세요</span></button>
 </body></html>

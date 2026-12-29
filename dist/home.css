@@ -1,0 +1,124 @@
+/* Home: a title page under a river of stars; a click sends the name away, then glass widgets and two pills arrive.
+   The shapes come first, drawn for a white page. The night colours that are in use sit at the end. */
+@font-face{font-family:Thin;src:url(assets/thin.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:Sans;src:url(assets/home-sans.woff2) format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:Sans;src:url(assets/home-sans-b.woff2) format("woff2");font-weight:600;font-display:block}
+@font-face{font-family:Mono;src:url(assets/mono.woff2) format("woff2");font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0c0d0f;--k:min(calc(100vw/1600),calc(100svh/900));--m:max(20px,calc(var(--k)*40));--card:calc(var(--k)*222);--gap:calc(var(--k)*22);--foot:calc(var(--k)*46)}
+html,body{height:100%;overflow:hidden;background:#fff;color:var(--ink)}
+body{font:400 15px/1.5 Sans,"Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;cursor:pointer;text-align:left}
+:focus-visible{outline:2.5px solid #2f6df6;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.name{position:fixed;left:0;top:0;width:1400px;height:480px;transform-origin:0 0;pointer-events:none;will-change:transform}
+
+/* The small print around the edge stays through both scenes. */
+.side :is(pre,nav){position:fixed;font:400 max(12px,calc(var(--k)*12.5))/1.62 Mono,Sans,monospace;letter-spacing:-.02em;color:#33353a}
+.l{left:var(--m)}.r{right:var(--m);text-align:right}.up{top:var(--m)}.low{bottom:calc(var(--m) - 4px)}
+.mark{position:fixed;left:var(--m);top:calc(var(--m) + 2px);width:max(42px,calc(var(--k)*46));color:var(--ink)}
+.side .by{left:calc(var(--m) + max(58px,var(--k)*70))}
+.side nav{top:43.5%;display:grid;justify-items:start}.side nav a{pointer-events:none;border-radius:4px}.cards .side nav a{pointer-events:auto}.side nav a:hover{color:#2f6df6}
+.x{position:fixed;width:13px;height:13px;margin:-6px;background:linear-gradient(#0c0d0f,#0c0d0f) 50%/1px 100% no-repeat,linear-gradient(#0c0d0f,#0c0d0f) 50%/100% 1px no-repeat}
+.go{position:fixed;inset:0;z-index:50;width:100%;outline-offset:-6px}.go span{position:absolute;left:50%;top:calc(50% + var(--drop,220px));translate:-50% -50%;display:flex;align-items:center;gap:.75em;min-height:48px;font-size:max(16px,calc(var(--k)*17));font-weight:600;white-space:nowrap}
+.go i{position:relative;width:12px;height:12px;border-radius:50%;background:var(--ink)}.go i:before{content:"";position:absolute;inset:-8px;border-radius:50%;background:#0c0d0f1f;animation:wait 2.2s ease-in-out infinite}@keyframes wait{50%{transform:scale(1.22);opacity:.4}}
+.still .go i:before{animation:none}.go[hidden]{display:none}
+
+/* Glass, after the light tab bar and widgets of iOS 26: a clear, slightly grey pane with a thin
+   bright rim and a wide soft shadow. Only the last few pixels of the edge bend what is behind. */
+.glass{position:relative;background:linear-gradient(180deg,#fafafc80,#f0f0f470);-webkit-backdrop-filter:blur(6px) saturate(1.6);backdrop-filter:blur(6px) saturate(1.6);box-shadow:0 0 0 .5px #0000001a,0 1px 3px #0000000d,0 calc(var(--k)*12) calc(var(--k)*44) #0f121a24}
+.glass:before{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;padding:1.6px;background:linear-gradient(145deg,#fff 8%,#ffffffb3 30%,#ffffff59 52%,#ffffffb3 74%,#fff 94%);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+.lens .bent{-webkit-backdrop-filter:var(--bend);backdrop-filter:var(--bend)}
+@media(prefers-reduced-transparency:reduce){.glass{background:#f6f6f7}.glass,.lens .bent{-webkit-backdrop-filter:none;backdrop-filter:none}}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+.stage{position:fixed;inset:0;padding:calc(var(--k)*34) 0 var(--foot);display:flex;flex-direction:column;align-items:center;pointer-events:none}.stage>*{pointer-events:auto}
+.hello,.foot{z-index:2}.rise{opacity:0;will-change:transform}
+.hello{display:flex;align-items:center;gap:calc(var(--k)*11 + 1px);height:max(46px,calc(var(--k)*56));padding:0 5px;border-radius:99px;font-size:max(14px,calc(var(--k)*17));white-space:nowrap}
+.hello b{font-weight:600}.hello .tag{padding:.42em .9em;border-radius:99px;background:#7676801f;font-size:.88em}
+.round{display:grid;place-items:center;flex:none;width:max(36px,calc(var(--k)*46));height:max(36px,calc(var(--k)*46));border-radius:50%;transition:background .3s,color .3s}.round svg{width:46%;height:46%}
+.round.again{background:#fff;padding:3px}.again img{display:block;width:100%;height:100%;border-radius:50%}.mail.round{background:#7676801f}.mail.round:hover{background:#2f6df6;color:#fff}
+
+/* Widgets: a small title, one large thing, and quiet lines at the foot */
+.deck{display:grid;grid-template-columns:repeat(5,var(--card));grid-template-rows:repeat(2,var(--card)) auto;gap:var(--gap);margin:auto 0}
+.large{grid-area:span 2/span 2}.medium{grid-column:span 2}
+/* The row of apps under the widgets, named as on a Home Screen */
+.home{grid-column:1/-1;display:grid;grid-template-columns:repeat(8,1fr);justify-items:center;margin-top:calc(var(--k)*16)}
+.app{display:grid;justify-items:center;gap:calc(var(--k)*8);font-size:max(12px,calc(var(--k)*14.5));font-weight:600;letter-spacing:-.03em;white-space:nowrap;text-shadow:0 0 4px #fff,0 0 8px #fff,0 0 12px #fff;border-radius:16px;transition:scale .45s cubic-bezier(.2,1.5,.4,1)}
+.app img{display:block;width:calc(var(--k)*78);height:calc(var(--k)*78);border-radius:23.500%;object-fit:cover;box-shadow:0 0 0 .5px #0000002e,0 calc(var(--k)*6) calc(var(--k)*18) #0f121a24}
+@supports(corner-shape:superellipse(1.4)){.app img{border-radius:29%;corner-shape:superellipse(1.4)}}
+@media(hover:hover){.app:hover{scale:1.08}}.app:active{scale:.94}.still .app{transition:none}
+.w{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:calc(var(--k)*22);border-radius:calc(var(--k)*46);font-size:max(13px,calc(var(--k)*16.5));line-height:1.36;transition:scale .5s cubic-bezier(.2,1.5,.4,1)}
+@supports(corner-shape:superellipse(1.3)){.w{border-radius:calc(var(--k)*56);corner-shape:superellipse(1.3)}}
+.w:after{content:"";position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;background:radial-gradient(circle calc(var(--card)*.62) at var(--mx,50%) var(--my,0%),#fff9,#fff0);opacity:0;transition:opacity .35s;pointer-events:none}
+@media(hover:hover){.w:hover:after{opacity:1}a.w:hover{scale:1.025}}a.w:active{scale:.97}.still .w{transition:none}
+.w>*{position:relative;z-index:1}
+.w h2{display:flex;align-items:center;gap:.3em;font-size:1em;font-weight:600;letter-spacing:-.03em}.w h2 svg{width:.68em;height:.68em;stroke-width:2.4;opacity:.42}
+.w b{display:block;font-weight:600;letter-spacing:-.04em}.w small{display:block;font-size:max(12px,.83em);color:#5c5e66;letter-spacing:-.03em}
+.large{padding:calc(var(--k)*13)}.photo{display:block;width:100%;height:calc(100% - var(--k)*142);border-radius:calc(var(--k)*44);corner-shape:inherit;object-fit:cover;object-position:50% 60%}.large>div{padding:0 calc(var(--k)*15) calc(var(--k)*13)}
+.w .big svg{width:.5em;height:.5em;margin-left:.35em;stroke-width:2.6;opacity:.4}
+.w .big{font-size:max(20px,calc(var(--k)*31));line-height:1.28;font-weight:600;letter-spacing:-.05em;margin-bottom:.32em}
+.w .thin{font:200 calc(var(--k)*60)/1 Thin,Sans,sans-serif;letter-spacing:-.045em;margin:.1em 0 auto -.04em}
+.medium .log{font-size:1.12em}.log{display:grid;grid-template-columns:1fr 1.25fr;gap:calc(var(--k)*17)}.log>div{padding-left:.75em;border-left:3.5px solid #0c0d0f;border-radius:2px}.log>div+div{border-color:#c3c4ca}
+.list>div{padding:.56em 0;border-top:1px solid #0000001a;white-space:nowrap;font-weight:600;letter-spacing:-.045em}.list>div:last-child{padding-bottom:0}
+.key{display:flex;gap:calc(var(--k)*20)}.key>*{display:grid;justify-items:center;gap:.45em;font-size:max(12px,.8em);color:#3c3e45;white-space:nowrap}.key i{display:grid;place-items:center;width:max(38px,calc(var(--k)*50));height:max(38px,calc(var(--k)*50));border-radius:50%;background:#7676801f;color:#0c0d0f;transition:background .3s,color .3s}.key i svg{width:42%;height:42%}.key :hover>i{background:#2f6df6;color:#fff}
+.cam{display:block;width:calc(var(--k)*27);height:calc(var(--k)*24);margin-bottom:.35em;fill:currentColor}.cam.i{fill:none}
+
+/* The dock: the works, as they sat at the foot of the first design */
+.foot{display:flex;align-items:flex-end;gap:calc(var(--k)*12)}
+.dock{--d:max(38px,calc(var(--k)*58));display:flex;align-items:flex-end;gap:calc(var(--k)*9);height:calc(var(--d) + var(--k)*18);padding:calc(var(--k)*9);border-radius:99px;font-size:max(13.5px,calc(var(--k)*16))}
+.dock a{position:relative;flex:none;border-radius:99px;outline-offset:2px}
+.dock .t{width:calc(var(--d)*var(--s,1));height:calc(var(--d)*var(--s,1))}
+.dock .t img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff;box-shadow:0 0 0 1.5px #ffffffd9,0 calc(var(--k)*5) calc(var(--k)*13) #0c0d0f2e}
+.dock .every{display:flex;align-items:center;gap:.45em;height:var(--d);padding:0 1.25em;background:#0c0d0f;color:#fff;font-weight:600;white-space:nowrap;transition:background .3s}.dock .every:hover{background:#2f6df6}.dock .every em{font-style:normal;font-weight:400;opacity:.72}
+.foot .solo{width:calc(max(38px,var(--k)*58) + var(--k)*18);height:calc(max(38px,var(--k)*58) + var(--k)*18);border-radius:50%;display:grid;place-items:center;transition:color .3s}.solo svg{width:max(18px,calc(var(--k)*22));height:max(18px,calc(var(--k)*22))}.solo:hover{color:#2f6df6}.solo .on,.still .solo .off{display:none}.still .solo .on{display:block}
+.tip{position:fixed;z-index:8;left:0;top:0;width:max(196px,calc(var(--k)*236));padding:7px 7px 13px;border-radius:max(20px,calc(var(--k)*26));background:#fdfdfef5;box-shadow:0 0 0 .5px #0c0d0f1f,0 calc(var(--k)*20) calc(var(--k)*50) #1519223d;pointer-events:none;opacity:0;transition:opacity .22s,transform .4s cubic-bezier(.2,.9,.2,1);font-size:max(14px,calc(var(--k)*16));line-height:1.38}
+.tip.on{opacity:1}.tip i{display:block;aspect-ratio:1.42;border-radius:max(14px,calc(var(--k)*20));background:#eee 50% 50%/cover}.tip b,.tip small{display:block;padding:0 9px}.tip b{margin-top:9px;font-weight:600}.tip small{font-size:max(12px,calc(var(--k)*13.5));color:#5b5e65}
+
+/* A sheet is always as large as the window. It opens out of the pane that was chosen. */
+.sheet{position:fixed;inset:0;z-index:4;clip-path:var(--clip);visibility:hidden;opacity:0;background:#101113;pointer-events:none;will-change:clip-path,transform}
+.sheet iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .45s}.sheet.on iframe{opacity:1}
+.sheet.move{transition:clip-path .8s cubic-bezier(.65,0,.12,1),background .5s,opacity .22s .58s}
+.sheet.full{z-index:40;clip-path:inset(0 round 0px);pointer-events:auto}.sheet.top{z-index:40;visibility:visible}.sheet.full{opacity:1!important}.sheet.move.full{transition:clip-path .8s cubic-bezier(.65,0,.12,1),background .5s,opacity .14s}
+#about iframe{transition:opacity .4s .28s}#about:not(.full) iframe{opacity:0;transition:opacity .26s .36s}#about.move:not(.full){transition:clip-path .8s cubic-bezier(.65,0,.12,1),background .26s .4s,opacity .2s .6s}
+.still .sheet.move.move,.still #about.move:not(.full),.still .sheet iframe{transition-duration:.01s!important;transition-delay:0s!important}
+
+@media(max-width:1240px){.wide{display:none!important}:root{--gap:14px;--card:min(calc((100vw - 40px - 4*var(--gap))/5),calc((100svh - 340px)/2))}.w{padding:17px;border-radius:40px}.large{padding:11px}.w .thin{font-size:44px}.photo{height:calc(100% - 100px);border-radius:32px}.app img{width:58px;height:58px}}
+/* Upright and very low screens follow the four-column iPhone grid. The page scrolls under both pills. */
+@media(max-width:1000px),(max-aspect-ratio:1/1),(max-height:560px){
+  .wide,.x{display:none!important}:root{--gap:clamp(9px,1.6vw,16px);--top:calc(max(12px,1.6vw) + max(46px,6.4vw));--low:calc(max(12px,1.8vw) + max(42px,6.6vw) + 14px);--u:clamp(148px,24vw,250px)}
+  .side{transition:opacity .3s}.cards .side{opacity:0}
+  .stage{padding:max(12px,1.6vw) 0 max(12px,1.8vw);justify-content:space-between}
+  .hello{height:max(46px,6.4vw);font-size:max(14px,2vw)}.round{width:max(36px,5.2vw);height:max(36px,5.2vw)}
+  .deck{position:absolute;inset:0;margin:0;padding:calc(var(--top) + 14px) max(12px,3vw) calc(var(--low) + 14px);overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;align-content:safe center}
+  .w{min-height:var(--u);padding:clamp(15px,2.8vw,28px);border-radius:clamp(30px,5.6vw,54px);font-size:clamp(13.5px,2.1vw,19px)}.w .thin{font-size:clamp(40px,8vw,72px)}
+  .large{grid-area:auto/span 2;flex-direction:row;justify-content:flex-start;align-items:stretch;gap:clamp(13px,2.4vw,24px);padding:clamp(9px,1.6vw,16px)}.photo{flex:none;width:42%;height:calc(var(--u) - 2*clamp(9px,1.6vw,16px));border-radius:clamp(23px,4.4vw,42px)}.large>div{display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 clamp(8px,1.6vw,16px)}.w .big{font-size:clamp(18px,3.8vw,34px)}
+  .medium{min-height:calc(var(--u)*.88);gap:10px}.list>div{padding:.5em 0;font-size:.96em}.key{gap:16px}.key i{width:clamp(40px,7vw,60px);height:clamp(40px,7vw,60px)}.cam{width:24px;height:21px;margin-bottom:.2em}
+  .home{order:1;grid-template-columns:repeat(4,1fr);row-gap:12px;margin:6px 0}.app{gap:5px;font-size:clamp(11.5px,1.8vw,16px);letter-spacing:-.04em}.app img{width:clamp(56px,9.4vw,90px);height:clamp(56px,9.4vw,90px)}
+  .dock{--d:max(42px,6.6vw);gap:7px;padding:7px;height:calc(var(--d) + 14px)}.foot{gap:8px}.foot .solo{width:calc(max(42px,6.6vw) + 14px);height:calc(max(42px,6.6vw) + 14px)}
+}
+@media(max-height:560px) and (min-aspect-ratio:1/1){:root{--top:54px;--low:68px;--u:150px}.stage{padding:8px 0}.hello{height:46px;font-size:14px}.round{width:36px;height:36px}.deck{grid-template-columns:repeat(4,minmax(0,1fr));padding:68px 18px 82px;align-content:start}.w{padding:15px;border-radius:32px;font-size:13px}.w .thin{font-size:40px}.photo{height:132px}.large{padding:9px}.w .big{font-size:18px}.home{grid-template-columns:repeat(8,1fr)}.app img{width:54px;height:54px}.key i{width:40px;height:40px}.dock{--d:46px}.foot .solo{width:60px;height:60px}}
+@media(max-width:560px){.dock .t:nth-child(n+5){display:none}.foot .solo:first-child{display:none}.dock .every{padding:0 1em}}
+@media(max-width:380px){.w{padding:13px;font-size:12.5px}.large{padding:9px;gap:11px}.w .big{font-size:16.5px}.hello{font-size:13px;gap:8px}.dock{--d:38px;gap:5px;padding:6px;height:50px}.foot{gap:6px}.foot .solo{width:50px;height:50px}.dock .every{padding:0 .8em}}
+
+
+/* ---- Night: the same room with the lights off. Clear dark glass, white type, stars behind. ---- */
+:root{--ink:#fff;color-scheme:dark}
+html,body{background:#000}
+.side :is(pre,nav){color:#a9b0c0}.x{background:linear-gradient(#ffffffb0,#ffffffb0) 50%/1px 100% no-repeat,linear-gradient(#ffffffb0,#ffffffb0) 50%/100% 1px no-repeat}
+.side nav a:hover,.solo:hover{color:#8db8ff}.go i:before{background:#ffffff33}
+.glass{background:linear-gradient(180deg,#2a30428c,#12151f8c);box-shadow:0 0 0 .5px #0009,0 calc(var(--k)*14) calc(var(--k)*46) #0009}
+.glass:before{padding:1.2px;background:linear-gradient(145deg,#ffffffc4 2%,#ffffff4d 24%,#ffffff1a 50%,#ffffff40 76%,#ffffffa6 98%)}
+.hello .tag,.mail.round,.key i{background:#ffffff24}.key i{color:#fff}.key>*{color:#ccd1dd}
+.app{text-shadow:0 0 5px #000,0 0 10px #000}.app img{box-shadow:0 0 0 .5px #ffffff38,0 calc(var(--k)*6) calc(var(--k)*18) #0008}
+.w:after{background:radial-gradient(circle calc(var(--card)*.62) at var(--mx,50%) var(--my,0%),#ffffff2b,#fff0)}
+.w small{color:#b4bac8}.list>div{border-color:#ffffff24}.log>div{border-color:#fff}.log>div+div{border-color:#ffffff59}
+.dock .t img{box-shadow:0 0 0 1.5px #ffffff59,0 calc(var(--k)*5) calc(var(--k)*13) #0007}
+.dock .every{background:#fff;color:#0c0d0f}.dock .every:hover{background:#8db8ff}
+.tip{background:#1b1f2af2;box-shadow:0 0 0 .5px #ffffff3d,0 calc(var(--k)*20) calc(var(--k)*50) #000c}.tip small{color:#b4bac8}
+@media(prefers-reduced-transparency:reduce){.glass{background:#171a22}}
+/* Six apps when the site shows no works */
+.home.six{grid-template-columns:repeat(6,1fr)}@media(max-width:560px){.home.six{grid-template-columns:repeat(3,1fr)}}
+/* The opening brings in the name and the small print (--in, set by home.js). */
+.side{opacity:var(--in,1)}html:not(.cards) .side{transition:none!important}@media(scripting:enabled){html:not(.ready) :is(.name,.side,.go span){opacity:0}}

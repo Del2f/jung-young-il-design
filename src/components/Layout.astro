@@ -1,8 +1,9 @@
 ---
 import Bar from './Bar.astro';
-// page: home | works | about | story
+import { total } from '../board.mjs';
+// page: works | about | story. The home screen has its own markup in pages/index.astro.
 const { title, description, page = 'story' } = Astro.props;
-const canvas = page === 'home' || page === 'works';
+const canvas = page === 'works' && total > 0, sheet = canvas || page === 'about';
 ---
 <!doctype html>
 <html lang="ko" data-page={page}>
@@ -11,7 +12,7 @@ const canvas = page === 'home' || page === 'works';
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>{title}</title>
   <meta name="description" content={description}>
-  <meta name="theme-color" content={page === 'home' ? '#071225' : '#f7f7f4'}>
+  <meta name="theme-color" content="#f7f7f4">
   <script is:inline src="theme.js"></script>
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/inter.woff2" as="font" crossorigin>
@@ -23,19 +24,14 @@ const canvas = page === 'home' || page === 'works';
   <link is:inline rel="stylesheet" href="collections.css">
   <link is:inline rel="stylesheet" href="commerce.css">
   <link is:inline rel="stylesheet" href="shell.css">
-  {page === 'home' && <link is:inline rel="stylesheet" href="dash.css">}
-  {page === 'home' && <link is:inline rel="stylesheet" href="prelude.css">}
-  {page === 'works' && <link is:inline rel="stylesheet" href="board.css">}
-  <script is:inline defer src="concepts.js"></script>
-  <script is:inline defer src="media.js"></script>
-  <script is:inline defer src="work.js"></script>
-  <script is:inline defer src="projects.js"></script>
+  {canvas && <link is:inline rel="stylesheet" href="board.css">}
+  {sheet && <link is:inline rel="stylesheet" href="box.css">}
+  {total > 0 && ['concepts.js', 'media.js', 'work.js', 'projects.js'].map(file => <script is:inline defer src={file}></script>)}
   <script is:inline defer src="main.js"></script>
-  <script is:inline defer src="collections.js"></script>
+  {total > 0 && <script is:inline defer src="collections.js"></script>}
   <script is:inline defer src="shell.js"></script>
-  {page === 'home' && <script is:inline defer src="dash.js"></script>}
-  {page === 'home' && <script is:inline defer src="prelude.js"></script>}
-  {page === 'works' && <script is:inline defer src="board.js"></script>}
+  {canvas && <script is:inline defer src="board.js"></script>}
+  {sheet && <script is:inline defer src="box.js"></script>}
 </head>
 <body id="top">
   <a class="skip" href="#article">본문 바로 보기</a>
@@ -71,7 +67,7 @@ const canvas = page === 'home' || page === 'works';
   <Bar page={page}><slot name="status" /></Bar>
   <slot />
   {!canvas && <footer id="contact">
-    <img class="peek" src="assets/work/mabit-hand.webp" width="1440" height="1552" alt="" loading="lazy">
+    {total > 0 && <img class="peek" src="assets/work/mabit-hand.webp" width="1440" height="1552" alt="" loading="lazy">}
     <div class="invitation reveal">
       <p>채용 및 프로젝트 문의</p>
       <h2 lang="en">Let’s talk<span>.</span></h2>
@@ -89,7 +85,7 @@ const canvas = page === 'home' || page === 'works';
     </div>
   </footer>}
 
-  <dialog id="project" aria-labelledby="case-name">
+  {total > 0 && <><dialog id="project" aria-labelledby="case-name">
     <div class="case-top">
       <span class="case-index" aria-live="polite"></span>
       <div class="sizes" role="group" aria-label="화면 크기 전환">
@@ -104,6 +100,6 @@ const canvas = page === 'home' || page === 'works';
   <dialog id="zoom" aria-label="작업 이미지 크게 보기">
     <button class="circle zoom-close" type="button" aria-label="확대 닫기" autofocus><svg aria-hidden="true"><use href="#plus"/></svg></button>
     <div class="zoom-canvas"></div>
-  </dialog>
+  </dialog></>}
 </body>
 </html>

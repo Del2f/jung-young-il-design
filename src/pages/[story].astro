@@ -3,8 +3,8 @@ import CaptionLab from '../components/CaptionLab.astro';
 import Scene from '../components/Scene.astro';
 import Cover from '../components/Cover.astro';
 import Layout from '../components/Layout.astro';
-import { stories, scope } from '../stories.mjs';
-import { frameFor } from '../board.mjs';
+import { scope } from '../stories.mjs';
+import { stories, frameFor } from '../board.mjs';
 export function getStaticPaths() {
   return stories.map((story,i) => ({
     params: { story: story.slug },

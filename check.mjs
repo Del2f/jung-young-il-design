@@ -1,11 +1,12 @@
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync, statSync, existsSync, readdirSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { strict as assert } from 'node:assert';
 import { runInNewContext } from 'node:vm';
 
 const read = name => readFileSync('dist/' + name, 'utf8');
-import { stories, scope } from './src/stories.mjs';
+import { scope } from './src/stories.mjs';
 import { cuts } from './src/collections.mjs';
+import { stories, frames, total } from './src/board.mjs';
 
 for (const {key, spans, frames, from} of cuts) {
   assert(spans.every(n=>Number.isInteger(n) && n>0),key);
@@ -15,13 +16,13 @@ for (const {key, spans, frames, from} of cuts) {
 
 const html = read('index.html');
 const refs = new Set();
-const scripts = [...html.matchAll(/<script defer src="([^"]+)"/g)].map(m => m[1]);
+const scripts = [...read('works.html').matchAll(/<script defer src="([^"]+)"/g)].map(m => m[1]);
 const data = ['concepts.js', 'media.js', 'work.js'];
-for (const file of data) {
+if (total) for (const file of data) {
   assert(scripts.includes(file) && scripts.indexOf(file) < scripts.indexOf('projects.js'), file);
 }
 const { projects, studies, processExamples, media } = runInNewContext(
-  data.map(read).join('\n') + '\n;({projects,studies,processExamples,media})', {}, {timeout:1000}
+  data.map(file => readFileSync('src/data/' + file, 'utf8')).join('\n') + '\n;({projects,studies,processExamples,media})', {}, {timeout:1000}
 );
 const all = [...projects,...studies];
 const projectIds = new Set(all.map(p=>p.id));
@@ -67,10 +68,8 @@ for (const css of [...refs].filter(p=>p.endsWith('.css'))) {
     refs.add(path);
   }
 }
-for(const key of ['my-bathroom','my-labs','fx-atelier','frame-desk','petite-box']){
-  assert(pages.get('works.html').includes('href="'+key+'.html"'),key);
-}
-for (const target of ['about.html','about.html#career','about.html#gear','works.html','mailto:thanks6@naver.com']) assert(html.includes('href="'+target+'"'),target);
+assert(html.includes('src="home.js"') && html.includes('src="galaxy.js"'),'Home scripts');
+for (const target of ['about.html','about.html#career','about.html#gear','mailto:thanks6@naver.com',...total ? ['works.html'] : []]) assert(html.includes('href="'+target+'"'),target);
 for (const [,id] of pages.get('works.html').matchAll(/data-zone="([\w-]+)" aria-labelledby/g)) assert(html.includes('href="works.html#zone-'+id+'"'),id);
 const pdf = readFileSync('dist/assets/Jung-Young-Il-Application.pdf').toString('latin1');
 assert(pdf.startsWith('%PDF-') && (pdf.match(/\/Type\s*\/Page\b/g)||[]).length===12,'Check application PDF');
@@ -103,6 +102,7 @@ function asset(key) {
   used.add(key);
   refs.add(path);
 }
+if (total) {
 for (const p of studies) refs.add('assets/'+p.id+'.webp');
 for (const p of projects) {
   assert(p.role && p.label && p.brief && p.cover.length && p.blocks.length,p.id);
@@ -132,12 +132,16 @@ for (const [,id] of pages.get('about.html').matchAll(/data-sample="([^"]+)"/g)) 
 }
 // The board shows every image once, each with its own thumbnail.
 const pieces = [...pages.get('works.html').matchAll(/<a class="shot" href="assets\/work\/([\w-]+)\.webp" data-key="([\w-]+)"/g)];
-assert.equal(pieces.length,Object.keys(media).length,'Board image count');
+assert.equal(pieces.length,total,'Board image count');
 assert.equal(new Set(pieces.map(m=>m[2])).size,pieces.length,'Repeated board image');
 for (const [,file,key] of pieces) assert(file===key && refs.has('assets/thumbs/'+key+'.webp'),key);
-for (const [,key] of read('projects.js').matchAll(/\bphoto\('([^']+)'/g)) asset(key);
-for (const key of Object.keys(media)) assert(used.has(key),'Unused media: '+key);
-for (const name of ['Inter','Signature','Pretendard']) refs.add('assets/'+name+'-OFL.txt');
+} else {
+  // Nothing on show: no work, page or script of one may be left where the site is served from.
+  for (const [file,page] of pages) assert(!/works\.html|assets\/(?:work|clips|thumbs)\/|#project\//.test(page),'Work left in '+file);
+  for (const path of ['work.js','media.js','concepts.js','projects.js','assets/work','assets/clips','assets/thumbs']) assert(!existsSync('dist/'+path),path);
+  assert.deepEqual(readdirSync('dist').filter(f=>f.endsWith('.html')).sort(),['about.html','index.html','works.html']);
+}
+for (const name of ['Inter','Signature','Pretendard','JetBrainsMono']) refs.add('assets/'+name+'-OFL.txt');
 for (const path of refs) {
   assert(!path.startsWith('/') && !path.includes('..'), path);
   const file = 'dist/' + path.split(/[?#]/)[0];
@@ -145,4 +149,4 @@ for (const path of refs) {
   assert(stat.isFile() && stat.size, path);
   if (file.endsWith('.js')) execFileSync(process.execPath, ['--check', file]);
 }
-console.log('Verified '+pages.size+' pages, '+refs.size+' local files, '+projects.length+' case studies, '+studies.length+' concepts and '+used.size+' work images.');
+console.log('Verified '+pages.size+' pages, '+refs.size+' local files, '+frames.length+' works on show with '+total+' images.');

@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { stories } from './src/stories.mjs';
+import { stories } from './src/board.mjs';
 
 // Astro generates page markup. Keep the existing gallery assets intact.
 for (const file of ['index', 'works', 'about', ...stories.map(story => story.slug)]) {

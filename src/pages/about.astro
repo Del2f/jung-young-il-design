@@ -1,6 +1,7 @@
 ---
 import Layout from '../components/Layout.astro';
 import Plate from '../components/Plate.astro';
+import { total } from '../board.mjs';
 ---
 <Layout page="about" title="소개 — 정영일 · 커머스 웹디자이너" description="쇼핑몰 MD 경험을 갖춘 경력 7년 4개월 커머스 웹디자이너 정영일의 이력과 AI 작업 환경을 소개합니다.">
   <main id="article">
@@ -14,7 +15,7 @@ import Plate from '../components/Plate.astro';
           <p>7년 4개월간 웹디자이너로 일했고, 그중 6년 3개월은 쇼핑몰 MD를 겸하며 상품을 고르고 촬영하고 판매했습니다. 그 경험으로 고객이 제품을 고르는 데 필요한 화면을 설계하고, 반복되는 이미지와 영상 편집에는 직접 만든 AI 도구를 씁니다.</p>
           <div class="jump-links">
             <a class="save-book" href="assets/Jung-Young-Il-Application.pdf" download="Jung-Young-Il-Application.pdf">지원용 PDF · 12쪽 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a href="works.html" class="link">작업물 보드</a>
+            {total > 0 && <a href="works.html" class="link">작업물 보드</a>}
           </div>
         </div>
       </div>
@@ -23,7 +24,7 @@ import Plate from '../components/Plate.astro';
       <div class="about-layout">
         <div class="about-art reveal" aria-hidden="true">
           <div class="photo">
-            <img src="assets/work/fx-sample.webp" width="820" height="820" class="studio" alt="" loading="lazy">
+            <img src="assets/home-photo.webp" style="inset:0;width:100%;height:118%;object-position:50% 0;transform:none" class="studio" alt="" loading="lazy">
           </div>
           <span class="autograph">Young Il</span>
         </div>
@@ -48,9 +49,9 @@ import Plate from '../components/Plate.astro';
     <section id="process" class="section process" aria-labelledby="process-title">
       <div class="process-heading reveal">
         <h2 lang="en" id="process-title">AI Creative Lab</h2>
-        <p>이미지와 영상을 편집하다 직접 만든 도구</p>
+        <p>{total ? '이미지와 영상을 편집하다 직접 만든 도구' : '이미지와 영상 시안을 만드는 작업 환경'}</p>
       </div>
-  <div class="feature-pair">
+  {total > 0 && <div class="feature-pair">
     <article class="reveal">
       <a class="story-art editor" href="fx-atelier.html" aria-label="FX ATELIER 제작 이야기">
         <Plate name="fx-brush-ui" alt="실제 FX ATELIER 이미지 편집 화면"/>
@@ -78,15 +79,15 @@ import Plate from '../components/Plate.astro';
         <a class="pill" href="frame-desk.html">영상 4편과 자막 편집 체험<svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </article>
-  </div>
-      <div class="local-work reveal">
+  </div>}
+      <div class="local-work reveal" style={total ? undefined : "border:0;margin-bottom:0;padding-bottom:0"}>
         <h3><span class="micro">LOCAL AI &nbsp; / &nbsp; RTX 3080</span>ComfyUI로 구성한<br/>이미지와 영상 작업 환경</h3>
         <div>
           <p>생성형 AI가 대중에게 알려지기 시작한 때부터 실무에 써 왔습니다. 특히 로컬 모델에 관심이 많아 RTX 3080을 장착한 PC에서 ComfyUI로 작업 흐름을 직접 구성해 이미지와 영상 시안을 만듭니다.</p>
           <p>Stable Diffusion 1.5(SD 1.5)부터 FLUX와 Qwen을 다뤘고, 작업에 따라 MiniMax, KREA2, MOSS도 활용합니다.</p>
         </div>
       </div>
-      <div class="process-layout reveal">
+      {total > 0 && <div class="process-layout reveal">
         <div class="process-copy">
           <h3>AI로 만든 제품 시안,<br>원본과 나란히 놓고 봅니다.</h3>
           <p>사진의 분위기가 좋아도 포장지의 글자가 달라지면 제품을 정확히 전달할 수 없습니다. 튜브의 방향과 라벨, 실제 비율을 확인한 뒤 사용할 컷을 고릅니다.</p>
@@ -99,7 +100,7 @@ import Plate from '../components/Plate.astro';
           <div class="process-links"><a class="case-link" href="#project/charcoal">상세페이지 개편 <span aria-hidden="true">↗</span></a><a href="#project/fx-atelier" class="case-link">FX ATELIER 작업과 데모 <span aria-hidden="true">↗</span></a></div>
         </div>
         <figure id="sample" aria-live="polite" aria-atomic="true"></figure>
-      </div>
+      </div>}
     </section>
   </main>
 </Layout>

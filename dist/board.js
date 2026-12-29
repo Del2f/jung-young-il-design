@@ -183,7 +183,8 @@
   const hits = () => { const h = shots.filter(s => s.el.classList.contains('hit')); return board.classList.contains('searching') && h.length ? h : shots; };
   const link = s => '#view/' + s.key;
   const bare = () => location.pathname + location.search;
-  function record(kind, url) { try { history[kind]({ board: true }, '', url); } catch {} }
+  const boxed = document.documentElement.classList.contains('boxed');
+  function record(kind, url) { if (boxed) kind = 'replaceState'; try { history[kind]({ board: true }, '', url); } catch {} }
   function light(s) {
     if (current) { current.el.classList.remove('on'); current.el.querySelector('video')?.remove(); }
     current = s;
@@ -225,7 +226,7 @@
     before = null;
   }
   function leave() {
-    if (history.state?.board) history.back();
+    if (!boxed && history.state?.board) history.back();
     else { try { history.replaceState(null, '', bare()); } catch {} shut(); }
   }
   function next(n) {
@@ -363,7 +364,7 @@
 
   addEventListener('keydown', event => {
     if (document.querySelector('dialog[open]') || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (event.key === 'Escape') { if (current) leave(); else if (!search.hidden) seek(false); return; }
+    if (event.key === 'Escape') { if (current) leave(); else if (!search.hidden) seek(false); else return; event.preventDefault(); return; }
     if (event.target.matches('input') || !boardMode()) return;
     const way = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
     if (way) {
@@ -377,10 +378,29 @@
   });
   addEventListener('resize', () => {
     W = innerWidth; H = innerHeight;
-    if (!boardMode()) return;
+    if (!boardMode() || region) return;
     if (current) open(current, null); else { hold(); draw(); }
   });
-  addEventListener('pagehide', () => { try { sessionStorage.setItem('board', JSON.stringify(cam)); } catch {} });
+  addEventListener('pagehide', () => { if (boxed) return; try { sessionStorage.setItem('board', JSON.stringify(cam)); } catch {} });
+
+  // On the home screen the board opens out of a small round picture in the dock: parked, that
+  // piece exactly covers the circle, so it seems to grow from there and to return to it.
+  let region = null;
+  const cover = (r, s) => { const b = s || { x: 0, y: 0, ...canvas }, k = Math.max(r.w / b.w, r.h / b.h); return { k, x: b.x + b.w / 2 - (r.x + r.w / 2 - W / 2) / k, y: b.y + b.h / 2 - (r.y + r.h / 2 - H / 2) / k }; };
+  function clear(r) {
+    if (current) { shut(); record('replaceState', bare()); }
+    if (!boardMode()) mode('board');
+    if (!search.hidden) seek(false);
+    choose(''); stop(); region = r; W = innerWidth; H = innerHeight; document.documentElement.classList.add('at-rest');
+  }
+  if (boxed) window.boardBox = {
+    park(r, key) { clear(r); Object.assign(cam, cover(r, byKey.get(key))); draw(); },
+    full({ zone, key } = {}) {
+      region = null; stop(); document.documentElement.classList.remove('at-rest'); const s = byKey.get(key);
+      if (s) { open(s); before = start(); } else if (zone) choose(zone); else { fly(start(), 780); if (key === 'search') seek(true); }
+    },
+    tuck(r, key) { clear(r); fly(cover(r, byKey.get(key)), 700); }
+  };
 
   // First view: one piece fills the window, then the camera pulls back to all of them.
   board.dataset.mode = 'board';
@@ -388,11 +408,12 @@
   Object.assign(cam, start());
   let saved;
   if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward') try { saved = JSON.parse(sessionStorage.getItem('board')); } catch {}
-  if (saved?.k) { Object.assign(cam, saved); draw(); if (location.hash.startsWith('#view/')) follow(true); }
+  if (boxed) draw();
+  else if (saved?.k) { Object.assign(cam, saved); draw(); if (location.hash.startsWith('#view/')) follow(true); }
   else if (location.hash.length > 1) { draw(); follow(true); }
   else if (!moves()) draw();
   else {
-    const first = byKey.get('shop'), k = Math.max(W / first.w, H / first.h) * 1.02;
+    const first = byKey.get('charcoal'), k = Math.max(W / first.w, H / first.h) * 1.02;
     Object.assign(cam, { k, x: first.x + first.w / 2, y: first.y + first.h / 2 });
     draw();
     Promise.race([sharpen(first), new Promise(r => setTimeout(r, 900))]).then(() => setTimeout(() => { if (!step && !current && !dragged) fly(start(), 1700); }, 350));

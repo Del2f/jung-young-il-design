@@ -1,10 +1,11 @@
 ---
 // The same bar sits on every page. Theme and motion controls appear where there is
-// a backdrop to change.
+// a backdrop to change. With no works on show, nothing here leads to the board.
+import { total } from '../board.mjs';
 const { page } = Astro.props;
-const tabs = [['home', 'index.html', '홈'], ['works', 'works.html', '작업물'], ['about', 'about.html', '소개']];
+const tabs = [['home', 'index.html', '홈'], ['works', 'works.html', '작업물'], ['about', 'about.html', '소개']].filter(([id]) => id !== 'works' || total);
 const current = page === 'story' ? 'works' : page;
-const themed = page === 'home' || page === 'works';
+const themed = page === 'works' && total > 0;
 ---
 <header class="bar">
   <div class="bar-side">
@@ -21,8 +22,8 @@ const themed = page === 'home' || page === 'works';
     <nav class="seg" aria-label="주 메뉴">
       {tabs.map(([id, href, label]) => <a href={href} aria-current={id === current ? (page === 'story' ? 'true' : 'page') : undefined}>{label}</a>)}
     </nav>
-    {page === 'works'
+    {total > 0 && (page === 'works'
       ? <button class="round finder" type="button" aria-label="작업물 검색" aria-expanded="false" aria-controls="search"><svg aria-hidden="true"><use href="#lens"/></svg></button>
-      : <a class="round" href="works.html#search" aria-label="작업물 검색"><svg aria-hidden="true"><use href="#lens"/></svg></a>}
+      : <a class="round" href="works.html#search" aria-label="작업물 검색"><svg aria-hidden="true"><use href="#lens"/></svg></a>)}
   </div>
 </header>
